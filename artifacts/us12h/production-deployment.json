@@ -15,5 +15,13 @@
   "allowlistSha256": "ecb41bffeca3e5eec0aa39b23a07feff47b78a47969d0e56dd7849cc635611da",
   "buildId": "uH3vy9g4DWaIIQgBu4UXM",
   "buildProof": "AMPORY_US12H_BUILD_PROOF from Vercel production build log",
-  "localReferenceBuildId": "ga47lfw-Y0gfCTnigsIHx"
+  "localReferenceBuildId": "ga47lfw-Y0gfCTnigsIHx",
+  "cliDeployNote": "US-12H manual CLI; superseded for live alias by Git deploy",
+  "gitProductionDeployment": {
+    "deploymentId": "dpl_99q9HLFJm4P7tZF3vei7bfe6u9Xx",
+    "sourceCommit": "163722f9449fb8a39b322c0390070acfcc54bba3",
+    "buildCommand": "npm run build",
+    "verifiedAt": "2026-12-01T07:23:00.000Z",
+    "rollbackPrimary": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew"
+  }
 }
