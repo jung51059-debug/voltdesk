@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-01T07:20:00.000Z",
+  "gitDeploy": {
+    "buildCommand": "npm run build",
+    "packageBuild": "next build --webpack",
+    "vercelJsonBuildEnv": { "AMPORY_US_PUBLIC_ACCESS": "true" },
+    "nodeVersionVercel": "24.x"
+  },
+  "cliStageDeploy": {
+    "buildCommand": "npm run build && node us12h-build-proof.mjs",
+    "note": "build-proof logging only; artifact same as npm run build"
+  },
+  "runtimeProductionEnv": ["AMPORY_US_PUBLIC_ACCESS (production, secret)"],
+  "previewProtectedOnProduction": false,
+  "verifiedCloudBuild": {
+    "deploymentId": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew",
+    "buildId": "uH3vy9g4DWaIIQgBu4UXM",
+    "source": "stage-production snapshot matching commit 77ad78164"
+  },
+  "localNpmRunBuild": {
+    "node24": "FAIL (Windows webpack WasmHash; env-specific)",
+    "node25": "FAIL (same)"
+  },
+  "parityConclusion": "Git push uses tracked vercel.json + Vercel Node 24; matches successful cloud build inputs. Local Windows build not used as gate."
+}

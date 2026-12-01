@@ -1,6 +1,7 @@
 {
   "deploymentId": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew",
   "priorFailedDeploymentId": "dpl_kEotpvVjDijtKqNAGsNEVh2YFnNu",
+  "gitCommitAfterClosure": "77ad78164c06202a3a1a3cc4f4f63ed2f7ab7759",
   "rollbackDeploymentId": "dpl_BS4qgdB5dMMiQV88pWJ7JsLAUASr",
   "productionUrl": "https://ampory.vercel.app",
   "deployedAt": "2026-12-01T06:05:00.000Z",
