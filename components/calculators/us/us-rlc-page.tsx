@@ -7,6 +7,8 @@ import { getUsCalculatorContent } from "@/lib/us/content/registry";
 import { buildUsToolPresentation } from "@/lib/us/tool-presentation";
 import { usCalculatorJsonLd, usCalculatorMetadata } from "@/lib/us/seo-calculator";
 import { regionalPath } from "@/lib/region/config";
+import { FavoriteButton } from "@/components/ui/favorite-button";
+import { usFavoriteToolId } from "@/lib/us/favorite-id";
 
 export function UsRlcImpedancePage() {
   const tool = buildUsToolPresentation("rlc-impedance")!;
@@ -25,9 +27,12 @@ export function UsRlcImpedancePage() {
         ]}
         compact
       />
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold">{tool.pageHeading}</h1>
-        <p className="mt-3 text-sm leading-7 text-muted">{content.overview}</p>
+      <header className="mb-6 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold">{tool.pageHeading}</h1>
+          <p className="mt-3 text-sm leading-7 text-muted">{content.overview}</p>
+        </div>
+        <FavoriteButton toolId={usFavoriteToolId("rlc-impedance")} toolName={tool.pageHeading} />
       </header>
       <RlcImpedanceClientUs />
       <UsGuidePanel content={content} formula={formula} />

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-01T06:02:00.000Z",
+  "source": "artifacts/us12g/remote-performance-summary.json",
+  "allGoalsLogic": "median performance>=0.9 AND lcp<=2500 AND cls<=0.1 AND tbt<=200",
+  "totalGroups": 60,
+  "failGroups": 6,
+  "passGroups": 54,
+  "correctionNotes": [
+    "KR /tools/electrical/three-phase-current mobile: LCP 2256ms satisfies LCP<=2500; fails on TBT 210ms (>200), not LCP.",
+    "US /us/favorites mobile: CLS 0.054 satisfies CLS<=0.1; fails performance 0.87 and TBT 475.",
+    "/us/workspaces/sld mobile: TBT 773ms primary failure.",
+    "/us/tools/facility/battery-capacity mobile: TBT 533ms.",
+    "/us/tools/electrical/solar-panel-calculator mobile: TBT 213ms."
+  ],
+  "failGroupsDetail": [
+    { "path": "/tools", "device": "mobile", "tbt": 210 },
+    { "path": "/tools/electrical/three-phase-current", "device": "mobile", "lcp": 2256.09, "tbt": 210 },
+    { "path": "/us/favorites", "device": "mobile", "performance": 0.87, "cls": 0.054, "tbt": 475 },
+    { "path": "/us/workspaces/sld", "device": "mobile", "tbt": 772.5 },
+    { "path": "/us/tools/facility/battery-capacity", "device": "mobile", "tbt": 533 },
+    { "path": "/us/tools/electrical/solar-panel-calculator", "device": "mobile", "tbt": 213 }
+  ]
+}

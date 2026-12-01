@@ -7,6 +7,7 @@ import { CalculatorExplain } from "@/components/calculators/calculator-explain";
 import { EngineeringDisclaimer } from "@/components/calculators/engineering-disclaimer";
 import { TechnicalDisclosure } from "@/components/calculators/technical-disclosure";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { buildHandoffHref } from "@/lib/calculations/handoff";
 import {
   LOAD_CATEGORIES,
@@ -42,6 +43,10 @@ const cableStore = persist("voltdesk:cable-schedule", [] as unknown[]);
 
 const computedCell = "bg-info px-2 py-2 tabular-nums text-muted";
 const inputCell = "h-9 w-full min-w-[4.5rem] rounded border border-border bg-surface px-1";
+
+function rowFieldLabel(row: LoadRow, column: string) {
+  return `${row.name || "부하"} ${column}`;
+}
 
 function ReviewLinks({
   power,
@@ -251,7 +256,7 @@ export function LoadScheduleClient() {
         <p className="text-xs text-muted">테두리 있는 칸은 입력, 색 있는 칸은 자동 계산입니다.</p>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+      <HorizontalScrollRegion label="부하 일람표" className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="min-w-[1380px] w-full text-sm">
           <thead className="bg-info text-left text-xs">
             <tr>
@@ -293,10 +298,10 @@ export function LoadScheduleClient() {
                     <input type="radio" name="load-row" checked={selectedId === row.id} onChange={() => setSelectedId(row.id)} aria-label={`${row.name || "부하"} 선택`} />
                   </td>
                   <td className="p-1">
-                    <input className={inputCell} value={row.name} onChange={(e) => patch(row.id, "name", e.target.value)} />
+                    <input className={inputCell} aria-label={rowFieldLabel(row, "부하명")} value={row.name} onChange={(e) => patch(row.id, "name", e.target.value)} />
                   </td>
                   <td className="p-1">
-                    <select className="h-9 rounded border border-border bg-surface" value={row.category} onChange={(e) => patch(row.id, "category", e.target.value)}>
+                    <select className="h-9 rounded border border-border bg-surface" aria-label={rowFieldLabel(row, "분류")} value={row.category} onChange={(e) => patch(row.id, "category", e.target.value)}>
                       {LOAD_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
                           {c}
@@ -307,23 +312,35 @@ export function LoadScheduleClient() {
                       ) : null}
                     </select>
                   </td>
-                  {(["qty", "unitKw"] as const).map((key) => (
+                  {(
+                    [
+                      ["qty", "수량"],
+                      ["unitKw", "단위kW"],
+                    ] as const
+                  ).map(([key, label]) => (
                     <td key={key} className="p-1">
-                      <input inputMode="decimal" className={inputCell} value={row[key]} onChange={(e) => patch(row.id, key, e.target.value)} />
+                      <input inputMode="decimal" className={inputCell} aria-label={rowFieldLabel(row, label)} value={row[key]} onChange={(e) => patch(row.id, key, e.target.value)} />
                     </td>
                   ))}
                   <td className={computedCell}>{p.connectedKw.toFixed(2)}</td>
                   <td className="p-1">
-                    <input inputMode="decimal" className={inputCell} value={row.efficiency} onChange={(e) => patch(row.id, "efficiency", e.target.value)} />
+                    <input inputMode="decimal" className={inputCell} aria-label={rowFieldLabel(row, "효율")} value={row.efficiency} onChange={(e) => patch(row.id, "efficiency", e.target.value)} />
                   </td>
                   <td className={computedCell}>{p.inputKw.toFixed(2)}</td>
-                  {(["pf", "demand", "coincidence", "voltage"] as const).map((key) => (
+                  {(
+                    [
+                      ["pf", "PF"],
+                      ["demand", "수용률"],
+                      ["coincidence", "동시"],
+                      ["voltage", "V"],
+                    ] as const
+                  ).map(([key, label]) => (
                     <td key={key} className="p-1">
-                      <input inputMode="decimal" className={inputCell} value={row[key]} onChange={(e) => patch(row.id, key, e.target.value)} />
+                      <input inputMode="decimal" className={inputCell} aria-label={rowFieldLabel(row, label)} value={row[key]} onChange={(e) => patch(row.id, key, e.target.value)} />
                     </td>
                   ))}
                   <td className="p-1">
-                    <select className="h-9 rounded border border-border bg-surface" value={row.phase} onChange={(e) => patch(row.id, "phase", e.target.value)}>
+                    <select className="h-9 rounded border border-border bg-surface" aria-label={rowFieldLabel(row, "상")} value={row.phase} onChange={(e) => patch(row.id, "phase", e.target.value)}>
                       <option value="3">3상</option>
                       <option value="1">단상</option>
                     </select>
@@ -331,6 +348,7 @@ export function LoadScheduleClient() {
                   <td className="p-1">
                     <select
                       className="h-9 rounded border border-border bg-surface"
+                      aria-label={rowFieldLabel(row, "극")}
                       value={row.pole ?? "RST"}
                       disabled={row.phase === "3"}
                       onChange={(e) => patch(row.id, "pole", e.target.value)}
@@ -342,14 +360,14 @@ export function LoadScheduleClient() {
                     </select>
                   </td>
                   <td className="p-1">
-                    <input className={inputCell} value={row.panel} onChange={(e) => patch(row.id, "panel", e.target.value)} />
+                    <input className={inputCell} aria-label={rowFieldLabel(row, "Panel")} value={row.panel} onChange={(e) => patch(row.id, "panel", e.target.value)} />
                   </td>
                   <td className={computedCell}>{p.demandKw.toFixed(2)}</td>
                   <td className={computedCell}>{p.demandKva.toFixed(2)}</td>
                   <td className={computedCell}>{p.demandKvar.toFixed(2)}</td>
                   <td className={computedCell}>{p.currentA.toFixed(1)}</td>
                   <td className="p-1">
-                    <input className={inputCell} value={row.remark} onChange={(e) => patch(row.id, "remark", e.target.value)} />
+                    <input className={inputCell} aria-label={rowFieldLabel(row, "비고")} value={row.remark} onChange={(e) => patch(row.id, "remark", e.target.value)} />
                   </td>
                   <td className="p-1">
                     <button type="button" className="text-xs text-danger-ink" onClick={() => setRows((c) => c.filter((r) => r.id !== row.id))}>
@@ -361,7 +379,7 @@ export function LoadScheduleClient() {
             })}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
 
       {selected ? (
         <div className="mt-3 rounded-2xl border border-border bg-card p-4">
@@ -437,7 +455,7 @@ export function LoadScheduleClient() {
       ) : null}
 
       <h2 className="mt-8 text-lg font-semibold">분류별 Summary</h2>
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card">
+      <HorizontalScrollRegion label="분류별 요약표" className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-info text-left text-xs">
             <tr>
@@ -461,10 +479,10 @@ export function LoadScheduleClient() {
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
 
       <h2 className="mt-8 text-lg font-semibold">Panel / DB별 Summary</h2>
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card">
+      <HorizontalScrollRegion label="Panel별 요약표" className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-info text-left text-xs">
             <tr>
@@ -496,7 +514,7 @@ export function LoadScheduleClient() {
             )}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
 
       <h2 className="mt-8 text-lg font-semibold">상별 부하 분석</h2>
       <section className="mt-3 grid gap-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-3">

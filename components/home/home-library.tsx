@@ -2,13 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import { SectionHeading } from "@/components/home/section-heading";
-import { ToolCard, ToolGrid } from "@/components/ui/tool-card";
-import { getToolById } from "@/lib/data/tools";
+import { ToolCard, ToolGrid, type ToolCardData } from "@/components/ui/tool-card";
 import { loadFavorites, subscribeStorage } from "@/lib/storage/local";
 
-export function HomeLibrary() {
+export function HomeLibrary({ catalog }: { catalog: ToolCardData[] }) {
   const favRaw = useSyncExternalStore(subscribeStorage, () => JSON.stringify(loadFavorites()), () => "[]");
-  const favs = (JSON.parse(favRaw) as string[]).map((id) => getToolById(id)).filter(Boolean).slice(0, 6);
+  const favs = (JSON.parse(favRaw) as string[]).map((id) => catalog.find(tool => tool.id === id)).filter(Boolean).slice(0, 6);
 
   if (favs.length === 0) return null;
 

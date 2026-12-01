@@ -62,9 +62,6 @@ export default function SourcesPage() {
                 <dt className="inline font-medium text-ink">국제 참고 · </dt>
                 <dd className="inline">{basis.relatedStandards?.join(" · ") ?? "없음"}</dd>
               </div>
-              {basis.relatedStandards && basis.relatedStandards.length > 0 ? (
-                <p className="text-xs leading-5">{INTERNATIONAL_REFERENCE_DISCLAIMER}</p>
-              ) : null}
               <div>
                 <dt className="inline font-medium text-ink">데이터 출처 · </dt>
                 <dd className="inline">{SOURCE_DATA_STATUS_LABEL[basis.sourceDataStatus]}</dd>
@@ -90,6 +87,9 @@ export default function SourcesPage() {
                 </dd>
               </div>
             </dl>
+            {basis.relatedStandards && basis.relatedStandards.length > 0 ? (
+              <p className="mt-2 text-xs leading-5 text-muted">{INTERNATIONAL_REFERENCE_DISCLAIMER}</p>
+            ) : null}
           </li>
         ))}
       </ul>

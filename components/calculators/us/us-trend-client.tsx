@@ -6,6 +6,8 @@ import { metric, review, roundTo, warning } from "@/lib/calculations/parse";
 import type { CalculationResult } from "@/lib/types";
 import { UsResultPanel } from "@/components/calculators/us/us-result-panel";
 import { localizeCalculationResult } from "@/lib/us/metrics-en";
+import { UsResultCopy } from "@/components/calculators/us/us-result-copy";
+import { usCalculatorPageUrl } from "@/lib/us/favorite-id";
 
 const SAMPLE = `# timestamp,value or one value per line
 100
@@ -88,7 +90,14 @@ export function UsTrendClient() {
         <button type="button" className="h-10 rounded-lg border border-border px-4 text-sm" onClick={()=>{setRaw(SAMPLE);setPrecision(2);setResult(null);setError('');}}>Reset</button>
       </div>
       {error ? <p role="alert" className="mt-3 text-sm text-danger-ink">{error}</p> : null}
-      {result ? <UsResultPanel result={result} /> : null}
+      {result ? (
+        <UsResultPanel
+          result={result}
+          actions={
+            <UsResultCopy mode="result" result={result} title="Trend analysis" pageUrl={usCalculatorPageUrl("trend-analysis")} />
+          }
+        />
+      ) : null}
     </div>
   );
 }

@@ -62,7 +62,11 @@
     "artifacts/us9b/next-public-v3/types/**/*.ts",
     "artifacts/us9b/next-public-v3/dev/types/**/*.ts",
     "artifacts/us9/next-public-v1/types/**/*.ts",
-    "artifacts/us9/next-public-v1/dev/types/**/*.ts"
+    "artifacts/us9/next-public-v1/dev/types/**/*.ts",
+    ".next-us9-closure/types/**/*.ts",
+    ".next-us9-closure/dev/types/**/*.ts",
+    ".next-webpack/types/**/*.ts",
+    ".next-webpack/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

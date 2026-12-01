@@ -13,8 +13,8 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function UsGuidePanel({ content, formula }: { content: UsCalculatorContent; formula: FormulaDefinition }) {
-  const formulaUs = localizeFormulaForUs(formula);
+export function UsGuidePanel({ content, formula }: { content: UsCalculatorContent; formula?: FormulaDefinition }) {
+  const formulaUs = formula ? localizeFormulaForUs(formula) : null;
   return (
     <div className="mt-10 space-y-8 border-t border-border pt-8">
       <Block title="Calculator overview">
@@ -29,7 +29,7 @@ export function UsGuidePanel({ content, formula }: { content: UsCalculatorConten
         </ol>
       </Block>
 
-      <Block title="Formula">
+      {formulaUs ? <Block title="Formula">
         <p className="font-mono text-base text-primary">{formulaUs.formula}</p>
         <ul className="mt-3 space-y-1 text-sm leading-6 text-muted">
           {formulaUs.variables.map((v) => (
@@ -40,7 +40,7 @@ export function UsGuidePanel({ content, formula }: { content: UsCalculatorConten
             </li>
           ))}
         </ul>
-      </Block>
+      </Block> : null}
 
       <Block title="Worked example">
         <p className="text-sm font-medium">{content.workedExample.title}</p>

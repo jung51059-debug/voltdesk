@@ -25,7 +25,7 @@ function engineMetric(slug: string, metric: string, input: Record<string, string
 describe('US-5 browser independent expectations', () => {
   it('writes artifacts/us5/browser-expectations.json with non-engine-echo sources', () => {
     const hints = buildBrowserIndependentExpectations();
-    expect(Object.keys(hints).length).toBe(61);
+    expect(Object.keys(hints).length).toBe(65);
     expect(Object.values(hints).every((h) => !h.source.includes('engine'))).toBe(true);
 
     for (const c of GROUP_A_CLOSURE) {

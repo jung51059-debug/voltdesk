@@ -15,7 +15,7 @@ describe('US-5 acceptance', () => {
   });
 
   it('US routable calculators', () => {
-    expect(usRoutableCount()).toBe(61);
+    expect(usRoutableCount()).toBe(65);
   });
 
   it('US guides preview', () => {

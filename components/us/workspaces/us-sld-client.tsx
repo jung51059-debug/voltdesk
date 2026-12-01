@@ -2,13 +2,11 @@
 
 import Link from "next/link";
 import {isUsNavigationVisible} from '@/lib/us/release-gate';
-import { useEffect } from "react";
 import { FavoriteButton } from "@/components/ui/favorite-button";
 import { SLD_KIND_LABEL, type SldEdge, type SldKind, type SldNode } from "@/lib/data/sld";
 import { US_SLD_KIND_LINKS } from "@/lib/data/sld-us";
 import { useUsDraft } from './use-us-draft';
 import { decodeUsSld } from '@/lib/us/workspaces/draft-shapes';
-import { pushRecentTool } from "@/lib/storage/local";
 
 type Draft = { nodes: SldNode[]; edges: SldEdge[] };
 
@@ -26,9 +24,7 @@ const DEFAULT_DRAFT:Draft = {
 
 export function UsSldClient() {
   const [draft,setDraft,storageError]=useUsDraft('voltdesk:us:sld-draft',DEFAULT_DRAFT,decodeUsSld);
-  useEffect(() => {
-    pushRecentTool("us-ws-sld");
-  }, []);
+
 
   function addNode(kind: SldKind) {
     const id = `N${draft.nodes.length + 1}`;

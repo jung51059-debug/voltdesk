@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { US_ROUTABLE_SLUGS } from '@/lib/us/us-routable-slugs';
 import { getUsCalculatorContent } from '@/lib/us/content/registry';
-import { KO_REFERENCE_ANALYSIS } from '@/lib/us/guides/ko-reference-inventory';
 import { US_PUBLISHED_GUIDES, US_GUIDE_SLUGS } from '@/lib/us/guides/published-guides';
 import { US_TECHNICAL_SOURCES } from '@/lib/us/sources/technical-sources';
 import { validateInternalLink, guidePath, calculatorPath } from '@/lib/us/linking/content-links';
@@ -144,11 +143,12 @@ describe('US-5 deliverables', () => {
     expect(existsSync('artifacts/us5/browser-expectations.json')).toBe(true);
     if (existsSync('PHASE-US5-WORKED-EXAMPLE-QA.csv')) {
       const n = readFileSync('PHASE-US5-WORKED-EXAMPLE-QA.csv', 'utf8').trim().split('\n').length - 1;
-      expect(n).toBe(61);
+      expect(n).toBe(65);
     }
   });
 
   it('guide count', () => {
-    expect(US_GUIDE_SLUGS.length).toBe(10);
+    expect(US_GUIDE_SLUGS.length).toBe(13);
+    expect(US_PUBLISHED_GUIDES.length).toBe(US_GUIDE_SLUGS.length);
   });
 });

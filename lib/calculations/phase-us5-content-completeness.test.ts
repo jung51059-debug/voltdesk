@@ -14,8 +14,8 @@ const REQUIRED_KEYS = [
   'references',
 ] as const;
 
-describe('US-5 calculator English content (61)', () => {
-  expect(US_ROUTABLE_SLUGS).toHaveLength(61);
+describe('US-5 calculator English content (65)', () => {
+  expect(US_ROUTABLE_SLUGS).toHaveLength(65);
 
   for (const slug of US_ROUTABLE_SLUGS) {
     it(`${slug}: guide sections populated`, () => {

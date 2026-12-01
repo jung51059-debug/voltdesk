@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import {isUsNavigationVisible} from '@/lib/us/release-gate';
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { toCsv, type CableRow } from "@/lib/calculations/schedules";
 import { downloadText } from "@/lib/storage/persist";
 import { useUsDraft } from './use-us-draft';
 import { decodeUsCables } from '@/lib/us/workspaces/draft-shapes';
-import { pushRecentTool } from "@/lib/storage/local";
 
 const STORAGE_KEY = "voltdesk:us:cable-schedule";
 
@@ -37,9 +36,7 @@ export function UsCableScheduleClient() {
   const [rows,setRows,storageError]=useUsDraft(STORAGE_KEY,DEFAULT_ROWS,decodeUsCables);
   const invalid=rows.some(row=>![row.voltage,row.current,row.length,row.vdPct].every(Number.isFinite)||row.voltage<=0||row.current<0||row.length<0||row.vdPct<0);
 
-  useEffect(() => {
-    pushRecentTool("us-ws-cable-schedule");
-  }, []);
+
 
 
   function patch(id: string, key: keyof CableRow, value: string) {
@@ -73,7 +70,7 @@ export function UsCableScheduleClient() {
         <FavoriteButton toolId="us-ws-cable-schedule" toolName="Cable schedule" />
       </header>
       {invalid?<p role="alert" className="mb-4 text-danger-ink">Check feeder entries: voltage must be positive; current, one-way length and drop notes must be finite and nonnegative.</p>:null}
-      <div className="overflow-x-auto">
+      <HorizontalScrollRegion label="Cable schedule table" className="overflow-x-auto">
         <table className="min-w-[900px] w-full text-sm">
           <thead>
             <tr className="text-left text-muted">
@@ -96,7 +93,7 @@ export function UsCableScheduleClient() {
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
       <div className="mt-4 flex gap-2">
         <button type="button" className="rounded-lg border px-3 py-2 text-sm" onClick={() => setRows((r) => [...r, empty()])}>
           Add feeder

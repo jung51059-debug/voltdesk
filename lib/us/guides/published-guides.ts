@@ -1,5 +1,8 @@
 import type { UsGuideRecord } from './types';
 import { applyUs7GuideReview } from './us7-guide-review';
+import { applyUs12d4GuideReview } from './us12d4-review';
+import { INTERNAL_EV_CHARGING_GUIDE, INTERNAL_SOLAR_PANELS_GUIDE } from './internal-f12-guides';
+import { INTERNAL_PUE_GUIDE } from './internal-pue-guide';
 
 const openStaxPower: UsGuideRecord['references'][number] = {
   title: 'OpenStax University Physics Vol. 2 — Power in AC circuits',
@@ -428,9 +431,13 @@ export const US_PUBLISHED_GUIDES: UsGuideRecord[] = [
     publicationStatus: 'review',
     indexable: false,
   },
+  INTERNAL_SOLAR_PANELS_GUIDE,
+  INTERNAL_EV_CHARGING_GUIDE,
+  INTERNAL_PUE_GUIDE,
 ];
 
 applyUs7GuideReview(US_PUBLISHED_GUIDES);
+applyUs12d4GuideReview(US_PUBLISHED_GUIDES);
 export const US_GUIDE_SLUGS = US_PUBLISHED_GUIDES.map((g) => g.slug);
 
 export function getUsGuide(slug: string): UsGuideRecord | undefined {

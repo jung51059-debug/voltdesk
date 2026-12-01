@@ -39,6 +39,7 @@ const METRIC_LABELS: Record<string, string> = {
   loss: "Total loss",
   noLoad: "No-load loss",
   loadLoss: "Load loss",
+  poles: "Pole count",
   lumens: "Total lumens",
   flux: "Luminous flux",
   density: "Power density",
@@ -103,6 +104,67 @@ function translateFieldName(ko: string): string {
   return FIELD_NAME_KO_EN[ko] ?? (ko.replace(/[을를은는이가]/g, "").trim() || "value");
 }
 
+/** Physical units emitted by shared KR engines — never run generic KO fallbacks on these. */
+const METRIC_UNIT_KO_EN: Record<string, string> = {
+  "%": "%",
+  Hz: "Hz",
+  h: "h",
+  min: "min",
+  s: "s",
+  A: "A",
+  V: "V",
+  W: "W",
+  kW: "kW",
+  kWh: "kWh",
+  kVA: "kVA",
+  kvar: "kvar",
+  kWp: "kWp",
+  kV: "kV",
+  kA: "kA",
+  VA: "VA",
+  var: "var",
+  lm: "lm",
+  lx: "lx",
+  "W/m²": "W/m²",
+  "W/m2": "W/m²",
+  "Ω": "Ω",
+  "Ω·m": "Ω·m",
+  "Ω·mm²/m": "Ω·mm²/m",
+  "Ω/km": "Ω/km",
+  "mm²": "mm²",
+  "m²": "m²",
+  m: "m",
+  "r/min": "rpm",
+  rpm: "rpm",
+  극: "poles",
+  poles: "poles",
+  "회/h": "starts/h",
+  "회": "count",
+  차: "harmonic order",
+  개: "qty",
+  장: "units",
+  원: "KRW/yr est.",
+  pu: "pu",
+  "—": "—",
+  "V 또는 A": "V or A",
+  "A√s/mm²": "A√s/mm²",
+  "L/kWh": "L/kWh",
+  "A/mm²": "A/mm²",
+  "kcmil": "kcmil",
+};
+
+export function localizeMetricUnit(unit: string | undefined): string | undefined {
+  if (!unit) return unit;
+  const mapped = METRIC_UNIT_KO_EN[unit];
+  if (mapped) return mapped;
+  const ctScaled = unit.match(/^:(\d+)A 환산$/);
+  if (ctScaled) return `:${ctScaled[1]}A CT ratio`;
+  if (/^\/\d+A$/.test(unit)) return `${unit} rated`;
+  if (!HANGUL.test(unit)) return unit;
+  if (unit.includes("/")) return unit.replaceAll("회", "starts").replaceAll("분", "min").replaceAll("시간", "h");
+  return unit;
+}
+
 export function usSanitizeRemainingKo(text: string, kind: "step" | "warning" | "value" | "label"): string {
   const t = translateKoEngineText(text);
   if (!HANGUL.test(t)) return t;
@@ -132,6 +194,7 @@ export function localizeCalculationResult(result: CalculationResult): Calculatio
       ...m,
       label: METRIC_LABELS[m.id] ?? usSanitizeRemainingKo(m.label, "label"),
       hint: m.hint ? usSanitizeRemainingKo(m.hint, "warning") : undefined,
+      unit: m.unit ? localizeMetricUnit(m.unit) : undefined,
     })),
     inputSummary: result.inputSummary?.map((row) => ({
       label: INPUT_SUMMARY_LABELS[row.label] ?? usSanitizeRemainingKo(row.label, "label"),
@@ -196,7 +259,9 @@ export function localizeFailure(failure: CalculationFailure): CalculationFailure
 
 function finalizeUsStrings<T>(value: T): T {
   return JSON.parse(
-    JSON.stringify(value, (_key, val) => (typeof val === "string" ? usSanitizeRemainingKo(val, "value") : val)),
+    JSON.stringify(value, (key, val) =>
+      typeof val === "string" ? (key === "unit" ? localizeMetricUnit(val) ?? val : usSanitizeRemainingKo(val, "value")) : val,
+    ),
   ) as T;
 }
 

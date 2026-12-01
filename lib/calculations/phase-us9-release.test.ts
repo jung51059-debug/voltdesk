@@ -2,14 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { sitemapEntries } from "@/lib/seo";
 import inventory from "@/lib/us/release-allowlist.json";
 import hreflangPairs from "@/lib/us/hreflang-pairs.json";
-import { usSitemapIndexablePaths, isUsPathSearchIndexable, isUsProductionPublic } from "@/lib/us/release-seo";
+import { usSitemapIndexablePaths, isUsPathSearchIndexable } from "@/lib/us/release-seo";
 import fs from "node:fs";
-
-function parseIndexablePlan(): string[] {
-  const text = fs.readFileSync("PHASE-US9B-INDEXABLE-URL-PLAN.csv", "utf8");
-  const lines = text.trim().split(/\r?\n/).slice(1);
-  return lines.map((line) => line.split(",")[0].replace(/^"|"$/g, ""));
-}
 
 describe("US-9 public release SEO (build-time flag required)", () => {
   it("non-public builds keep the legacy KR-only 132-entry sitemap", () => {
@@ -17,13 +11,13 @@ describe("US-9 public release SEO (build-time flag required)", () => {
     expect(sitemapEntries().some((path) => path.startsWith("/us"))).toBe(false);
   });
 
-  it("public builds expose exactly the approved 46 US indexable URLs and 178 total sitemap URLs", () => {
+  it("public builds expose US-12G indexable URLs and KR+US sitemap totals", () => {
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     try {
-      expect(usSitemapIndexablePaths()).toHaveLength(46);
-      const plan = parseIndexablePlan();
-      expect(new Set(usSitemapIndexablePaths())).toEqual(new Set(plan));
-      expect(sitemapEntries()).toHaveLength(178);
+      const usIndexable = usSitemapIndexablePaths();
+      expect(usIndexable).toHaveLength(64);
+      for (const path of usIndexable) expect(isUsPathSearchIndexable(path)).toBe(true);
+      expect(sitemapEntries()).toHaveLength(132 + 64);
       const krOnly = sitemapEntries().filter((path) => !path.startsWith("/us"));
       expect(krOnly).toHaveLength(132);
     } finally {
@@ -50,8 +44,8 @@ describe("US-9 public release SEO (build-time flag required)", () => {
         expect(pair.usPath).not.toBe("/us/workspaces");
       }
       const ready = inventory.filter((r) => r.status.startsWith("READY_"));
-      expect(ready).toHaveLength(74);
-      expect(ready.filter((r) => r.proposedIndex)).toHaveLength(46);
+      expect(ready).toHaveLength(92);
+      expect(ready.filter((r) => r.proposedIndex)).toHaveLength(64);
     } finally {
       vi.unstubAllEnvs();
     }

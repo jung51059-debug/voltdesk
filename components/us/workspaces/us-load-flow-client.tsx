@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { FavoriteButton } from "@/components/ui/favorite-button";
 import { usRadialLoadFlow } from "@/lib/us/workspaces/load-flow-en";
 import type { FlowBranch, FlowBus } from "@/lib/calculations/schedules";
 import { useUsDraft } from './use-us-draft';
 import { decodeUsFlow } from '@/lib/us/workspaces/draft-shapes';
-import { pushRecentTool } from "@/lib/storage/local";
 import { US_ELECTRICAL_SAFETY_NOTE } from '@/lib/us/sources/electrical-safety';
 
 type Draft = { vBase: number; buses: FlowBus[]; branches: FlowBranch[] };
@@ -23,9 +22,7 @@ const defaultDraft: Draft = {
 
 export function UsLoadFlowClient() {
   const [draft, setDraft, storageError] = useUsDraft<Draft>(STORAGE_KEY,defaultDraft,decodeUsFlow);
-  useEffect(() => {
-    pushRecentTool("us-ws-load-flow");
-  }, []);
+
   const result = useMemo(() => usRadialLoadFlow(draft.buses, draft.branches, draft.vBase), [draft]);
 
   return (

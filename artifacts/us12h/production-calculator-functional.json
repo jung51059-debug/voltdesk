@@ -1,0 +1,1486 @@
+{
+  "base": "https://ampory.vercel.app",
+  "deploymentId": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew",
+  "rows": [
+    {
+      "slug": "single-phase-current",
+      "path": "/us/tools/electrical/single-phase-current",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Single-phase load current calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 27.78,
+            "text": "27.78A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "three-phase-current",
+      "path": "/us/tools/electrical/three-phase-current",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Three-phase load current calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 34.37,
+            "text": "34.37A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "amp-to-kw",
+      "path": "/us/tools/electrical/amp-to-kw",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Current to power calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 73.16,
+            "text": "73.16kW"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "kw-kva-hp",
+      "path": "/us/tools/electrical/kw-kva-hp",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "kW / kVA / HP converter"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 43.37,
+            "text": "43.37kVA"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "power-factor",
+      "path": "/us/tools/electrical/power-factor",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Power factor calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 0.801,
+            "text": "0.801—"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "power-triangle",
+      "path": "/us/tools/electrical/power-triangle",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "kW kVAR kVA triangle"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 216.33,
+            "text": "216.33kVA"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "power-factor-correction",
+      "path": "/us/tools/electrical/power-factor-correction",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Power factor correction"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 21.58,
+            "text": "21.58kvar"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "motor-slip",
+      "path": "/us/tools/electrical/motor-slip",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Motor slip and synchronous speed"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 2.78,
+            "text": "2.78%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "motor-acceleration",
+      "path": "/us/tools/electrical/motor-acceleration",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Motor acceleration time"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 7.33,
+            "text": "7.33s"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-load",
+      "path": "/us/tools/electrical/transformer-load",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Transformer capacity and load ratio calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 86.36,
+            "text": "86.36%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-current",
+      "path": "/us/tools/electrical/transformer-current",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Transformer rated current"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 902.11,
+            "text": "902.11A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-loss",
+      "path": "/us/tools/electrical/transformer-loss",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Transformer losses"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 2.5,
+            "text": "2.5kW"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-impedance",
+      "path": "/us/tools/electrical/transformer-impedance",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Transformer Impedance — Selected Side"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Selected-side base impedance": 0.3072,
+            "Selected-side impedance magnitude": 0.017664,
+            "Percent impedance": 5.75,
+            "Other-side impedance magnitude": 11.921735666666667
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "rlc-impedance",
+      "path": "/us/tools/electrical/rlc-impedance",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "RLC Impedance Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 14.9947446,
+            "text": "14.9947446 Ω"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "ct-ratio",
+      "path": "/us/tools/electrical/ct-ratio",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "CT ratio"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 3.75,
+            "text": "3.75A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "pt-ratio",
+      "path": "/us/tools/electrical/pt-ratio",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "PT VT ratio"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 103.92,
+            "text": "103.92—"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "busbar",
+      "path": "/us/tools/electrical/busbar",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Busbar review"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 0.8,
+            "text": "0.8A/mm²"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "lighting-density",
+      "path": "/us/tools/electrical/lighting-density",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Lighting power density"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 12,
+            "text": "12W/m²"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "field-compare",
+      "path": "/us/tools/facility/field-compare",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Design versus measured"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": -1.67,
+            "text": "-1.67%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "duty-cycle",
+      "path": "/us/tools/facility/duty-cycle",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Equipment runtime ratio"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 50,
+            "text": "50%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "trend-analysis",
+      "path": "/us/tools/facility/trend-analysis",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Trend statistics"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 101,
+            "text": "101"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "retrofit-compare",
+      "path": "/us/tools/facility/retrofit-compare",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Baseline versus proposed energy"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 250000,
+            "text": "250,000kWh"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "equipment-load",
+      "path": "/us/tools/facility/equipment-load",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Equipment load factor"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 70,
+            "text": "70%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "energy-intensity",
+      "path": "/us/tools/facility/energy-intensity",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Energy intensity"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 200,
+            "text": "200kWh/m²"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "motor-current",
+      "path": "/us/tools/electrical/motor-current",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Motor Running Current Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 57.3489,
+            "text": "57.3489A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "motor-starting",
+      "path": "/us/tools/electrical/motor-starting",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Motor Starting Current — Nameplate Multiplier"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Estimated starting line current": 360,
+            "Nameplate running line current": 60
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-sizing",
+      "path": "/us/tools/electrical/transformer-sizing",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Transformer Demand kVA — User Margin"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Demand-based capacity": 125,
+            "Electrical demand apparent power": 125,
+            "Separate voltage-current capacity": 83.1384387633061
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "ups-backup-time",
+      "path": "/us/tools/facility/ups-backup-time",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "UPS Runtime — Ideal Energy Balance"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Estimated runtime": 288,
+            "Estimated runtime hours": 4.8,
+            "Usable AC energy": 4.8,
+            "Nominal bank energy": 4800
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "ups-capacity",
+      "path": "/us/tools/facility/ups-capacity",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "UPS W and VA Requirement"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Design real power": 40,
+            "Design load apparent power": 50,
+            "Required UPS apparent rating": 50
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "battery-capacity",
+      "path": "/us/tools/facility/battery-capacity",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Battery Nominal Capacity — Energy Balance"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Required nominal bank capacity": 20.833333333333332,
+            "Required nominal energy": 1,
+            "Target runtime": 1
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "generator-load",
+      "path": "/us/tools/facility/generator-load",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Generator Loading Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 64,
+            "text": "64%"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "generator-fuel",
+      "path": "/us/tools/facility/generator-fuel",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Generator Fuel Consumption Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 726.7991,
+            "text": "726.7991L"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "monthly-energy",
+      "path": "/us/tools/facility/monthly-energy",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Monthly Energy Comparison Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 4458.5253,
+            "text": "4,458.5253kWh"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "yoy-energy",
+      "path": "/us/tools/facility/yoy-energy",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Year-over-Year Energy Comparison"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 1400,
+            "text": "1,400kWh"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "energy-cost",
+      "path": "/us/tools/facility/energy-cost",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Electricity Cost Estimate"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 3354,
+            "text": "3,354USD"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "pm-interval",
+      "path": "/us/tools/facility/pm-interval",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Preventive Maintenance Hour Interval"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 150,
+            "text": "150h"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "cable-impedance",
+      "path": "/us/tools/electrical/cable-impedance",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Cable Impedance — User R/X"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Effective resistance": 0.01,
+            "Effective reactance": 0.002,
+            "Impedance magnitude": 0.01019803902718557
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "cable-resistance",
+      "path": "/us/tools/electrical/cable-resistance",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Conductor Resistance — User Resistivity"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Resistance": 0.15881271385951,
+            "Nominal area": 3.308772876111477
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "voltage-drop",
+      "path": "/us/tools/electrical/voltage-drop",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Voltage Drop — Balanced Circuit"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Effective resistance": 0.01,
+            "Effective reactance": 0.002,
+            "Impedance magnitude": 0.01019803902718557,
+            "Voltage drop": 0.39487119154832545,
+            "Voltage drop percent": 0.32905932629027124,
+            "Receiving-end voltage estimate": 119.60512880845168,
+            "Conductor power loss": 8
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "path-voltage-drop",
+      "path": "/us/tools/electrical/path-voltage-drop",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Path Voltage Drop — User Segment Currents"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Effective resistance": 0.01,
+            "Effective reactance": 0.002,
+            "Impedance magnitude": 0.01019803902718557,
+            "Segment 1 drop": 0.39487119154832545,
+            "Segment 1 loss": 8,
+            "Segment 2 drop": 0.19743559577416273,
+            "Segment 2 loss": 2,
+            "Voltage drop": 0.5923067873224882,
+            "Voltage drop percent": 0.4935889894354068,
+            "Receiving-end voltage estimate": 119.40769321267751,
+            "Conductor power loss": 10
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "cable-parallel",
+      "path": "/us/tools/electrical/cable-parallel",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Identical Parallel Conductors"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Effective resistance": 0.01,
+            "Effective reactance": 0.002,
+            "Impedance magnitude": 0.01019803902718557,
+            "Current per identical conductor": 20
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "ohms-law",
+      "path": "/us/tools/electrical/ohms-law",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Ohm's Law Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 24,
+            "text": "24"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "wire-size-converter",
+      "path": "/us/tools/electrical/wire-size-converter",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "AWG / mm² / kcmil Converter"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 3.30877288,
+            "text": "3.30877288"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "contract-power-current",
+      "path": "/us/tools/electrical/contract-power-current",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Service Load Current Estimate"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 334.114739,
+            "text": "334.114739A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "cable-ampacity",
+      "path": "/us/tools/electrical/cable-ampacity",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "User-Supplied Ampacity Check"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 82.72,
+            "text": "82.72A"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "conduit-fill-physical",
+      "path": "/us/tools/electrical/conduit-fill-physical",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Conduit Fill — Physical Areas"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "actual": 8.53,
+            "text": "Fill ≈ 8.53 % of raceway area (physical sum only)\n\nCopy results"
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "data-center-pue",
+      "path": "/us/tools/facility/data-center-pue",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Data Center PUE — Site Energy"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Site-energy PUE for the entered period": 1.5
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "solar-panel-calculator",
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Solar Panel Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Required system size": 7.5,
+            "Required panels (rounded up)": 19,
+            "Installed DC capacity": 7.6,
+            "Estimated daily generation": 30.4,
+            "Estimated annual generation": 11096
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "ev-charging-cost",
+      "path": "/us/tools/facility/ev-charging-cost",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "EV Charging Cost Calculator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Battery energy to charge": 45,
+            "Grid energy (AC meter)": 50,
+            "Charging electricity cost": 8,
+            "Estimated charging time": 6.944444444444445
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    },
+    {
+      "slug": "electrical-load-estimator",
+      "path": "/us/tools/electrical/electrical-load-estimator",
+      "checks": [
+        {
+          "id": "remote200",
+          "status": "PASS",
+          "detail": "Electrical Load Estimator"
+        },
+        {
+          "id": "independent-numeric",
+          "status": "PASS",
+          "detail": {
+            "Connected load": 4,
+            "Estimated demand load": 3.2,
+            "Connected current": 16.666666666666668,
+            "Estimated demand current": 13.333333333333334
+          }
+        },
+        {
+          "id": "calculate",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "id": "favorite-toggle",
+          "status": "PASS",
+          "detail": "true"
+        }
+      ]
+    }
+  ]
+}

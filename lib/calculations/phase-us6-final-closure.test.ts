@@ -5,6 +5,10 @@ import {
   usRoutablePageCount,
   usSearchIndexRecordCount,
 } from '@/lib/us/route-inventory';
+import { US_GUIDE_SLUGS } from '@/lib/us/guides/published-guides';
+import { US_WORKSPACES } from '@/lib/us/workspaces/inventory';
+import { getHubCategories } from '@/lib/data/categories';
+import { US_ROUTABLE_SLUGS } from '@/lib/us/us-routable-slugs';
 
 const DELIVERABLES = [
   'PHASE-US6-IMPLEMENTATION-REPORT.md',
@@ -37,10 +41,11 @@ describe('US-6 final closure deliverables', () => {
   it('route inventory is exact not estimate', () => {
     const pages = usRoutablePageCount();
     const total = buildUsRouteInventory().length;
-    expect(pages).toBe(6 + 61 + 10 + 4 + 16 + 9);
+    expect(pages).toBe(
+      6 + US_ROUTABLE_SLUGS.length + US_GUIDE_SLUGS.length + US_WORKSPACES.length + getHubCategories().length + 9,
+    );
     expect(total).toBe(pages + 2);
-    // US-7 includes the three US-only calculators omitted from the original search index.
-    expect(usSearchIndexRecordCount()).toBe(95);
+    expect(usSearchIndexRecordCount()).toBe(102); // Includes the four US-only calculators registered in G-0 Completion.
   });
 
   it('US-6 browser matrix row count = pages × 5 viewports', () => {

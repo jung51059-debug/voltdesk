@@ -12,6 +12,8 @@ import { usCalculatorJsonLd, usCalculatorMetadata } from "@/lib/us/seo-calculato
 import { GROUP_B_TOOLS } from '@/lib/us/group-b-tools';
 import { UsGroupBPage } from '@/components/calculators/us/us-group-b-page';
 import { usPageMetadata } from '@/lib/seo-us';
+import { validationModel } from '@/lib/us/validated-calculators';
+import { UsValidatedCalculator } from '@/components/calculators/us/us-validated-calculator';
 
 const DEDICATED = new Set(["trend-analysis"]);
 
@@ -40,6 +42,7 @@ export async function generateStaticParams() {
 
 export default async function UsFacilityToolPage({ params }: Props) {
   const { slug } = await params;
+  if (validationModel(slug)) return <UsValidatedCalculator key={slug} slug={slug} />;
   const groupB=GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='facility');
   if(groupB) return <UsGroupBPage spec={groupB}/>;
   const entry = getUsCalculatorByUsSlug(slug);

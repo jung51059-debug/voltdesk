@@ -18,6 +18,8 @@ import { GROUP_C_TOOLS } from '@/lib/us/group-c-tools';
 import { UsGroupCPage } from '@/components/calculators/us/us-group-c-page';
 import { UsConduitFillPage } from '@/components/calculators/us/us-conduit-fill-page';
 import { isUsProductionPublic } from '@/lib/us/release-seo';
+import { validationModel } from '@/lib/us/validated-calculators';
+import { UsValidatedCalculator } from '@/components/calculators/us/us-validated-calculator';
 
 const DEDICATED_ROUTES = new Set(["rlc-impedance"]);
 const NEW_TOOL_SLUGS = new Set<string>(US_NEW_TOOLS.map((tool) => tool.slug));
@@ -70,6 +72,7 @@ export async function generateStaticParams() {
 
 export default async function UsElectricalToolPage({ params }: Props) {
   const { slug } = await params;
+  if (validationModel(slug)) return <UsValidatedCalculator key={slug} slug={slug} />;
   if (NEW_TOOL_SLUGS.has(slug)) return <UsNewToolPage slug={slug} />;
   if (slug === 'conduit-fill-physical') return <UsConduitFillPage />;
   if(US_CABLE_TOOLS.some(tool=>tool.slug===slug)) return <UsCablePage slug={slug}/>;

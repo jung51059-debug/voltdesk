@@ -8,9 +8,8 @@ export function CategoryTabs({
   items: { id: string; slug: string; name: string }[];
 }) {
   return (
-    <div
+    <nav
       className="mb-8 flex gap-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-      role="tablist"
       aria-label="분류"
     >
       {items.map((item) => (
@@ -25,6 +24,6 @@ export function CategoryTabs({
       <Link href="/tools" className="shrink-0 rounded-full bg-info px-3 py-1.5 text-sm font-medium text-primary">
         전체
       </Link>
-    </div>
+    </nav>
   );
 }

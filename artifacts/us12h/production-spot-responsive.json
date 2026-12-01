@@ -1,0 +1,1020 @@
+{
+  "deploymentId": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew",
+  "checkedAt": "2026-12-01T06:15:21.707Z",
+  "overflowCount": 0,
+  "axeViolations": 0,
+  "frames": [
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/tools",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/favorites",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/search",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "light",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "axe": [
+    {
+      "path": "/",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/tools",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/tools",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/favorites",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/search",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "violations": 0,
+      "incomplete": 0
+    }
+  ]
+}

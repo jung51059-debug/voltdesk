@@ -1,0 +1,342 @@
+{
+  "uniqueValid": 84,
+  "groups": [
+    {
+      "path": "/",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 0.95,
+        "lcp": 1669.0277000000003,
+        "cls": 0,
+        "tbt": 229.16636657714844
+      },
+      "allGoals": false
+    },
+    {
+      "path": "/",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 387.03139999999996,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1070.8019,
+        "cls": 0,
+        "tbt": 68.5
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 302.96889999999996,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/tools",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 0.93,
+        "lcp": 1175.7432999999999,
+        "cls": 0,
+        "tbt": 311
+      },
+      "allGoals": false
+    },
+    {
+      "path": "/tools",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 344.4759,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1085.3984,
+        "cls": 0,
+        "tbt": 79
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 380.1017,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/tools/electrical/three-phase-current",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 0.94,
+        "lcp": 2269.8428000000004,
+        "cls": 0,
+        "tbt": 167.5
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/tools/electrical/three-phase-current",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 499.322,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/three-phase-current",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1070.4829,
+        "cls": 0,
+        "tbt": 75
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/three-phase-current",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 300.0937,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/rlc-impedance",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1068.7385,
+        "cls": 0,
+        "tbt": 59.5
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/rlc-impedance",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 300.88599999999997,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1069.6295,
+        "cls": 0,
+        "tbt": 86.5
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 299.6393,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/references/kw-vs-kva",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1069.9479999999999,
+        "cls": 0,
+        "tbt": 68
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/references/kw-vs-kva",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 301.15909999999997,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/search",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1077.5878,
+        "cls": 0,
+        "tbt": 70
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/search",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 309.3316,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/favorites",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1077.1783,
+        "cls": 0.014182716049382716,
+        "tbt": 64
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/favorites",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 308.99289999999996,
+        "cls": 0.001109645061728395,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1072.5763,
+        "cls": 0,
+        "tbt": 75.5
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 304.01890000000003,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/facility/battery-capacity",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1069.9079000000002,
+        "cls": 0,
+        "tbt": 90
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/facility/battery-capacity",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 297.5428,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "device": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 1068.3371,
+        "cls": 0,
+        "tbt": 58
+      },
+      "allGoals": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "device": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 1,
+        "lcp": 298.5206,
+        "cls": 0,
+        "tbt": 0
+      },
+      "allGoals": true
+    }
+  ],
+  "finishedAt": "2026-12-01T06:28:55.625Z"
+}

@@ -4,6 +4,8 @@ import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
 import { JsonLd } from '@/components/seo/json-ld';
 import { UsDevBanner } from '@/components/us/dev-banner';
 import { SITE } from '@/lib/types';
+import { FavoriteButton } from '@/components/ui/favorite-button';
+import { usFavoriteToolId } from '@/lib/us/favorite-id';
 
 export function UsCablePage({slug}:{slug:string}) {
   const tool=US_CABLE_TOOLS.find(t=>t.slug===slug)!;
@@ -28,7 +30,7 @@ export function UsCablePage({slug}:{slug:string}) {
   ];
   return <article className="mx-auto max-w-3xl space-y-7"><UsDevBanner/>
     <nav aria-label="Breadcrumb" className="text-sm"><Link href="/us">Home</Link> / <Link href="/us/tools/electrical">Electrical</Link> / {tool.title}</nav>
-    <h1 className="text-2xl font-semibold">{tool.title}</h1><p className="leading-7">{purposes[slug]}</p>
+    <header className="flex items-start justify-between gap-3"><div className="min-w-0"><h1 className="text-2xl font-semibold">{tool.title}</h1><p className="mt-2 leading-7">{purposes[slug]}</p></div><FavoriteButton toolId={usFavoriteToolId(slug)} toolName={tool.title} /></header>
     <UsCableWorkspace slug={slug}/>
     <section><h2 className="text-lg font-semibold">Overview</h2><p className="mt-2 leading-7">{purposes[slug]} US and SI inputs describe the same physical quantities. This local tool remains under technical source review.</p></section>
     <section><h2 className="text-lg font-semibold">How to Use</h2><ol className="mt-2 list-decimal space-y-2 pl-5"><li>Choose nominal AWG, custom kcmil or mm² and the conductor material.</li><li>Enter one-way length and conductor temperature, using ft or m and °F or °C.</li><li>For AC impedance, choose a justified inductance or manufacturer AC resistance and reactance at the actual frequency and temperature.</li>{isDrop?<li>Choose the actual load connection and voltage across the load. Enter each segment current and power factor. Basic mode ignores power factor and reactance; detailed mode includes them.</li>:null}<li>Calculate and read the result units and model warnings.</li></ol></section>

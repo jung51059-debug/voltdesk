@@ -1,0 +1,1519 @@
+{
+  "report": {
+    "checkedAt": "2026-12-01T06:05:55.524Z",
+    "base": "https://ampory.vercel.app",
+    "publicExpected": 227,
+    "publicPass": 227,
+    "heldExpected": 21,
+    "heldPass": 22,
+    "failures": [],
+    "sitemapLoc": 196,
+    "usHomeTitle": "Electrical engineering calculators and guides",
+    "usRobots": "index, follow",
+    "usNoPreviewAuth": true,
+    "ga": false,
+    "ads": false
+  },
+  "rows": [
+    {
+      "path": "/",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/about",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/completion-missing",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/contact",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/favorites",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/privacy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ats-vs-ctts",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/breaker-and-cable",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/cable-ampacity-and-installation",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/cable-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/cable-sizing-basics",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ct-100-5a",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ct-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/demand-vs-load-factor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/elb-rated-current-and-sensitivity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/fault-current-and-breaking-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/generator-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/grounding",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/kw-vs-kva",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/lux",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/mccb-vs-elb",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/motor-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/motor-kw-input-or-output",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/motor-start-voltage-dip",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/phase-unbalance-and-neutral",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/poor-power-factor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/power-factor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/power-factor-correction-location",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/short-circuit",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/single-phase-vs-three-phase",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/solar-pv",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/spd",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/transformer-load-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/transformer-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ups-on-generator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ups-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/ups-vs-generator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/vfd",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/voltage-drop",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/references/voltage-drop-principles",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/resources/electrical-qr-card",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/search",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/settings",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/sources",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/terms",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/advanced/arc-flash",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/advanced/lightning-risk",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/advanced/sld",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/advanced",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/cable",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/electrical-basics",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/facility-ops",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/field-verify",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/generator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/grounding",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/lighting",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/motor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/power-quality",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/power-system",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/protection",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/schedule",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/solar",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/transformer",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/categories/ups",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/amp-to-kw",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/breaker-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/busbar",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-ampacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-parallel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-resistance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/contract-power-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/ct-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/earth-conductor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/grounding-rod",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/harmonic-filter",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/kw-kva-hp",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/lighting-density",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/load-flow",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/lux",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/motor-acceleration",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/motor-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/motor-slip",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/motor-starting",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/path-voltage-drop",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/power-factor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/power-factor-correction",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/power-strip-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/power-triangle",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/protection-relay",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/pt-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/rlc-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/short-circuit",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/single-phase-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/soft-starter",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/soil-resistivity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/solar-pv",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/spd-helper",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/thd",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/three-phase-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-loss",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-parallel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/vfd-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/voltage-drop",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/battery-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/duty-cycle",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/energy-cost",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/energy-intensity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/equipment-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/field-compare",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/generator-fuel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/generator-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/generator-load-test",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/generator-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/generator-start-vd",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/monthly-energy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/phase-unbalance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/pm-interval",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/retrofit-compare",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/sensor-calibration",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/trend-analysis",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/ups-backup-time",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/ups-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/yoy-energy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/schedules/cable",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/schedules/load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/tools/schedules/panel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/about",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/contact",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/disclaimer",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/favorites",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/privacy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/awg-and-kcmil-explained",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/conduit-fill-physical-explained",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/data-center-pue-explained",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/ev-charging-cost-explained",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/grounding-vs-bonding-terms",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/references/how-many-solar-panels",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/kw-vs-kva",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/motor-horsepower-and-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/single-phase-vs-three-phase",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/references/split-phase-120-240",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/references/understanding-wire-ampacity-user-input",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/references/us-voltage-systems",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/references/voltage-drop-basics",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/search",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/settings",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/sources",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/terms",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/advanced",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/cable",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/electrical-basics",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/facility-ops",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/field-verify",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/generator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/grounding",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/lighting",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/motor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/power-quality",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/power-system",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/protection",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/schedule",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/solar",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/transformer",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/categories/ups",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/amp-to-kw",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/busbar",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-ampacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-parallel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-resistance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/conduit-fill-physical",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/contract-power-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/ct-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/electrical-load-estimator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/grounding-rod",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/harmonic-filter",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/kw-kva-hp",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/lighting-density",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/lux",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-acceleration",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-slip",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-starting",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/ohms-law",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/path-voltage-drop",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor-correction",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/power-triangle",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/protection-relay",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/pt-ratio",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/rlc-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/short-circuit",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/short-circuit",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/single-phase-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/soft-starter",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/soil-resistivity",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-pv",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/thd",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/three-phase-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-current",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-impedance",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-loss",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-parallel",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-sizing",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/vfd-sizing",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/voltage-drop",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/wire-size-converter",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/battery-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/data-center-pue",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/duty-cycle",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/energy-intensity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/equipment-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/field-compare",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/generator-fuel",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/generator-load",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/generator-load-test",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/generator-sizing",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/generator-start-vd",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/monthly-energy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/phase-unbalance",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/pm-interval",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/retrofit-compare",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/trend-analysis",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/ups-backup-time",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/ups-capacity",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/yoy-energy",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/workspaces",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/workspaces/cable-schedule",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/workspaces/load-flow",
+      "expected": 404,
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/us/workspaces/load-schedule",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "expected": 200,
+      "status": 200,
+      "pass": true
+    }
+  ]
+}

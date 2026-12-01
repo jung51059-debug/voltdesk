@@ -9,6 +9,13 @@ export const US_SEARCH_ALIASES:Record<string,string[]>={
   'awg-and-kcmil-explained':['wire gauge','conductor size','awg','kcmil'],
   'grounding-vs-bonding-terms':['grounding','bonding','equipment grounding'],
   'voltage-drop-basics':['voltage drop','voltage loss'],
+  'solar-panel-calculator':['solar panels','pv system size','how many panels'],
+  'ev-charging-cost':['ev charging cost','charge an electric car'],
+  'electrical-load-estimator':['electrical load estimate','demand load'],
+  'data-center-pue':['pue calculator','data center pue'],
+  'how-many-solar-panels':['solar panel count','pv sizing guide'],
+  'ev-charging-cost-explained':['ev charging explained'],
+  'data-center-pue-explained':['pue explained'],
 };
 export const US_CATEGORY_DESCRIPTIONS:Record<string,string>={
   'electrical-basics':'Current, real and apparent power, and electrical unit relationships for clearly specified circuit conditions.',

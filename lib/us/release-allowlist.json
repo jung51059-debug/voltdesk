@@ -128,8 +128,8 @@
   {
     "path": "/us/tools/electrical/transformer-impedance",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/rlc-impedance",
@@ -224,14 +224,14 @@
   {
     "path": "/us/tools/electrical/motor-starting",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/transformer-sizing",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/soft-starter",
@@ -242,20 +242,20 @@
   {
     "path": "/us/tools/facility/ups-backup-time",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/facility/ups-capacity",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/facility/battery-capacity",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/facility/generator-load",
@@ -332,32 +332,32 @@
   {
     "path": "/us/tools/electrical/cable-impedance",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/cable-resistance",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/voltage-drop",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/path-voltage-drop",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/cable-parallel",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/ohms-law",
@@ -634,5 +634,47 @@
     "kind": "sources",
     "status": "READY_NOINDEX",
     "proposedIndex": false
+  },
+  {
+    "path": "/us/tools/facility/data-center-pue",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/electrical/solar-panel-calculator",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/ev-charging-cost",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/electrical/electrical-load-estimator",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/references/how-many-solar-panels",
+    "kind": "guide",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/references/ev-charging-cost-explained",
+    "kind": "guide",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/references/data-center-pue-explained",
+    "kind": "guide",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   }
 ]

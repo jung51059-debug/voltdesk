@@ -6,6 +6,8 @@ import { convertEntry } from '@/lib/us/units';
 import { parseRlc } from "@/lib/calculations/impedance-engine";
 import { rlcDefaults } from "@/lib/calculations/impedance-schemas";
 import { ImpedanceTriangle, LineChart, PhaseWave } from "@/components/calculators/impedance-visuals";
+import { UsResultCopy } from "@/components/calculators/us/us-result-copy";
+import { usCalculatorPageUrl } from "@/lib/us/favorite-id";
 
 const US_DEFAULTS = { ...rlcDefaults, voltage: "208", frequency: "60" };
 
@@ -184,6 +186,28 @@ export function RlcImpedanceClientUs() {
                 ["Apparent power", result.s, "VA"],
                 ["Resonant frequency", result.resonance, "Hz"],
               ]}
+            />
+            <UsResultCopy
+              mode="plain"
+              title="RLC impedance"
+              pageUrl={usCalculatorPageUrl("rlc-impedance")}
+              inputs={[
+                { label: "Resistance R", value: `${values.r} ${values.rUnit}` },
+                { label: "Inductance L", value: `${values.l} ${values.lUnit}` },
+                { label: "Capacitance C", value: `${values.c} ${values.cUnit}` },
+                { label: "Frequency", value: `${values.frequency} ${values.frequencyUnit}` },
+                { label: "Voltage", value: `${values.voltage} ${values.voltageUnit}` },
+              ]}
+              results={[
+                ["Impedance magnitude |Z|", result.z, "Ω"],
+                ["Phase angle", result.angle, "°"],
+                ["Power factor", result.pf, ""],
+                ["RMS current", result.current, "A"],
+              ].map(([label, value, unit]) => ({
+                label: String(label),
+                value: `${fmt(typeof value === "number" ? value : Number(value))} ${unit}`.trim(),
+              }))}
+              notes={["Series RLC steady-state model at the entered frequency."]}
             />
             <p className="mt-3 break-all text-sm">
               Z = {fmt(result.r)} {result.x < 0 ? "−" : "+"} j{fmt(Math.abs(result.x))} Ω

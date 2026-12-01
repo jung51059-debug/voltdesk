@@ -1,0 +1,10 @@
+{
+  "stage": "C:\\Users\\ksal3\\flutter-test\\electric\\artifacts\\us12h\\stage-production",
+  "createdAt": "2026-12-01T06:01:31.861Z",
+  "sourceSha256": "309063977c811f0b8d0643a6a129ea1fe53d914c801a4b9dbea9f9084dc5e990",
+  "files": 359,
+  "buildEnv": {
+    "AMPORY_US_PUBLIC_ACCESS": "true"
+  },
+  "rollbackDeploymentId": "dpl_BS4qgdB5dMMiQV88pWJ7JsLAUASr"
+}

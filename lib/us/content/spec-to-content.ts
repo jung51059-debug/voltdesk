@@ -5,6 +5,7 @@ import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
 import { US_NEW_TOOLS } from '@/lib/us/new-tools';
 import { sourcesForCalculator } from '@/lib/us/sources/technical-sources';
 import { US_ELECTRICAL_SAFETY_NOTE } from '@/lib/us/sources/electrical-safety';
+import { PUE_EXAMPLE_EXPECTED } from '@/lib/us/verification/us12d3-fixtures';
 
 
 const TYPE2_NOTE =
@@ -194,7 +195,7 @@ function fromConduitPhysical(): UsCalculatorContent {
   };
 }
 
-function fromNew(slug: string, title: string): UsCalculatorContent {
+function fromNew(slug: string): UsCalculatorContent {
   if (slug === 'ohms-law') {
     return {
       overview: 'Ohm’s law and DC power for a passive resistive element: solve for V, I, R, or P from any two independent positives.',
@@ -270,6 +271,180 @@ function fromNew(slug: string, title: string): UsCalculatorContent {
   };
 }
 
+const F12_SLUGS = new Set([
+  'data-center-pue',
+  'solar-panel-calculator',
+  'ev-charging-cost',
+  'electrical-load-estimator',
+]);
+
+function fromF12Expansion(slug: string): UsCalculatorContent {
+  const sharedLimit =
+    'Results are planning estimates only — not licensed design, utility interconnection approval, or NEC service sizing.';
+  if (slug === 'data-center-pue') {
+    return {
+      overview:
+        'Power Usage Effectiveness (PUE) as same-period facility energy divided by IT equipment energy, with explicit metering boundaries you describe.',
+      howToUse: [
+        'Enter facility and IT energy for the same calendar period (start inclusive, end exclusive).',
+        'Keep identical scope labels for facility and IT readings (e.g. data-hall-only vs whole-building).',
+        'Use kWh or MWh consistently — not kW snapshots.',
+        'Optionally model a target PUE with constant IT energy and a USD/kWh rate for rough savings.',
+      ],
+      workedExample: {
+        title: '1.5 PUE over one year',
+        narrative:
+          '1500 kWh facility energy, 1000 kWh IT energy over 2025-01-01…2026-01-01 with matched boundaries ⇒ PUE = 1.5, 500 kWh non-IT overhead.',
+        expectedMetricLabel: 'PUE',
+        expectedValueContains: String(PUE_EXAMPLE_EXPECTED.pue),
+      },
+      understandingResults:
+        'PUE ≥ 1. All overhead appears in non-IT kWh. IT share and non-IT share are percentages of facility energy for the same period.',
+      practicalApplications: 'Capacity planning, efficiency reviews, and comparing like-scoped readings across sites.',
+      commonMistakes:
+        'Mixing partial-month IT reads with annual facility totals, using source energy instead of site energy, or comparing meters with different boundaries.',
+      limitations:
+        'Not source-energy PUE, ENERGY STAR score, or carbon-adjusted intensity. Scenario savings assume constant IT energy and a flat rate.',
+      safetyNotes: US_ELECTRICAL_SAFETY_NOTE,
+      codeAndJurisdictionNotes: 'No code edition is applied; confirm organizational PUE definitions before external reporting.',
+      faqs: [
+        {
+          question: 'What PUE is “good”?',
+          answer:
+            'Interpretation depends on climate, redundancy tier, and measurement boundary. This tool only evaluates the arithmetic ratio you enter.',
+        },
+        {
+          question: 'Can IT exceed facility energy?',
+          answer: 'No — facility energy must be at least IT energy for the same scope and period.',
+        },
+      ],
+      references: refsFor(slug),
+      relatedCalculatorSlugs: ['energy-cost', 'energy-intensity'],
+      relatedGuideSlugs: ['data-center-pue-explained'],
+    };
+  }
+  if (slug === 'solar-panel-calculator') {
+    return {
+      overview:
+        'Peak-sun-hours (PSH) daily energy balance to size a PV array or to estimate output from a panel count you specify.',
+      howToUse: [
+        'Mode A (size): enter daily or monthly kWh target, PSH, performance ratio or loss %, and panel rated watts.',
+        'Mode B (output): enter installed panel count and the same performance inputs.',
+        'Optional tariff fields estimate bill impact — they do not model net metering rules.',
+        'Treat PSH as a site average, not an hourly production guarantee.',
+      ],
+      workedExample: {
+        title: '30 kWh/day with 5 PSH',
+        narrative:
+          '30 kWh/day, 5 peak sun hours, PR 0.8, 400 W panels ⇒ about 7.5 kW system (19 panels, 7.6 kW installed) and ~30.4 kWh/day expected.',
+        expectedMetricLabel: 'Required system kW',
+        expectedValueContains: '7.5',
+      },
+      understandingResults:
+        'Required kW divides daily energy by (PSH × PR). Panel count rounds up to whole modules; installed kW may exceed the minimum.',
+      practicalApplications: 'Early rooftop screening, owner education, and cross-checking contractor proposals.',
+      commonMistakes:
+        'Using nameplate kW instead of kWh targets, ignoring inverter clipping, or assuming PSH from a distant weather station.',
+      limitations:
+        'Simple PSH model — not PVWatts hourly simulation, shading analysis, or NEC Article 690 conductor design.',
+      safetyNotes: US_ELECTRICAL_SAFETY_NOTE,
+      faqs: [
+        {
+          question: 'Performance ratio vs system loss?',
+          answer:
+            'Enter either PR (0–1) or a loss percent. They are inverses in the default form — do not combine both.',
+        },
+        {
+          question: 'Does this size breakers or feeders?',
+          answer: 'No. Use qualified design tools and the authority having jurisdiction for interconnection.',
+        },
+      ],
+      references: refsFor(slug),
+      relatedCalculatorSlugs: [],
+      relatedGuideSlugs: ['how-many-solar-panels'],
+    };
+  }
+  if (slug === 'ev-charging-cost') {
+    return {
+      overview:
+        'Energy from state-of-charge span on the vehicle battery, adjusted for charging efficiency, with optional AC-input charge time.',
+      howToUse: [
+        'Enter usable battery capacity and current/target SOC (%).',
+        'Set charging efficiency on the AC-to-battery path (not DC fast-charge curves).',
+        'Add USD/kWh for session cost; optional level-2 input kW estimates charge duration.',
+        'Monthly session counts apply the same per-session energy — not time-of-use schedules.',
+      ],
+      workedExample: {
+        title: '20% → 80% on a 75 kWh pack',
+        narrative:
+          '75 kWh usable, 20%→80% SOC, 90% efficiency, $0.16/kWh ⇒ 45 kWh to battery, 50 kWh from grid, about $8.00 session cost.',
+        expectedMetricLabel: 'Grid energy',
+        expectedValueContains: '50',
+      },
+      understandingResults:
+        'Battery kWh is capacity × SOC span. Grid kWh divides by charging efficiency. Equal SOC yields zero energy.',
+      practicalApplications: 'Fleet budgeting, home charger planning, and comparing efficiency assumptions.',
+      commonMistakes:
+        'Using gross battery capacity instead of usable, ignoring efficiency, or treating charger nameplate kW as sustained input.',
+      limitations:
+        'No charging curve taper, demand charges, session fees beyond optional flat fee, or battery thermal limits.',
+      safetyNotes: US_ELECTRICAL_SAFETY_NOTE,
+      faqs: [
+        {
+          question: 'Why is grid energy higher than battery energy?',
+          answer: 'AC charging losses and on-board conversion appear as efficiency below 100%.',
+        },
+        {
+          question: 'Can I model DC fast charging?',
+          answer: 'Not in this form — efficiency and power assumptions differ from sustained AC input.',
+        },
+      ],
+      references: refsFor(slug),
+      relatedCalculatorSlugs: [],
+      relatedGuideSlugs: ['ev-charging-cost-explained'],
+    };
+  }
+  return {
+    overview:
+      'Arithmetic connected and demand load from equipment rows, with a user demand factor and optional operating hours — not vector power-factor summation.',
+    howToUse: [
+      'Enter quantity and nameplate watts for each of the two equipment lines.',
+      'Enter demand factor (0–1] applied to connected kW for planning demand.',
+      'Choose single- or three-phase and line voltage for current estimates at your stated power factor.',
+      'Optional hours multiply demand kW into kWh — not a 8760 h annual profile.',
+    ],
+    workedExample: {
+      title: 'Two 1500 W + one 1000 W at 0.8 demand',
+      narrative:
+        '2×1500 W + 1×1000 W connected ⇒ 4.0 kW; demand factor 0.8 ⇒ 3.2 kW demand at 240 V single-phase, PF 1.',
+      expectedMetricLabel: 'Demand kW',
+      expectedValueContains: '3.2',
+    },
+    understandingResults:
+      'Connected kW sums nameplate × qty. Demand kW multiplies by the factor. Current uses real power and user PF — not NEC Table demand loads.',
+    practicalApplications: 'Panel schedules, small facility planning, and teaching load factor effects.',
+    commonMistakes:
+      'Treating nameplate as measured demand, using line-to-line voltage on single-phase without checking connection, or PF 1 on motor-heavy lists.',
+    limitations: `${sharedLimit} Not NEC Article 220 service or feeder sizing.`,
+    safetyNotes: US_ELECTRICAL_SAFETY_NOTE,
+    codeAndJurisdictionNotes: 'No automatic demand load tables — you supply the factor from your study.',
+    faqs: [
+      {
+        question: 'Why not sum kVA with vectors?',
+        answer:
+          'This tool uses scalar watts and one global PF. Diverse loads with leading/lagging mix need a detailed study.',
+      },
+      {
+        question: 'Can demand exceed connected?',
+        answer: 'No — demand factor must be positive and not greater than 1.',
+      },
+    ],
+    references: refsFor(slug),
+    relatedCalculatorSlugs: ['single-phase-current', 'three-phase-current'],
+    relatedGuideSlugs: [],
+  };
+}
+
 export function contentFromSpec(slug: string): UsCalculatorContent | undefined {
   const b = GROUP_B_TOOLS.find((t) => t.slug === slug);
   if (b) return fromGroupB(b);
@@ -279,6 +454,7 @@ export function contentFromSpec(slug: string): UsCalculatorContent | undefined {
   if (cable) return fromCable(cable.slug, cable.title);
   if (slug === 'conduit-fill-physical') return fromConduitPhysical();
   const nw = US_NEW_TOOLS.find((t) => t.slug === slug);
-  if (nw) return fromNew(nw.slug, nw.title);
+  if (nw) return fromNew(nw.slug);
+  if (F12_SLUGS.has(slug)) return fromF12Expansion(slug);
   return undefined;
 }

@@ -4,6 +4,8 @@ import type { GroupCTool } from '@/lib/us/group-c-tools';
 import { JsonLd } from '@/components/seo/json-ld';
 import { UsDevBanner } from '@/components/us/dev-banner';
 import { SITE } from '@/lib/types';
+import { FavoriteButton } from '@/components/ui/favorite-button';
+import { usFavoriteToolId } from '@/lib/us/favorite-id';
 
 export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
   const path = `/us/tools/electrical/${spec.slug}`;
@@ -25,10 +27,13 @@ export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/us">Home</Link> / <Link href="/us/tools/electrical">Electrical</Link> / {spec.title}
       </nav>
-      <header>
-        <h1 className="text-2xl font-semibold">{spec.title}</h1>
-        <p className="mt-2 text-sm font-medium text-muted">Implementation: {spec.implType.replaceAll('_', ' ')}</p>
-        <p className="mt-3 leading-7 text-muted">{spec.overview}</p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold">{spec.title}</h1>
+          <p className="mt-2 text-sm font-medium text-muted">Implementation: {spec.implType.replaceAll('_', ' ')}</p>
+          <p className="mt-3 leading-7 text-muted">{spec.overview}</p>
+        </div>
+        <FavoriteButton toolId={usFavoriteToolId(spec.slug)} toolName={spec.title} />
       </header>
       <UsGroupCWorkspace spec={spec} />
       <section>

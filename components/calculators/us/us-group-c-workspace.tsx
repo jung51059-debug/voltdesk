@@ -4,6 +4,8 @@ import { ResultPanel } from '@/components/calculators/result-panel';
 import { WarningPanel } from '@/components/calculators/warning-panel';
 import { groupCDefaults, runGroupC, type GroupCTool } from '@/lib/us/group-c-tools';
 import type { CalculationOutcome } from '@/lib/types';
+import { UsResultCopy } from '@/components/calculators/us/us-result-copy';
+import { usCalculatorPageUrl } from '@/lib/us/favorite-id';
 
 export function UsGroupCWorkspace({ spec }: { spec: GroupCTool }) {
   const id = useId();
@@ -53,7 +55,11 @@ export function UsGroupCWorkspace({ spec }: { spec: GroupCTool }) {
       {!outcome?.ok && outcome ? <p role="alert" className="mt-4 text-danger-ink">{outcome.formError}</p> : null}
       {outcome?.ok ? (
         <div className="mt-6" data-testid="us-result">
-          <ResultPanel result={outcome} uiLocale="en" />
+          <ResultPanel
+            result={outcome}
+            uiLocale="en"
+            actions={<UsResultCopy mode="result" result={outcome} title={spec.title} pageUrl={usCalculatorPageUrl(spec.slug)} />}
+          />
           <WarningPanel warnings={outcome.warnings} uiLocale="en" />
         </div>
       ) : null}

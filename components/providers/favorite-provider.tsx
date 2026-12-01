@@ -10,7 +10,7 @@ type FavoriteContextValue = {
   toggle: (id: string) => boolean;
 };
 
-const FavoriteContext = createContext<FavoriteContextValue | null>(null);
+export const FavoriteContext = createContext<FavoriteContextValue | null>(null);
 
 
 function getServerSnapshot() {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalculatorExplain } from "@/components/calculators/calculator-explain";
 import { TechnicalDisclosure } from "@/components/calculators/technical-disclosure";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { buildHandoffHref } from "@/lib/calculations/handoff";
 import { parseCsv, toCsv, type CableRow } from "@/lib/calculations/schedules";
 import { getFormulaById } from "@/lib/data/formulas";
@@ -33,6 +34,27 @@ function empty(): CableRow {
 }
 
 const KEYS: (keyof CableRow)[] = ["tag", "from", "to", "load", "voltage", "current", "cableType", "cores", "size", "length", "vdPct", "route", "remark"];
+
+const KEY_LABELS: Record<keyof CableRow, string> = {
+  id: "ID",
+  tag: "Tag",
+  from: "From",
+  to: "To",
+  load: "Load",
+  voltage: "V",
+  current: "A",
+  cableType: "Type",
+  cores: "Core",
+  size: "Size",
+  length: "m",
+  vdPct: "VD%",
+  route: "Route",
+  remark: "Remark",
+};
+
+function rowFieldLabel(row: CableRow, column: string) {
+  return `${row.tag || row.load || "케이블"} ${column}`;
+}
 
 export function CableScheduleClient() {
   const [rows, setRows] = useState<CableRow[]>([]);
@@ -91,7 +113,7 @@ export function CableScheduleClient() {
         </div>
         <FavoriteButton toolId="tool-cable-schedule" toolName="케이블 스케줄" />
       </header>
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+      <HorizontalScrollRegion label="케이블 스케줄표" className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="min-w-[1200px] w-full text-sm">
           <thead className="bg-info text-xs">
             <tr>
@@ -113,6 +135,7 @@ export function CableScheduleClient() {
                     <input
                       inputMode={key === "voltage" || key === "current" || key === "length" || key === "vdPct" ? "decimal" : undefined}
                       className="h-9 w-20 rounded border border-border px-1"
+                      aria-label={rowFieldLabel(row, KEY_LABELS[key])}
                       placeholder={key === "size" ? "검토 케이블" : undefined}
                       value={String(row[key])}
                       onChange={(e) => patch(row.id, key, e.target.value)}
@@ -128,7 +151,7 @@ export function CableScheduleClient() {
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
       {selected ? (
         <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap">
           <Link

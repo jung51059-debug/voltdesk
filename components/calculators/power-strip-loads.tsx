@@ -73,7 +73,7 @@ export function PowerStripLoadEditor({
               <label className="block text-xs text-muted" htmlFor={wattId}>
                 소비전력
               </label>
-              <div className="flex gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <input
                   id={wattId}
                   inputMode="decimal"
@@ -83,13 +83,13 @@ export function PowerStripLoadEditor({
                   value={row.watts}
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? `${wattId}-error` : undefined}
-                  className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-base"
+                  className="h-11 min-w-0 flex-[1_1_10rem] rounded-lg border border-border bg-card px-3 text-base"
                   onChange={(event) => update(row.id, { watts: event.target.value })}
                 />
                 <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-lg border border-border text-sm text-muted">W</span>
                 <button
                   type="button"
-                  className="h-11 shrink-0 rounded-lg border border-border px-3 text-sm"
+                  className="h-11 min-w-0 flex-[0_1_auto] rounded-lg border border-border px-3 text-sm"
                   onClick={() => remove(row.id)}
                 >
                   삭제

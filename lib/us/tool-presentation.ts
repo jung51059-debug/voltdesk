@@ -4,6 +4,7 @@ import type { CalculatorTool } from "@/lib/types";
 import { getUsCalculatorContent } from "@/lib/us/content/registry";
 import { GROUP_B_TOOLS } from '@/lib/us/group-b-tools';
 import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
+import { internalCalculatorBySlug } from '@/lib/us/internal-calculators';
 
 /** US-facing tool record for rendering (SEO still noindex at layout level). */
 export type UsToolPresentation = {
@@ -23,6 +24,24 @@ export type UsToolPresentation = {
 
 export function buildUsToolPresentation(krSlug: string): UsToolPresentation | null {
   const tool = getToolBySlug(krSlug);
+  const internal = internalCalculatorBySlug(krSlug);
+  if (!tool && internal) {
+    const content = getUsCalculatorContent(krSlug);
+    const descriptions: Record<string,string> = {
+      'data-center-pue': 'Same-period site-energy PUE with explicit metering boundaries.',
+      'solar-panel-calculator': 'Peak-sun-hours PV size and output estimator.',
+      'ev-charging-cost': 'EV charging energy and cost from state-of-charge span.',
+      'electrical-load-estimator': 'Connected and demand load from equipment rows.',
+    };
+    const description = content?.overview ?? descriptions[krSlug];
+    return {
+      slug: krSlug, id: internal.id, name: internal.title, pageHeading: internal.title,
+      description, metaDescription: description.slice(0,160), href: internal.href,
+      domain: internal.href.includes('/facility/') ? 'facility' : 'electrical',
+      categoryId: krSlug==='solar-panel-calculator' ? 'cat-solar' : krSlug==='electrical-load-estimator' ? 'cat-electrical-basics' : 'cat-facility-ops',
+      formulaId: '', relatedToolIds: [], faqs: content?.faqs ?? [],
+    };
+  }
   if (!tool) return null;
   const content = getUsCalculatorContent(krSlug);
   const groupB = GROUP_B_TOOLS.find(t=>t.slug===krSlug);

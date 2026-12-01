@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalculatorExplain } from "@/components/calculators/calculator-explain";
 import { TechnicalDisclosure } from "@/components/calculators/technical-disclosure";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { buildHandoffHref } from "@/lib/calculations/handoff";
 import { phaseImbalance, toCsv, type PanelRow } from "@/lib/calculations/schedules";
 import { getFormulaById } from "@/lib/data/formulas";
@@ -12,6 +13,10 @@ import { pushRecentTool } from "@/lib/storage/local";
 import { downloadText, persist } from "@/lib/storage/persist";
 
 const store = persist<PanelRow[]>("voltdesk:panel-schedule", []);
+
+function rowFieldLabel(row: PanelRow, column: string) {
+  return `${row.name || row.circuit || "회로"} ${column}`;
+}
 
 function empty(): PanelRow {
   return { id: crypto.randomUUID(), circuit: "", name: "", phase: "R", kw: 0, current: 0, breaker: "", cable: "", remark: "", voltage: 380 };
@@ -65,7 +70,7 @@ export function PanelScheduleClient() {
           부하표에서 가져온 회로입니다. 굵기와 차단기를 자동으로 넣지 않았습니다.
         </p>
       ) : null}
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+      <HorizontalScrollRegion label="반·MCC 스케줄표" className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="min-w-[980px] w-full text-sm">
           <thead className="bg-info text-xs">
             <tr>
@@ -83,13 +88,13 @@ export function PanelScheduleClient() {
                   <input type="radio" name="panel-row" checked={selectedId === row.id} onChange={() => setSelectedId(row.id)} aria-label={`${row.name || row.circuit} 선택`} />
                 </td>
                 <td className="p-1">
-                  <input className="h-9 w-20 rounded border px-1" value={row.circuit} onChange={(e) => patch(row.id, "circuit", e.target.value)} />
+                  <input className="h-9 w-20 rounded border px-1" aria-label={rowFieldLabel(row, "Circuit")} value={row.circuit} onChange={(e) => patch(row.id, "circuit", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input className="h-9 w-28 rounded border px-1" value={row.name} onChange={(e) => patch(row.id, "name", e.target.value)} />
+                  <input className="h-9 w-28 rounded border px-1" aria-label={rowFieldLabel(row, "Load")} value={row.name} onChange={(e) => patch(row.id, "name", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <select className="h-9 rounded border" value={row.phase} onChange={(e) => patch(row.id, "phase", e.target.value)}>
+                  <select className="h-9 rounded border" aria-label={rowFieldLabel(row, "Phase")} value={row.phase} onChange={(e) => patch(row.id, "phase", e.target.value)}>
                     <option value="R">R / L1</option>
                     <option value="S">S / L2</option>
                     <option value="T">T / L3</option>
@@ -97,22 +102,22 @@ export function PanelScheduleClient() {
                   </select>
                 </td>
                 <td className="p-1">
-                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" value={row.kw} onChange={(e) => patch(row.id, "kw", e.target.value)} />
+                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" aria-label={rowFieldLabel(row, "kW")} value={row.kw} onChange={(e) => patch(row.id, "kw", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" value={row.current} onChange={(e) => patch(row.id, "current", e.target.value)} />
+                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" aria-label={rowFieldLabel(row, "A")} value={row.current} onChange={(e) => patch(row.id, "current", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" value={row.voltage ?? 380} onChange={(e) => patch(row.id, "voltage", e.target.value)} />
+                  <input inputMode="decimal" className="h-9 w-16 rounded border px-1" aria-label={rowFieldLabel(row, "V")} value={row.voltage ?? 380} onChange={(e) => patch(row.id, "voltage", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input className="h-9 w-20 rounded border px-1" placeholder="정격 검토 참고" value={row.breaker} onChange={(e) => patch(row.id, "breaker", e.target.value)} />
+                  <input className="h-9 w-20 rounded border px-1" aria-label={rowFieldLabel(row, "Breaker")} placeholder="정격 검토 참고" value={row.breaker} onChange={(e) => patch(row.id, "breaker", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input className="h-9 w-20 rounded border px-1" placeholder="검토 케이블" value={row.cable} onChange={(e) => patch(row.id, "cable", e.target.value)} />
+                  <input className="h-9 w-20 rounded border px-1" aria-label={rowFieldLabel(row, "Cable")} placeholder="검토 케이블" value={row.cable} onChange={(e) => patch(row.id, "cable", e.target.value)} />
                 </td>
                 <td className="p-1">
-                  <input className="h-9 w-24 rounded border px-1" value={row.remark} onChange={(e) => patch(row.id, "remark", e.target.value)} />
+                  <input className="h-9 w-24 rounded border px-1" aria-label={rowFieldLabel(row, "Remark")} value={row.remark} onChange={(e) => patch(row.id, "remark", e.target.value)} />
                 </td>
                 <td className="p-1">
                   <button type="button" className="text-xs text-danger-ink" onClick={() => setRows((c) => c.filter((r) => r.id !== row.id))}>
@@ -123,7 +128,7 @@ export function PanelScheduleClient() {
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
       {selected ? (
         <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap">
           <Link

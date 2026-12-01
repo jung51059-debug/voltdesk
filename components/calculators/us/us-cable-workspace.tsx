@@ -6,6 +6,9 @@ import { convertArea, convertEntry, convertLength, convertResistanceDensity, con
 import { ResultPanel } from '@/components/calculators/result-panel';
 import { WarningPanel } from '@/components/calculators/warning-panel';
 import type { CalculationOutcome } from '@/lib/types';
+import { UsResultCopy } from '@/components/calculators/us/us-result-copy';
+import { usCalculatorPageUrl } from '@/lib/us/favorite-id';
+import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
 
 export function UsCableWorkspace({slug}:{slug:string}) {
   const id=useId(),[values,setValues]=useState<CableValues>(cableDefaults),[outcome,setOutcome]=useState<CalculationOutcome|null>(null),[areaFormat,setAreaFormat]=useState('AWG');
@@ -60,6 +63,6 @@ export function UsCableWorkspace({slug}:{slug:string}) {
       <div className="flex gap-3"><button className="min-h-11 rounded-lg bg-primary px-5 text-white" type="submit">Calculate</button><button className="min-h-11 rounded-lg border border-border px-5" type="button" onClick={()=>{setValues(cableDefaults());setOutcome(null);setAreaFormat('AWG');}}>Reset</button></div>
     </form>
     {outcome&&!outcome.ok?<p className="mt-5 text-danger-ink" role="alert">{outcome.formError}</p>:null}
-    {outcome?.ok?<div className="mt-6" data-testid="us-result"><ResultPanel result={outcome} uiLocale="en"/><WarningPanel warnings={outcome.warnings} uiLocale="en"/></div>:null}
+    {outcome?.ok?<div className="mt-6" data-testid="us-result"><ResultPanel result={outcome} uiLocale="en" actions={<UsResultCopy mode="result" result={outcome} title={US_CABLE_TOOLS.find(t=>t.slug===slug)!.title} pageUrl={usCalculatorPageUrl(slug)} />}/><WarningPanel warnings={outcome.warnings} uiLocale="en"/></div>:null}
   </div>;
 }

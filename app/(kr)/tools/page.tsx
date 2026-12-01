@@ -60,7 +60,7 @@ export default function ToolsPage() {
       </ul>
       <h2 className="mt-10 text-xl font-semibold">모든 계산기</h2>
       <div className="mt-4">
-        <ToolGrid>
+        <ToolGrid dense>
           {tools.map((tool) => (
             <ToolCard key={tool.id} tool={tool} />
           ))}

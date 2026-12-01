@@ -4,6 +4,9 @@ import { useMemo, useState } from 'react';
 import { conduitFillPercent, type ConductorFillInput } from '@/lib/us/conduit-fill-physical';
 import { UsDevBanner } from '@/components/us/dev-banner';
 import { convertArea, convertEntry, type AreaUnit } from '@/lib/us/units';
+import { FavoriteButton } from '@/components/ui/favorite-button';
+import { UsResultCopy } from '@/components/calculators/us/us-result-copy';
+import { usCalculatorPageUrl, usFavoriteToolId } from '@/lib/us/favorite-id';
 
 export function UsConduitFillPage() {
   const [conduit, setConduit] = useState({ value: '178', unit: 'mm²' as AreaUnit });
@@ -28,10 +31,15 @@ export function UsConduitFillPage() {
       <nav className="text-sm text-muted">
         <Link href="/us">Home</Link> / <Link href="/us/tools/electrical">Electrical</Link> / Conduit fill (physical)
       </nav>
-      <h1 className="text-2xl font-semibold">Conduit Fill — Physical Areas</h1>
-      <p className="leading-7 text-muted">
-        Compute fill percentage from user-supplied raceway internal area and insulated conductor cross-sectional areas. No NEC Chapter 9 table is embedded.
-      </p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold">Conduit Fill — Physical Areas</h1>
+          <p className="mt-2 leading-7 text-muted">
+            Compute fill percentage from user-supplied raceway internal area and insulated conductor cross-sectional areas. No NEC Chapter 9 table is embedded.
+          </p>
+        </div>
+        <FavoriteButton toolId={usFavoriteToolId('conduit-fill-physical')} toolName="Conduit Fill — Physical Areas" />
+      </header>
       <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
         <label className="text-sm font-medium">Raceway internal area</label>
         <div className="flex gap-2">
@@ -53,10 +61,26 @@ export function UsConduitFillPage() {
         </button>
         <button type="button" className="min-h-11 rounded-lg border px-4" onClick={()=>{setConduit({value:'178',unit:'mm²'});setRows([{label:'Circuit 1',areaMm2:3.31,count:3},{label:'Circuit 2',areaMm2:5.26,count:1}]);}}>Reset</button>
         {error ? <p role="alert" className="text-danger-ink">{error}</p> : null}
-        {Number.isFinite(percent) ? (
-          <p className="text-lg font-medium" data-testid="us-result">
-            Fill ≈ {percent.toFixed(2)} % of raceway area (physical sum only)
-          </p>
+        {Number.isFinite(percent) && !error ? (
+          <div data-testid="us-result" className="space-y-3">
+            <p className="text-lg font-medium">
+              Fill ≈ {percent.toFixed(2)} % of raceway area (physical sum only)
+            </p>
+            <UsResultCopy
+              mode="plain"
+              title="Conduit Fill — Physical Areas"
+              pageUrl={usCalculatorPageUrl('conduit-fill-physical')}
+              inputs={[
+                { label: 'Raceway internal area', value: `${conduit.value} ${conduit.unit}` },
+                ...rows.map((row, index) => ({
+                  label: row.label || `Conductor group ${index + 1}`,
+                  value: `${row.count} × ${row.areaMm2} mm² insulated area`,
+                })),
+              ]}
+              results={[{ label: 'Physical fill', value: `${percent.toFixed(2)} %` }]}
+              notes={['Physical area sum only. NEC allowable fill limits are not applied.']}
+            />
+          </div>
         ) : null}
       </div>
       <section>

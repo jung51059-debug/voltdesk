@@ -1,0 +1,8 @@
+{
+  "variable": "AMPORY_US_PUBLIC_ACCESS",
+  "target": "production",
+  "value": "true",
+  "addedAt": "2026-12-01T06:04:00.000Z",
+  "reason": "Runtime US public routes on Vercel Production (VERCEL_ENV=production)",
+  "previewProtectedOnProduction": false
+}

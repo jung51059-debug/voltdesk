@@ -12,12 +12,13 @@ const COMPLEXITY: Record<CalculatorTool["complexity"], string> = {
   intermediate: "중급",
   advanced: "고급",
 };
+export type ToolCardData = Pick<CalculatorTool, 'id' | 'slug' | 'href' | 'categoryId' | 'name' | 'description' | 'complexity'>;
 
 export function ToolCard({
   tool,
   variant = "dashboard",
 }: {
-  tool: CalculatorTool;
+  tool: ToolCardData;
   variant?: "dashboard" | "landing";
 }) {
   const category = getCategoryById(tool.categoryId);
@@ -34,7 +35,7 @@ export function ToolCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col border border-border bg-card transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow)] ${
+      className={`tool-card group relative flex h-full flex-col border border-border bg-card transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow)] ${
         landing ? "rounded-[20px] p-5" : "rounded-[16px] p-4"
       }`}
     >
@@ -46,7 +47,7 @@ export function ToolCard({
       </div>
       {tags.length > 0 ? <div className="mb-1.5 flex flex-wrap items-center gap-1.5">{tags}</div> : null}
       <h3 className={`font-semibold tracking-tight text-ink ${landing ? "text-lg" : "text-[15px] leading-snug"}`}>
-        <Link href={tool.href} className="after:absolute after:inset-0">
+        <Link href={tool.href} prefetch={false} className="after:absolute after:inset-0">
           {tool.name}
         </Link>
       </h3>
@@ -64,6 +65,19 @@ export function ToolCard({
   );
 }
 
-export function ToolGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{children}</div>;
+export function ToolGrid({
+  children,
+  dense = false,
+}: {
+  children: React.ReactNode;
+  /** true: 긴 계산기 목록(콘텐츠 가시성 지연 비활성 — CLS 방지) */
+  dense?: boolean;
+}) {
+  return (
+    <div
+      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4${dense ? " tool-grid-dense" : ""}`}
+    >
+      {children}
+    </div>
+  );
 }

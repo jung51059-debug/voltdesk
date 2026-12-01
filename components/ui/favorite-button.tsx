@@ -15,7 +15,7 @@ export function FavoriteButton({ toolId, toolName }: { toolId: string; toolName:
   return (
     <button
       type="button"
-      className="relative z-10 rounded-full p-2 text-muted transition-colors duration-150 hover:bg-info hover:text-primary"
+      className="relative z-10 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-info hover:text-primary"
       aria-pressed={active}
       aria-label={
         en

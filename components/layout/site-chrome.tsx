@@ -6,6 +6,10 @@ import { UsFooter } from "@/components/layout/us-footer";
 import { RecentToolsStrip } from "@/components/layout/recent-tools-strip";
 import { RegionProvider } from "@/components/providers/region-provider";
 import type { RegionCode } from "@/lib/region/config";
+import { getUsDiscoveryCatalog } from "@/lib/us/home/catalog";
+import { UsVisitTracker } from "@/components/us/discovery/us-personal-library";
+import { regionalSwitchTargets } from '@/lib/region/switch-targets.server';
+import { getPublishedTools } from '@/lib/data/tools';
 
 export function SiteChrome({ region, children }: { region: RegionCode; children: ReactNode }) {
   const skip =
@@ -26,11 +30,13 @@ export function SiteChrome({ region, children }: { region: RegionCode; children:
     );
 
   if (region === "US") {
+    const discovery = getUsDiscoveryCatalog();
     return (
-      <RegionProvider region="US">
+      <RegionProvider region="US" switchTargets={regionalSwitchTargets('US')}>
         {skip}
-        <UsHeader />
-        <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <UsHeader searchItems={discovery.searchItems} />
+        <UsVisitTracker items={discovery.searchItems} />
+        <main id="main" className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
           {children}
         </main>
         <UsFooter />
@@ -39,11 +45,11 @@ export function SiteChrome({ region, children }: { region: RegionCode; children:
   }
 
   return (
-    <RegionProvider region="KR">
+    <RegionProvider region="KR" switchTargets={regionalSwitchTargets('KR')}>
       {skip}
       <Header />
-      <RecentToolsStrip />
-      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <RecentToolsStrip catalog={getPublishedTools().map(({ id, href, name }) => ({ id, href, name }))} />
+      <main id="main" className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         {children}
       </main>
       <Footer />

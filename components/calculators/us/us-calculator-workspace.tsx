@@ -7,6 +7,9 @@ import { UsGuidePanel } from "@/components/calculators/us/us-guide-panel";
 import { UsResultPanel } from "@/components/calculators/us/us-result-panel";
 import { WarningPanel } from "@/components/calculators/warning-panel";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { FavoriteButton } from "@/components/ui/favorite-button";
+import { UsResultCopy } from "@/components/calculators/us/us-result-copy";
+import { usCalculatorPageUrl, usFavoriteToolId } from "@/lib/us/favorite-id";
 import { formSchemas, type FieldDef } from "@/lib/calculations/schemas";
 import { engines } from "@/lib/calculations/engines";
 import { convertSchemaValue, validateUsSchemaValues } from '@/lib/us/schema-values';
@@ -222,10 +225,13 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
   return (
     <div className={complex ? "mx-auto w-full max-w-5xl" : "mx-auto w-full max-w-[840px]"}>
       <Breadcrumb items={crumbs} compact />
-      <header className="mb-6">
-        {category ? <p className="text-xs font-medium text-muted">{usCategoryLabel(category.id)}</p> : null}
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">{tool.pageHeading}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{tool.description}</p>
+      <header className="mb-6 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          {category ? <p className="text-xs font-medium text-muted">{usCategoryLabel(category.id)}</p> : null}
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{tool.pageHeading}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{tool.description}</p>
+        </div>
+        <FavoriteButton toolId={usFavoriteToolId(tool.slug)} toolName={tool.pageHeading} />
       </header>
 
       <form
@@ -293,7 +299,19 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
         </div>
         <div>
           {outcome?.ok ? (
-            <UsResultPanel result={outcome} split={complex} keepNumbersTogether={tool.slug === "transformer-impedance"} />
+            <UsResultPanel
+              result={outcome}
+              split={complex}
+              keepNumbersTogether={tool.slug === "transformer-impedance"}
+              actions={
+                <UsResultCopy
+                  mode="result"
+                  result={outcome}
+                  title={tool.pageHeading}
+                  pageUrl={usCalculatorPageUrl(tool.slug)}
+                />
+              }
+            />
           ) : (
             <div className="mt-6 border-t border-border pt-5 text-sm leading-6 text-muted lg:mt-0 lg:border-t-0 lg:pt-0">
               Enter values and press Calculate to see results here.

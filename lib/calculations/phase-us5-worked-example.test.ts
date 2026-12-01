@@ -14,6 +14,10 @@ import { engines } from '@/lib/calculations/engines';
 import { rlcImpedance } from '@/lib/calculations/impedance';
 import { parseRlc } from '@/lib/calculations/impedance-engine';
 import { analyzeTrend, parseTrendText } from '@/lib/calculations/field-verify';
+import { calculateDataCenterPue, pueDefaults } from '@/lib/us/data-center-pue';
+import { calculateSolarPanel, solarPanelDefaults } from '@/lib/us/solar-panel-calculator';
+import { calculateEvChargingCost, evChargingDefaults } from '@/lib/us/ev-charging-cost';
+import { calculateElectricalLoad, electricalLoadDefaults } from '@/lib/us/electrical-load-estimator';
 function runEngine(slug: string, input: Record<string, string>, metric: string): number {
   if (slug === 'rlc-impedance') return rlcImpedance(parseRlc(input)).z;
   if (slug === 'trend-analysis') {
@@ -84,6 +88,25 @@ describe('US-5 worked example QA (61)', () => {
           { label: 'b', areaMm2: 5.26, count: 1 },
         ]);
         expected = hint.value;
+      } else if (slug === 'data-center-pue') {
+        inputs = 'pueDefaults';
+        actual = calculateDataCenterPue(pueDefaults()).pue;
+        expected = hint.value;
+      } else if (slug === 'solar-panel-calculator') {
+        const d = solarPanelDefaults();
+        inputs = JSON.stringify(d);
+        actual = calculateSolarPanel(d).requiredSystemKw!;
+        expected = hint.value;
+      } else if (slug === 'ev-charging-cost') {
+        const d = evChargingDefaults();
+        inputs = JSON.stringify(d);
+        actual = calculateEvChargingCost(d).gridEnergyKwh;
+        expected = hint.value;
+      } else if (slug === 'electrical-load-estimator') {
+        const d = electricalLoadDefaults();
+        inputs = JSON.stringify(d);
+        actual = calculateElectricalLoad(d).demandKw;
+        expected = hint.value;
       }
 
       const tol = Math.max(0.001, Math.abs(expected) * 0.002);
@@ -104,7 +127,7 @@ describe('US-5 worked example QA (61)', () => {
       expect(pass && guideOk, slug).toBe(true);
     }
 
-    expect(rows.length).toBe(61);
+    expect(rows.length).toBe(65);
     const csv = [
       'slug,inputs,independent_expected,engine_actual,tolerance,status,fix',
       ...rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')),

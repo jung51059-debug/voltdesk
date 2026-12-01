@@ -35,6 +35,6 @@ describe('US-5 guide worked examples', () => {
       }
     }
     writeFileSync('PHASE-US5-GUIDE-WORKED-EXAMPLE-QA.csv', rows.join('\n'));
-    expect(rows.length).toBe(11);
+    expect(rows.length).toBe(US_PUBLISHED_GUIDES.length + 1);
   });
 });

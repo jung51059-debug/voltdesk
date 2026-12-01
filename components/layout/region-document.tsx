@@ -4,6 +4,7 @@ import { AdSenseLoader } from "@/components/ads/adsense-loader";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { FavoriteProvider } from "@/components/providers/favorite-provider";
+import { UsFavoriteProvider } from "@/components/us/discovery/us-favorite-provider";
 import { PreferencesProvider } from "@/components/providers/preferences-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
 import { getRegionConfig, type RegionCode } from "@/lib/region/config";
@@ -13,14 +14,14 @@ import "@/app/globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
+  display: "optional",
 });
 
 const noto = Noto_Sans_KR({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   variable: "--font-noto",
-  display: "swap",
+  display: "optional",
 });
 
 /** Default export metadata applies to KR routes; /us/* layouts override. */
@@ -60,6 +61,7 @@ const themeScript = `(function(){try{var p=JSON.parse(localStorage.getItem('volt
 export function RegionDocument({ children, region }: { children: React.ReactNode; region: RegionCode }) {
 
   const cfg = getRegionConfig(region);
+  const Favorites = region === "US" ? UsFavoriteProvider : FavoriteProvider;
 
   return (
     <html
@@ -72,11 +74,11 @@ export function RegionDocument({ children, region }: { children: React.ReactNode
         <AdSenseLoader />
         <GoogleAnalytics />
         <PreferencesProvider region={region}>
-          <FavoriteProvider region={region}>
+          <Favorites region={region}>
             <ToastProvider>
               <SiteChrome region={region}>{children}</SiteChrome>
             </ToastProvider>
-          </FavoriteProvider>
+          </Favorites>
         </PreferencesProvider>
       </body>
     </html>

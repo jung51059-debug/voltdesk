@@ -25,6 +25,7 @@ export function usPageMetadata(params: {
       siteName: US_SITE_NAME,
       title: params.title,
       description: params.description,
+      url: canonical,
     },
     robots: indexable ? { index: true, follow: true } : US_DEFAULT_ROBOTS,
   };

@@ -180,7 +180,7 @@ describe('US-6 deliverables', () => {
   it('61 independent browser expectation JSON keys', () => {
     if (!existsSync('artifacts/us5/browser-expectations.json')) return;
     const keys = Object.keys(JSON.parse(readFileSync('artifacts/us5/browser-expectations.json', 'utf8')));
-    expect(keys.length).toBe(61);
+    expect(keys.length).toBe(65);
   });
 
   it('stubs PHASE-US6-HTTP-SEO-QA and BROWSER-QA when not run', () => {

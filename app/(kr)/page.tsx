@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articles } from "@/lib/data/articles";
 import { getElectricalCategories, getFacilityCategories } from "@/lib/data/categories";
-import { getFeaturedTools, getRecentlyAddedTools } from "@/lib/data/tools";
+import { getFeaturedTools, getRecentlyAddedTools, getPublishedTools } from "@/lib/data/tools";
 import { mergeKrAlternates, websiteJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -106,7 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HomeLibrary />
+      <HomeLibrary catalog={getPublishedTools().map(({ id, slug, href, categoryId, name, description, complexity }) => ({ id, slug, href, categoryId, name, description, complexity }))} />
 
       <section>
         <SectionHeading title="실무 참고자료" href="/references" linkLabel="라이브러리" />

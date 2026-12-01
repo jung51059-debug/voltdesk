@@ -3,14 +3,14 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useRegion } from "@/components/providers/region-provider";
-import { getRegionalSwitchTarget } from "@/lib/region/switch";
+import { regionalSwitchFallback } from "@/lib/region/switch-fallback";
 import { isUsNavPublic } from "@/lib/region/feature-flags";
 
 export function RegionSwitcher() {
   const pathname = usePathname();
-  const { region } = useRegion();
+  const { region, switchTargets } = useRegion();
   const other = region === "KR" ? "US" : "KR";
-  const target = getRegionalSwitchTarget(pathname, other);
+  const target = switchTargets[pathname] ?? regionalSwitchFallback(pathname, other);
 
   if (region === "KR" && !isUsNavPublic()) {
     return null;
@@ -25,12 +25,14 @@ export function RegionSwitcher() {
   return (
     <Link
       href={target}
-      className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink"
+      prefetch={false}
+      className="inline-flex min-h-11 max-w-[9rem] items-center justify-center rounded-full border border-border bg-surface px-2.5 text-sm text-muted hover:text-ink sm:max-w-none sm:px-3"
       aria-label={
         region === "KR" ? "Switch to United States site" : "Switch to South Korea site"
       }
     >
-      {label}
+      <span className="truncate sm:hidden">{other}</span>
+      <span className="hidden sm:inline">{label}</span>
     </Link>
   );
 }

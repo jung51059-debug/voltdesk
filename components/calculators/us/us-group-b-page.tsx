@@ -5,8 +5,12 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { UsDevBanner } from '@/components/us/dev-banner';
 import { SITE } from '@/lib/types';
 import { guidePath, relatedGuidesForCalculator } from '@/lib/us/linking/content-links';
+import { FavoriteButton } from '@/components/ui/favorite-button';
+import { usFavoriteToolId } from '@/lib/us/favorite-id';
+import { getUsCalculatorContent } from '@/lib/us/content/registry';
 
 export function UsGroupBPage({spec}:{spec:GroupBTool}) {
+  const editorial = getUsCalculatorContent(spec.slug);
   const path=`/us/tools/${spec.domain}/${spec.slug}`;
   const example=spec.fields.map(f=>`${f.label}: ${f.value} ${f.unit}`).join('; ');
   const faqs=[
@@ -17,7 +21,7 @@ export function UsGroupBPage({spec}:{spec:GroupBTool}) {
   return <article className="mx-auto max-w-3xl space-y-7">
     <UsDevBanner/>
     <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/us">Home</Link> / <Link href={`/us/tools/${spec.domain}`}>{spec.domain==='facility'?'Facility':'Electrical'}</Link> / {spec.title}</nav>
-    <header><h1 className="text-2xl font-semibold">{spec.title}</h1><p className="mt-3 leading-7 text-muted">{spec.overview}</p></header>
+    <header className="flex items-start justify-between gap-3"><div className="min-w-0"><h1 className="text-2xl font-semibold">{spec.title}</h1><p className="mt-3 leading-7 text-muted">{spec.overview}</p></div><FavoriteButton toolId={usFavoriteToolId(spec.slug)} toolName={spec.title} /></header>
     <UsGroupBWorkspace spec={spec}/>
     <section><h2 className="text-lg font-semibold">Overview</h2><p className="mt-2 leading-7">{spec.overview}</p></section>
     <section><h2 className="text-lg font-semibold">How to Use</h2><ol className="mt-2 list-decimal space-y-2 pl-5"><li>Confirm the equipment and measurement conditions described below.</li><li>Enter {spec.fields.map(f=>f.label.toLowerCase()).join(', ')}.</li><li>Select the displayed units where available. Changing a unit converts the current entry.</li><li>Calculate, then compare the units and limitations with your equipment data.</li></ol></section>
@@ -26,7 +30,7 @@ export function UsGroupBPage({spec}:{spec:GroupBTool}) {
     <section><h2 className="text-lg font-semibold">Worked Example</h2><p className="mt-2 leading-7">{example}. Expected {spec.metrics.find(m=>m.id===spec.checkMetric)?.label}: {Number(spec.expected.toFixed(4))} {spec.metrics.find(m=>m.id===spec.checkMetric)?.unit}. Results round only for display.</p></section>
     <section><h2 className="text-lg font-semibold">Understanding the Results</h2><ul className="mt-2 list-disc pl-5">{spec.metrics.map(m=><li key={m.id}>{m.label} is displayed in {m.unit}.</li>)}</ul></section>
     <section><h2 className="text-lg font-semibold">Practical Applications</h2><p className="mt-2 leading-7">{spec.application}</p></section>
-    <section><h2 className="text-lg font-semibold">Common Mistakes</h2><p className="mt-2 leading-7">Use the correct measurement basis for {spec.fields.slice(0,3).map(f=>f.label.toLowerCase()).join(', ')}. Check every unit before comparing results. {spec.fields.some(f=>f.id==='voltage')?'Three-phase power uses line-to-line voltage. A 120/240 V split-phase branch is not a three-phase load.':''}</p></section>
+    <section><h2 className="text-lg font-semibold">Common Mistakes</h2><p className="mt-2 leading-7">{editorial?.commonMistakes ?? `Use the correct measurement basis for ${spec.fields.slice(0,3).map(f=>f.label.toLowerCase()).join(', ')}. Check every unit before comparing results.`}</p></section>
     <section><h2 className="text-lg font-semibold">Limitations</h2><p className="mt-2 leading-7">{spec.limitations} No NEC compliance, automatic protective-device selection or safety certification is provided.</p></section>
     <section><h2 className="text-lg font-semibold">FAQ</h2><div className="mt-2 space-y-4">{faqs.map(f=><details key={f.question}><summary className="cursor-pointer font-medium">{f.question}</summary><p className="mt-2 leading-7">{f.answer}</p></details>)}</div></section>
     <section><h2 className="text-lg font-semibold">Related Calculators</h2><p className="mt-2"><Link className="text-primary underline" href="/us/tools/electrical/three-phase-current">Three-phase current</Link> · <Link className="text-primary underline" href="/us/tools/facility/energy-intensity">Energy intensity</Link></p></section>

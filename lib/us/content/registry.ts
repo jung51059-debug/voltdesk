@@ -7,6 +7,7 @@ import { GROUP_A_CLOSURE } from "@/lib/us/verification/group-a-closure";
 import { contentFromSpec } from "@/lib/us/content/spec-to-content";
 import { sourcesForCalculator } from '@/lib/us/sources/technical-sources';
 import { US7_CONTENT_CORRECTIONS } from './us7-corrections';
+import { reviewUs12d4PublicContent } from './us12d4-public-review';
 
 export const US_CONTENT: Record<string, UsCalculatorContent> = {
   ...GROUP_A_PART1,
@@ -28,7 +29,7 @@ for (const example of GROUP_A_CLOSURE) {
 }
 
 export function getUsCalculatorContent(slug: string): UsCalculatorContent | undefined {
-  return US_CONTENT[slug] ?? contentFromSpec(slug);
+  return reviewUs12d4PublicContent(slug, US_CONTENT[slug] ?? contentFromSpec(slug));
 }
 
 /** Slugs in Group A without a content record (should be empty when complete). */

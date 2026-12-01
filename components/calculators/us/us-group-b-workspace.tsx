@@ -5,6 +5,8 @@ import { WarningPanel } from '@/components/calculators/warning-panel';
 import { groupBDefaults, runGroupB, type GroupBTool } from '@/lib/us/group-b-tools';
 import { convertEntry, convertRealPower, convertEnergy, convertFlow, type RealPowerUnit, type EnergyUnit, type FlowUnit } from '@/lib/us/units';
 import type { CalculationOutcome } from '@/lib/types';
+import { UsResultCopy } from '@/components/calculators/us/us-result-copy';
+import { usCalculatorPageUrl } from '@/lib/us/favorite-id';
 
 export function UsGroupBWorkspace({spec}:{spec:GroupBTool}) {
   const id=useId();
@@ -30,6 +32,6 @@ export function UsGroupBWorkspace({spec}:{spec:GroupBTool}) {
       <div className="flex flex-wrap gap-3"><button className="min-h-11 rounded-lg bg-primary px-5 text-white" type="submit">Calculate</button><button className="min-h-11 rounded-lg border border-border px-5" type="button" onClick={()=>{setValues(groupBDefaults(spec));setOutcome(null);}}>Reset</button></div>
     </form>
     {!outcome?.ok&&outcome?<p role="alert" className="mt-4 text-danger-ink">{outcome.formError}</p>:null}
-    {outcome?.ok?<div className="mt-6" data-testid="us-result"><ResultPanel result={outcome} uiLocale="en"/><WarningPanel warnings={outcome.warnings} uiLocale="en"/></div>:null}
+    {outcome?.ok?<div className="mt-6" data-testid="us-result"><ResultPanel result={outcome} uiLocale="en" actions={<UsResultCopy mode="result" result={outcome} title={spec.title} pageUrl={usCalculatorPageUrl(spec.slug)} />}/><WarningPanel warnings={outcome.warnings} uiLocale="en"/></div>:null}
   </div>;
 }

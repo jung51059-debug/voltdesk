@@ -7,6 +7,7 @@ import { getRegionConfig } from "@/lib/region/config";
 type RegionContextValue = {
   region: RegionCode;
   config: ReturnType<typeof getRegionConfig>;
+  switchTargets: Record<string, string>;
 };
 
 const RegionContext = createContext<RegionContextValue | null>(null);
@@ -14,11 +15,13 @@ const RegionContext = createContext<RegionContextValue | null>(null);
 export function RegionProvider({
   region,
   children,
+  switchTargets = {},
 }: {
   region: RegionCode;
   children: ReactNode;
+  switchTargets?: Record<string, string>;
 }) {
-  const value: RegionContextValue = { region, config: getRegionConfig(region) };
+  const value: RegionContextValue = { region, config: getRegionConfig(region), switchTargets };
   return <RegionContext.Provider value={value}>{children}</RegionContext.Provider>;
 }
 

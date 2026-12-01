@@ -17,7 +17,7 @@ export function Breadcrumb({ items, compact = false }: { items: Crumb[]; compact
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className="rounded-sm hover:text-primary">
+                <Link href={item.href} className="rounded-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
                   {item.label}
                 </Link>
               )}

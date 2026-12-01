@@ -1,7 +1,19 @@
 import inventory from './release-allowlist.json';
+import { resolveUsReleaseMode } from './release-environment.mjs';
+
 export type UsReleaseMode='disabled'|'protected-preview'|'public';
 const allowed=new Set(inventory.filter(r=>r.status==='READY_FOR_RELEASE'||r.status==='READY_NOINDEX').map(r=>r.path));
+function resolvedMode(env:Record<string,string|undefined>):UsReleaseMode {
+ const mode=resolveUsReleaseMode(env);
+ return mode==='public'||mode==='protected-preview'?mode:'disabled';
+}
+
+/** Align runtime proxy with next.config build resolver; keep AMPORY_US_BUILD_MODE for baked server env. */
 export function usBuildMode():UsReleaseMode {
+ const resolved=resolvedMode(process.env);
+ // Deployment authorization must never fall back to a baked or local-only mode.
+ if(process.env.VERCEL==='1')return resolved;
+ if(['public','protected-preview','disabled'].includes(process.env.AMPORY_US_LOCAL_MODE??''))return resolved;
  const mode=process.env.AMPORY_US_BUILD_MODE;
  return mode==='public'||mode==='protected-preview'?mode:'disabled';
 }
@@ -22,8 +34,10 @@ export function usAccessDecision(rawPath:string,mode:UsReleaseMode=usBuildMode()
  return {isUs:true,allowed:mode==='protected-preview'||mode==='public'&&isUsPublicPath(path)};
 }
 export function usRuntimeMode(env:Record<string,string|undefined>=process.env):UsReleaseMode {
- const mode=usBuildMode();
- // A protected Preview artifact must fail closed if it is ever promoted to Production.
- if(env.VERCEL==='1'&&mode==='protected-preview'&&env.VERCEL_ENV!=='preview')return 'disabled';
- return mode;
+ if(env.VERCEL==='1') {
+  // Inspect the artifact's baked mode before resolving current deployment flags.
+  if(process.env.AMPORY_US_BUILD_MODE==='protected-preview'&&env.VERCEL_ENV!=='preview')return 'disabled';
+  return resolvedMode(env);
+ }
+ return usBuildMode();
 }

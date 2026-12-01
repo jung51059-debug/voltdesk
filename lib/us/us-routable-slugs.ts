@@ -12,6 +12,10 @@ export const US_ROUTABLE_SLUGS = [
   ...US_NEW_TOOLS.map((t) => t.slug),
   ...GROUP_C_TOOLS.map((t) => t.slug),
   'conduit-fill-physical',
+  'data-center-pue',
+  'solar-panel-calculator',
+  'ev-charging-cost',
+  'electrical-load-estimator',
 ] as const;
 
 export function usRoutableCount(): number {

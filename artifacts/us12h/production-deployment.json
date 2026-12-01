@@ -1,0 +1,18 @@
+{
+  "deploymentId": "dpl_DUh46jiMtBssRarZ7Hr2Ue2Ha9Ew",
+  "priorFailedDeploymentId": "dpl_kEotpvVjDijtKqNAGsNEVh2YFnNu",
+  "rollbackDeploymentId": "dpl_BS4qgdB5dMMiQV88pWJ7JsLAUASr",
+  "productionUrl": "https://ampory.vercel.app",
+  "deployedAt": "2026-12-01T06:05:00.000Z",
+  "runtimeEnv": {
+    "AMPORY_US_PUBLIC_ACCESS": "production (Vercel env, added US-12H)",
+    "AMPORY_US_PREVIEW_PROTECTED": "absent on production (intended)"
+  },
+  "buildCommand": "npm run build && node us12h-build-proof.mjs",
+  "nodeVersion": "24.x",
+  "sourceSha256": "309063977c811f0b8d0643a6a129ea1fe53d914c801a4b9dbea9f9084dc5e990",
+  "allowlistSha256": "ecb41bffeca3e5eec0aa39b23a07feff47b78a47969d0e56dd7849cc635611da",
+  "buildId": "uH3vy9g4DWaIIQgBu4UXM",
+  "buildProof": "AMPORY_US12H_BUILD_PROOF from Vercel production build log",
+  "localReferenceBuildId": "ga47lfw-Y0gfCTnigsIHx"
+}

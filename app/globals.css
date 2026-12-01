@@ -7,7 +7,7 @@
   --card: #ffffff;
   --primary: #103c77;
   --primary-hover: #0c2f5e;
-  --muted: #708ca4;
+  --muted: #4a6278;
   --ink: #1a2433;
   --info: #eef4f9;
   --border: #d5dee8;
@@ -27,7 +27,7 @@
   --card: #18202b;
   --primary: #7eb0e0;
   --primary-hover: #9bc4ea;
-  --muted: #8aa0b5;
+  --muted: #9bb0c4;
   --ink: #e8eef4;
   --info: #1d2a38;
   --border: #2a3848;
@@ -41,9 +41,11 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
-/* US primary action backgrounds become light blue in dark mode. Keep readable dark text. */
-html.dark[lang="en-US"] .bg-primary {
-  color: var(--surface);
+/* Dark mode: primary fill is light blue — use dark ink on buttons/links, not white or --ink. */
+html.dark :is(a, button).bg-primary,
+html.dark .bg-primary.text-white,
+html.dark .bg-primary.dark\:text-ink {
+  color: #0d1b2a;
 }
 
 @theme inline {
@@ -74,6 +76,29 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
+}
+
+/* 본문·보조 텍스트 블록 안 링크: 색만으로 구분하지 않음 (link-in-text-block) */
+main :where(p, li, dd) a[href]:not(.no-prose-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--primary) 45%, var(--border-strong));
+}
+
+main :where(p, li, dd) a[href]:not(.no-prose-link):hover {
+  text-decoration-color: var(--primary);
+}
+
+main .text-muted a[href]:not(.no-prose-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+
+main .text-muted a[href]:not(.no-prose-link):hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
 }
 
 *:focus-visible {
@@ -225,5 +250,18 @@ details summary:focus-visible {
     background: #fff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+/* Keep the full card HTML and accessibility tree; defer off-screen painting only on screen. */
+@media screen {
+  .tool-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
+  }
+
+  /* Dense hubs (/tools 등 71장 카드): CV가 intrinsic 추정과 어긋나 CLS를 키움 → paint 지연만 끔 */
+  .tool-grid-dense .tool-card {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
   }
 }

@@ -8,14 +8,16 @@ import {
 } from '@/lib/us/route-inventory';
 import { US_ROUTABLE_SLUGS } from '@/lib/us/us-routable-slugs';
 import { getHubCategories } from '@/lib/data/categories';
+import { US_GUIDE_SLUGS } from '@/lib/us/guides/published-guides';
+import { US_WORKSPACES } from '@/lib/us/workspaces/inventory';
 
 describe('US-6 route inventory', () => {
   const rows = buildUsRouteInventory();
 
   it('counts match expected structure', () => {
-    expect(US_ROUTABLE_SLUGS.length).toBe(61);
+    expect(US_ROUTABLE_SLUGS.length).toBe(65);
     expect(usRoutablePageCount()).toBe(
-      6 + 61 + 10 + 4 + getHubCategories().length + 9,
+      6 + US_ROUTABLE_SLUGS.length + US_GUIDE_SLUGS.length + US_WORKSPACES.length + getHubCategories().length + 9,
     );
     expect(rows.filter((r) => r.kind === 'negative_404').length).toBe(2);
   });

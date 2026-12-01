@@ -9,7 +9,13 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-webpack/**", // Isolated Next production output used by local compatibility checks.
+    ".next-us9-closure/**",
     "artifacts/**", // Local browser evidence, not application source.
+    // Historical phase runners are preserved evidence. Maintenance extractors remain linted.
+    "scripts/us*.mjs",
+    "scripts/phase4-*.mjs",
+    "scripts/_phase3c4-*.mjs",
     "out/**",
     "build/**",
     ".vercel/**",

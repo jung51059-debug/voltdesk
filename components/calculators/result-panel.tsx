@@ -65,7 +65,11 @@ export function ResultPanel({
       ) : null}
       <p tabIndex={uiLocale === 'en' && keepNumbersTogether ? 0 : undefined} data-us-metric={uiLocale === 'en' ? primary.id : undefined} className={`mt-3 font-semibold tracking-tight text-primary tabular-nums ${keepNumbersTogether ? "max-w-full overflow-x-auto whitespace-nowrap" : ""} ${keepNumbersTogether && String(primary.value).length > 14 ? "text-2xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}>
         {primary.value}
-        {primary.unit ? <span className="ml-2 text-xl font-medium sm:text-2xl">{primary.unit}</span> : null}
+        {primary.unit ? (
+          <span className="mt-1 block text-base font-medium break-words sm:mt-0 sm:ml-2 sm:inline sm:text-2xl">
+            {primary.unit}
+          </span>
+        ) : null}
       </p>
       <p className="mt-1 text-sm text-muted">{primary.label}</p>
       {primary.hint ? <p className="mt-1 text-xs text-muted">{primary.hint}</p> : null}
@@ -73,14 +77,24 @@ export function ResultPanel({
       {rest.length > 0 ? (
         <dl className="mt-5 space-y-2 border-t border-border pt-4">
           {rest.map((metric) => (
-            <div key={metric.id} className={`flex items-baseline justify-between gap-3 text-sm ${keepNumbersTogether ? "flex-wrap" : ""}`}>
-              <dt className="text-muted">
+            <div
+              key={metric.id}
+              className={`flex min-w-0 items-baseline justify-between gap-3 text-sm ${keepNumbersTogether ? "flex-wrap" : "flex-wrap sm:flex-nowrap"}`}
+            >
+              <dt className="min-w-0 flex-1 text-muted">
                 {metric.label}
                 {metric.hint ? <span className="mt-0.5 block text-[11px] font-normal">{metric.hint}</span> : null}
               </dt>
-              <dd data-us-metric={uiLocale === 'en' ? metric.id : undefined} className={`font-semibold text-ink ${keepNumbersTogether ? "max-w-full overflow-x-auto whitespace-nowrap" : ""} ${metric.unit ? "shrink-0 tabular-nums" : "min-w-0 text-right leading-6"}`}>
-                {metric.value}
-                {metric.unit ? <span className="ml-1 font-medium text-muted">{metric.unit}</span> : null}
+              <dd
+                data-us-metric={uiLocale === "en" ? metric.id : undefined}
+                className={`min-w-0 max-w-full shrink text-right font-semibold text-ink tabular-nums ${keepNumbersTogether ? "overflow-x-auto whitespace-nowrap" : "leading-6"}`}
+              >
+                <span className="break-words">{metric.value}</span>
+                {metric.unit ? (
+                  <span className="mt-0.5 block text-xs font-medium break-words text-muted sm:mt-0 sm:ml-1 sm:inline sm:text-sm">
+                    {metric.unit}
+                  </span>
+                ) : null}
               </dd>
             </div>
           ))}

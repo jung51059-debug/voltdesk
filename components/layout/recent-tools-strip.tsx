@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Clock } from "lucide-react";
-import { getToolById } from "@/lib/data/tools";
 import { loadRecentTools, subscribeStorage } from "@/lib/storage/local";
 
 function getSnapshot() {
@@ -15,12 +14,12 @@ function getServerSnapshot() {
   return "[]";
 }
 
-export function RecentToolsStrip() {
+export function RecentToolsStrip({ catalog }: { catalog: { id: string; href: string; name: string }[] }) {
   const pathname = usePathname();
   const onCalculator = /^\/tools\/(electrical|facility|schedules|advanced|categories)\/[^/]+$/.test(pathname);
   const raw = useSyncExternalStore(subscribeStorage, getSnapshot, getServerSnapshot);
   const ids = JSON.parse(raw) as string[];
-  const tools = ids.map((id) => getToolById(id)).filter((tool) => Boolean(tool)).slice(0, 6);
+  const tools = ids.map((id) => catalog.find(tool => tool.id === id)).filter((tool) => Boolean(tool)).slice(0, 6);
   if (onCalculator || tools.length === 0) return null;
 
   return (

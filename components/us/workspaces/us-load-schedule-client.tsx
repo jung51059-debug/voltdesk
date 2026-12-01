@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { summarizeLoads, type LoadRow } from "@/lib/calculations/schedules";
 import { usEmptyLoadRow, exportUsLoadScheduleCsv, US_LOAD_CATEGORIES, US_VOLTAGE_PRESETS } from "@/lib/us/workspaces/load-schedule-en";
-import { pushRecentTool } from "@/lib/storage/local";
 import { useUsDraft } from './use-us-draft';
 import { decodeUsLoads, type UsLoadDraft } from '@/lib/us/workspaces/draft-shapes';
 import { downloadText } from "@/lib/storage/persist";
@@ -17,9 +17,7 @@ export function UsLoadScheduleClient() {
   const rows=draft.rows;
   const setRows=(value:LoadRow[]|((prior:LoadRow[])=>LoadRow[]))=>setDraft(current=>({...current,rows:typeof value==='function'?value(current.rows):value}));
 
-  useEffect(() => {
-    pushRecentTool("us-ws-load-schedule");
-  }, []);
+
 
 
   const summary = useMemo(() => summarizeLoads(rows), [rows]);
@@ -44,7 +42,7 @@ export function UsLoadScheduleClient() {
       </header>
       <p className="mb-4 text-sm text-muted">For a 120/240 V split-phase branch, select 1φ and enter the voltage across
         that two-wire load (120 V or 240 V). A true 240 V three-phase load uses 3φ. Presets are examples, not code requirements.</p>
-      <div className="overflow-x-auto">
+      <HorizontalScrollRegion label="Load schedule table" className="overflow-x-auto">
         <table className="min-w-[720px] w-full text-sm">
           <thead>
             <tr className="text-left text-muted">
@@ -108,7 +106,7 @@ export function UsLoadScheduleClient() {
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollRegion>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" className="rounded-lg border px-3 py-2 text-sm" onClick={() => setRows((r) => [...r, usEmptyLoadRow()])}>
           Add row

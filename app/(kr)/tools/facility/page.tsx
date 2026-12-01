@@ -47,7 +47,7 @@ export default function FacilityDirectoryPage() {
                   </div>
                 ) : (
                   <div className="mt-4">
-                    <ToolGrid>
+                    <ToolGrid dense>
                       {tools.map((tool) => (
                         <ToolCard key={tool.id} tool={tool} />
                       ))}

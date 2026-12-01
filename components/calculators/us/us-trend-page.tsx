@@ -7,6 +7,8 @@ import { buildUsToolPresentation } from "@/lib/us/tool-presentation";
 import { usCalculatorJsonLd } from "@/lib/us/seo-calculator";
 import { UsGuidePanel } from "@/components/calculators/us/us-guide-panel";
 import { regionalPath } from "@/lib/region/config";
+import { FavoriteButton } from "@/components/ui/favorite-button";
+import { usFavoriteToolId } from "@/lib/us/favorite-id";
 
 export function UsTrendAnalysisPage() {
   const tool = buildUsToolPresentation("trend-analysis")!;
@@ -23,9 +25,12 @@ export function UsTrendAnalysisPage() {
           { label: "Trend analysis" },
         ]}
       />
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold">{tool.pageHeading}</h1>
-        <p className="mt-2 text-sm text-muted">{content.overview}</p>
+      <header className="mb-6 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold">{tool.pageHeading}</h1>
+          <p className="mt-2 text-sm text-muted">{content.overview}</p>
+        </div>
+        <FavoriteButton toolId={usFavoriteToolId("trend-analysis")} toolName={tool.pageHeading} />
       </header>
       <UsTrendClient />
       <UsGuidePanel content={content} formula={formula} />

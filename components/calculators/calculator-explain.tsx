@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { HorizontalScrollRegion } from "@/components/ui/horizontal-scroll-region";
 import { getCalculatorGuide } from "@/lib/data/calculator-guides";
 import {
   formulaSectionTitle,
@@ -101,7 +102,7 @@ export function CalculatorExplain({ slug, formula }: { slug: string; formula: Fo
       {(guide.lookups?.length ? guide.lookups : guide.lookup ? [guide.lookup] : []).map((table) => (
         <Section key={table.title} title={table.title}>
           {table.note ? <p className="text-sm leading-6 text-muted">{table.note}</p> : null}
-          <div className="overflow-x-auto">
+          <HorizontalScrollRegion label={table.title} className="overflow-x-auto">
             <table className="w-full min-w-[16rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-border">
@@ -124,7 +125,7 @@ export function CalculatorExplain({ slug, formula }: { slug: string; formula: Fo
                 ))}
               </tbody>
             </table>
-          </div>
+          </HorizontalScrollRegion>
         </Section>
       ))}
 
