@@ -12,5 +12,6 @@ export const US_RACK_CONTENT:UsCalculatorContent={
   codeAndJurisdictionNotes:'No regulatory sizing tables or automatic continuous-load multiplier is applied.',
   faqs:US_RACK_FAQS,
   references:[DATA_CENTER_SOURCES.power,DATA_CENTER_SOURCES.redundancy].map(s=>({...s,status:'verified',note:'Public power/redundancy reference; not proof of equipment suitability.'})),
-  relatedCalculatorSlugs:['data-center-pue','ups-capacity','single-phase-current','three-phase-current','energy-cost'],relatedGuideSlugs:[],
+  relatedCalculatorSlugs:['data-center-pue','ups-capacity','single-phase-current','three-phase-current','energy-cost'],
+  relatedGuideSlugs:['data-center-pue-explained'],
 };

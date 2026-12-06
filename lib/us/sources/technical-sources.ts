@@ -1,6 +1,7 @@
 import type { SourceRecord } from '@/lib/us/regulation/types';
 import { US_REGULATION_SOURCES } from '@/lib/us/regulation/nec-sources';
 import { applyUs7SourceReview } from './us7-reviewed-sources';
+import { FACILITY_PUBLIC_SOURCES } from './facility-public-sources';
 import { formulaReviewFor } from './formula-review';
 
 /** US-5 technical source registry (physics + public references; NEC tables remain license-gated). */
@@ -71,7 +72,7 @@ const LEGACY_TECHNICAL_SOURCES: SourceRecord[] = [
     relatedCalculators: 'three-phase-current,voltage-drop',
   },
 ];
-export const US_TECHNICAL_SOURCES = applyUs7SourceReview(LEGACY_TECHNICAL_SOURCES);
+export const US_TECHNICAL_SOURCES = applyUs7SourceReview([...LEGACY_TECHNICAL_SOURCES, ...FACILITY_PUBLIC_SOURCES]);
 
 export function sourcesForCalculator(slug: string): SourceRecord[] {
   const mapped = formulaReviewFor(slug)?.sourceIds ?? [];

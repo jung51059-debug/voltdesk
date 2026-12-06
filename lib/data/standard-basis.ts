@@ -1,5 +1,6 @@
 import type { CalculatorTool } from "@/lib/types";
 import { getPublishedTools } from "@/lib/data/tools";
+import { publicReferencesForSlug, type FacilityPublicReference } from "@/lib/data/facility-public-references";
 
 /** 계산에 실제로 쓰는 근거 종류. 합격·인증·법적 적합을 뜻하지 않습니다. */
 export type StandardKind = "kec" | "kec-ks-iec" | "iec" | "ieee" | "iso" | "engineering" | "manufacturer" | "needs-review";
@@ -39,6 +40,8 @@ export interface StandardBasis {
   methodNote: string;
   limits: string[];
   amporyScope: string;
+  /** HTTP로 확인한 공개 문서 링크 (규격 본문·인증 주장 아님) */
+  publicReferences?: FacilityPublicReference[];
 }
 
 export const STANDARD_KIND_LABEL: Record<StandardKind, string> = {
@@ -108,8 +111,14 @@ function row(
   methodNote: string,
   amporyScope: string,
   limits: string[],
-  extra?: Partial<Pick<StandardBasis, "domesticReview" | "relatedStandards" | "usedInCalculation" | "referenceOnly" | "sourceDataStatus">>,
+  extra?: Partial<
+    Pick<
+      StandardBasis,
+      "domesticReview" | "relatedStandards" | "usedInCalculation" | "referenceOnly" | "sourceDataStatus" | "publicReferences"
+    >
+  >,
 ): StandardBasis {
+  const refs = extra?.publicReferences ?? publicReferencesForSlug(slug);
   return {
     slug,
     formulaId,
@@ -122,6 +131,7 @@ function row(
     ...extra,
     usedInCalculation: extra?.usedInCalculation ?? methodNote,
     sourceDataStatus: extra?.sourceDataStatus ?? defaultSourceDataStatus(slug, standardStatus),
+    ...(refs.length > 0 ? { publicReferences: refs } : {}),
   };
 }
 

@@ -1,10 +1,18 @@
 import type {CalculatorTool,FormulaDefinition} from '@/lib/types';
 
 export const DATA_CENTER_SOURCES = {
-  iso:{title:'ISO/IEC 30134-2:2026 — PUE',url:'https://www.iso.org/standard/30134-2'},
-  grid:{title:'The Green Grid — PUE: A Comprehensive Examination of the Metric',url:'https://www.thegreengrid.org/en/resources/library-and-tools/20-PUE:-A-Comprehensive-Examination-of-the-Metric'},
-  power:{title:'OpenStax University Physics — Power in an AC Circuit',url:'https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit'},
-  redundancy:{title:'Eaton Critical Power Guide — redundancy arrangements',url:'https://www.eaton.com/content/dam/eaton/markets/buildings/eaton-critical-power-guide-brochure-br153154en.pdf'},
+  iso:{
+    title:'ISO/IEC 30134-2 — Key performance indicators — Part 2: Power usage effectiveness (PUE)',
+    url:'https://www.iso.org/standard/81819.html',
+    note:'ISO.org public listing only; full standard text is license-gated and was not verified here.',
+  },
+  grid:{
+    title:'The Green Grid — PUE: A Comprehensive Examination of the Metric',
+    url:'https://www.thegreengrid.org/en/resources/library-and-tools/20-PUE:-A-Comprehensive-Examination-of-the-Metric',
+    note:'Public white-paper landing page for site-energy PUE concepts — not certification.',
+  },
+  power:{title:'OpenStax University Physics — Power in an AC Circuit',url:'https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit',note:'AC real power and power-factor relationships; not equipment selection code.'},
+  redundancy:{title:'Eaton Critical Power Guide — redundancy arrangements',url:'https://www.eaton.com/content/dam/eaton/markets/buildings/eaton-critical-power-guide-brochure-br153154en.pdf',note:'Manufacturer redundancy overview; A/B assumptions on the calculator are not universal.'},
 };
 export const DATA_CENTER_TOOLS:CalculatorTool[]=[
   {
@@ -50,6 +58,6 @@ export const US_RACK_FAQS=[
 ];
 
 export const DATA_CENTER_FORMULAS:FormulaDefinition[]=[
-  {id:'formula-data-center-pue',title:'동일 기간 시설·IT 에너지 비율',formula:'PUE = Efacility / EIT',variables:[{symbol:'Efacility',name:'전체 시설 에너지',unit:'kWh',description:'같은 데이터센터 범위와 기간의 누적 에너지'},{symbol:'EIT',name:'IT 에너지',unit:'kWh',description:'시설 에너지의 IT 부분'}],units:['kWh','MWh'],assumptions:['동일 측정 기간과 범위의 site energy'],warnings:['범위 확인 입력은 계량기 정확성을 증명하지 않습니다.'],limitations:['ISO 측정·보고 전체 준수 또는 인증이 아닙니다.'],example:{title:'시설 1500 kWh / IT 1000 kWh',given:'같은 기간·경계',steps:['1500/1000 = 1.5','1500−1000 = 500 kWh'],result:'PUE 1.5, 비IT 500 kWh'},referenceSources:[{id:'src-pue-iso-public',publisher:'ISO',title:DATA_CENTER_SOURCES.iso.title,url:DATA_CENTER_SOURCES.iso.url,note:'공개 소개만 확인; 표준 전문 전체 준수 아님'}]},
+  {id:'formula-data-center-pue',title:'동일 기간 시설·IT 에너지 비율',formula:'PUE = Efacility / EIT',variables:[{symbol:'Efacility',name:'전체 시설 에너지',unit:'kWh',description:'같은 데이터센터 범위와 기간의 누적 에너지'},{symbol:'EIT',name:'IT 에너지',unit:'kWh',description:'시설 에너지의 IT 부분'}],units:['kWh','MWh'],assumptions:['동일 측정 기간과 범위의 site energy'],warnings:['범위 확인 입력은 계량기 정확성을 증명하지 않습니다.'],limitations:['ISO 측정·보고 전체 준수 또는 인증이 아닙니다.'],example:{title:'시설 1500 kWh / IT 1000 kWh',given:'같은 기간·경계',steps:['1500/1000 = 1.5','1500−1000 = 500 kWh'],result:'PUE 1.5, 비IT 500 kWh'},referenceSources:[{id:'src-pue-iso-public',publisher:'ISO',title:DATA_CENTER_SOURCES.iso.title,url:DATA_CENTER_SOURCES.iso.url,note:DATA_CENTER_SOURCES.iso.note},{id:'src-pue-green-grid',publisher:'The Green Grid',title:DATA_CENTER_SOURCES.grid.title,url:DATA_CENTER_SOURCES.grid.url,note:DATA_CENTER_SOURCES.grid.note}]},
   {id:'formula-server-rack-power',title:'서버랙 입력 부하 및 설계용량',formula:'P = Σ(W × n)/1000; C = P/u 또는 P(1+m); I = 1000P/(k V PF)',variables:[{symbol:'P',name:'전기 입력 부하',unit:'kW',description:'장비별 W와 수량 합산'},{symbol:'u / m',name:'목표 부하율 / 설계 여유율',unit:'fraction',description:'상호 배타적인 용량 모드'},{symbol:'k',name:'결선 계수',unit:'—',description:'단상 1, 균형 3상 √3'}],units:['W','kW','kVA','V','A'],assumptions:['3상은 균형 부하와 선간전압','A/B는 정상 50:50 분담 및 장애 시 전량 전환 가정'],warnings:['A/B 정격 합계는 실제 소비전력이 아닙니다.'],limitations:['차단기·전선·PDU·UPS 최종 선정 도구가 아닙니다.'],example:{title:'500 W 장비 10개, 단상 220 V, PF 1',given:'목표 부하율 80%',steps:['P=500×10/1000=5 kW','C=5/0.8=6.25 kW','I=5000/220=22.727273 A'],result:'부하 5 kW, 설계 6.25 kW'},referenceSources:[{id:'src-rack-power-ac',publisher:'OpenStax',title:DATA_CENTER_SOURCES.power.title,url:DATA_CENTER_SOURCES.power.url,note:'교류 유효전력과 역률 관계; 제품 선정 규정 아님'}]},
 ];

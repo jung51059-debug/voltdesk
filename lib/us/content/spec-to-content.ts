@@ -6,6 +6,7 @@ import { US_NEW_TOOLS } from '@/lib/us/new-tools';
 import { sourcesForCalculator } from '@/lib/us/sources/technical-sources';
 import { US_ELECTRICAL_SAFETY_NOTE } from '@/lib/us/sources/electrical-safety';
 import { PUE_EXAMPLE_EXPECTED } from '@/lib/us/verification/us12d3-fixtures';
+import { DATA_CENTER_SOURCES } from '@/lib/data/data-center-tools';
 
 
 const TYPE2_NOTE =
@@ -318,7 +319,23 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
           answer: 'No — facility energy must be at least IT energy for the same scope and period.',
         },
       ],
-      references: refsFor(slug),
+      references: [
+        ...refsFor(slug),
+        {
+          title: DATA_CENTER_SOURCES.grid.title,
+          url: DATA_CENTER_SOURCES.grid.url,
+          sourceId: 'green-grid-pue-overview',
+          status: 'partial' as const,
+          note: DATA_CENTER_SOURCES.grid.note ?? '',
+        },
+        {
+          title: DATA_CENTER_SOURCES.iso.title,
+          url: DATA_CENTER_SOURCES.iso.url,
+          sourceId: 'iso-30134-2-listing',
+          status: 'partial' as const,
+          note: DATA_CENTER_SOURCES.iso.note ?? '',
+        },
+      ].filter((r, i, all) => all.findIndex((x) => x.url === r.url) === i),
       relatedCalculatorSlugs: ['energy-cost', 'energy-intensity'],
       relatedGuideSlugs: ['data-center-pue-explained'],
     };

@@ -327,7 +327,7 @@
     },
     {
       "slug": "vacuum-pressure-converter",
-      "sha256": "eddd134fe2c4d22624b831dc96ecc2a65363d18f456c0784b0038d0b05a6db4a"
+      "sha256": "1f0b42149b4c9636622590edfc95ce592c49ef977148da8632d1556373ccb19a"
     }
   ],
   "immutable": {
@@ -348,8 +348,8 @@
     "lib/us/ev-charging-cost.ts": "9575615f594ce36e2c74ce8d4781b7bd024f101a3f018797d1f168eb158820da",
     "components/calculators/us/us-f12-search-demand.tsx": "b6d8f83a869b92b30acefc204fbbe150fafbd38d6097c197446e9797d94b29d2",
     "lib/calculations/engineering-ev-charging.ts": "e9d5d30ef7973e7085e246f04df5d730c83baef4bf24e7fc91ca610764f13b03",
-    "lib/data/ev-charging-tools.ts": "05d70b953fb66f367539082c65dd20db863b9d2770aea9561dfb81b3ee02427c",
-    "lib/data/hvac-tools.ts": "4676b862c4d2f1f111e99b34818b9077b4b3814ae635c2ac1b67976bdadcef43",
+    "lib/data/ev-charging-tools.ts": "3a8b143b57d1ce37e89057b1dbfdb4c31b441dafad60f293a9eefb4ea45697f8",
+    "lib/data/hvac-tools.ts": "37e58e466d6896f68e26481aa2b1cba4e8dddc4a176d068493337bc73f662ecf",
     "components/calculators/ev-charging-calculator.tsx": "7bf8410c9acafa6b5a1556c7695b8e7075aa4ae98017631a4315bfc82e1a0612",
     "components/calculators/ev-cost-modes.tsx": "244eb004edcf31f374e2143f6732f2a4cc5507fc48c0bc4bc3e0db392437cfac",
     "components/calculators/energy-storage-calculator.tsx": "60b790b61dd0eec77724704f5492f43e4e065937f074e7957d85e42420f8eed9",
@@ -362,8 +362,8 @@
   "editorialChanges": {
     "components/calculators/data-center-page.tsx": {
       "before": "e543598544b59cadf1b69472ab0da565aeecff9a0e087f972fa73ab3bd7ff2fd",
-      "after": "ec9caaf5e85b55a8d535e5f2e07146db99c4c13b6bf12efef457d2a4c34f0af0",
-      "scope": "Phase6 related navigation only; calculator form/engine unchanged"
+      "after": "a15e508304de0f24aa4e16bac2c5decf50dd3c0cd1f758c6d13c512b2a20eae1",
+      "scope": "Related technical guides (Phase 3–4); calculator form/engine unchanged"
     },
     "components/calculators/hvac-page.tsx": {
       "before": "dadcf3566af186fa35ab161b15a35980cc4b1948227bc4c72978f7fd4ef189cd",
@@ -433,8 +433,8 @@
         "/tools/facility/ups-backup-time",
         "/tools/facility/ups-capacity",
         "/references/ups-sizing",
-        "/references/ups-on-generator",
-        "/references/ups-vs-generator"
+        "/references/ups-redundancy-n-plus-one-2n",
+        "/references/ups-on-generator"
       ]
     },
     {
@@ -444,7 +444,7 @@
         "/tools/facility/battery-c-rate",
         "/tools/facility/battery-round-trip-efficiency",
         "/tools/facility/ups-backup-time",
-        "/references/ups-sizing"
+        "/references/ess-battery-capacity-sizing-guide"
       ]
     },
     {

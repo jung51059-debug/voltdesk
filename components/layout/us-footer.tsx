@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OFFICIAL_BLOG_HOME } from "@/lib/official-blog/config";
 import { isUsNavigationVisible } from "@/lib/us/release-gate";
 import { isUsProductionPublic } from "@/lib/us/release-seo";
 
@@ -27,7 +28,16 @@ export function UsFooter() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={OFFICIAL_BLOG_HOME.US.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted hover:text-ink"
+          >
+            {OFFICIAL_BLOG_HOME.US.label}
+          </a>
         </nav>
+        <p className="text-xs text-muted">{OFFICIAL_BLOG_HOME.US.description}</p>
         <p className="text-xs text-muted">
           © {new Date().getFullYear()} Ampory. {live ? "United States." : "United States preview build."}
         </p>

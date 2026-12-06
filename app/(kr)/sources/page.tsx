@@ -62,6 +62,31 @@ export default function SourcesPage() {
                 <dt className="inline font-medium text-ink">국제 참고 · </dt>
                 <dd className="inline">{basis.relatedStandards?.join(" · ") ?? "없음"}</dd>
               </div>
+              {basis.publicReferences && basis.publicReferences.length > 0 ? (
+                <div>
+                  <dt className="font-medium text-ink">확인한 공개 자료</dt>
+                  <dd className="mt-2">
+                    <ul className="list-none space-y-3 pl-0">
+                      {basis.publicReferences.map((ref) => (
+                        <li key={ref.url} className="text-sm leading-6">
+                          <a
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-primary hover:underline"
+                          >
+                            {ref.title}
+                          </a>
+                          <p className="mt-0.5 text-muted">{ref.scopeNote}</p>
+                          <p className="text-xs text-muted">
+                            확인: {ref.checkedAt} · {ref.verification}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="inline font-medium text-ink">데이터 출처 · </dt>
                 <dd className="inline">{SOURCE_DATA_STATUS_LABEL[basis.sourceDataStatus]}</dd>

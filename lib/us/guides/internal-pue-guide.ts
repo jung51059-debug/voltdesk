@@ -23,5 +23,7 @@ export const INTERNAL_PUE_GUIDE: UsGuideRecord = {
     { title: 'DOE Best Practices Guide for Energy-Efficient Data Center Design', url: 'https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf', status: 'verified', note: 'Revised July 2024, printed p. 29: annual site-energy PUE and source-energy distinction; no benchmark tables reproduced.' },
     { title: 'ENERGY STAR Portfolio Manager Help', url: 'https://portfoliomanager.energystar.gov/pm/help', status: 'verified', note: 'PUE glossary: source-energy evaluation context; not implemented here.' },
   ],
-  relatedCalculatorSlugs: ['energy-cost', 'energy-intensity'], relatedGuideSlugs: [], sourceIds: ['doe-pue-2024', 'epa-pue'],
+  relatedCalculatorSlugs: ['data-center-pue', 'energy-cost', 'energy-intensity'],
+  relatedGuideSlugs: [],
+  sourceIds: ['doe-pue-2024', 'epa-pue'],
 };

@@ -10,6 +10,14 @@ const guides: Record<string, string[]> = {
   'cable-ampacity': ['understanding-wire-ampacity-user-input'],
   'conduit-fill-physical': ['conduit-fill-physical-explained', 'awg-and-kcmil-explained'],
   'contract-power-current': ['kw-vs-kva'],
+  'data-center-pue': ['data-center-pue-explained'],
+  'server-rack-power': ['data-center-pue-explained'],
+  'ev-charging-time': ['ev-charging-cost-explained'],
+  'ev-charger-amperage': ['ev-charging-cost-explained'],
+  'ev-charging-cost': ['ev-charging-cost-explained'],
+  'solar-panel-calculator': ['how-many-solar-panels'],
+  'voltage-drop': ['voltage-drop-basics', 'awg-and-kcmil-explained'],
+  'path-voltage-drop': ['voltage-drop-basics'],
 };
 const notes: Record<string, Partial<UsCalculatorContent>> = {
   'single-phase-current': { commonMistakes: 'Use the voltage across the actual two-wire load: 120 V line-to-neutral and 240 V split-phase line-to-line are different input scenarios. Neither uses √3. Efficiency is 1 for electrical input power; divide by efficiency only when the entered power represents useful output. This model does not calculate shared-neutral imbalance.' },

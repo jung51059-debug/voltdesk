@@ -29,6 +29,14 @@ export function CalculatorExplain({ slug, formula }: { slug: string; formula: Fo
   const showFormula = shouldShowFormulaBlock(profile, formula);
   const showExample = shouldShowFormulaExample(profile, formula);
   const cautionItems = uniqueContentLines([...guide.cautions, ...(showFormula ? formula.limitations : [])]);
+  const exampleKeys = new Set(
+    [formula.example.result, ...formula.example.steps, formula.example.given]
+      .map((t) => t.trim().replace(/\s+/g, " "))
+      .filter(Boolean),
+  );
+  const interpretationParagraphs = guide.interpretation.filter(
+    (paragraph) => !exampleKeys.has(paragraph.trim().replace(/\s+/g, " ")),
+  );
 
   return (
     <div className="mt-10 space-y-8 border-t border-border pt-8">
@@ -129,13 +137,15 @@ export function CalculatorExplain({ slug, formula }: { slug: string; formula: Fo
         </Section>
       ))}
 
-      <Section title="결과 해석">
-        {guide.interpretation.map((paragraph) => (
-          <p key={paragraph} className="text-sm leading-7 text-muted">
-            {paragraph}
-          </p>
-        ))}
-      </Section>
+      {interpretationParagraphs.length > 0 ? (
+        <Section title="결과 해석">
+          {interpretationParagraphs.map((paragraph) => (
+            <p key={paragraph} className="text-sm leading-7 text-muted">
+              {paragraph}
+            </p>
+          ))}
+        </Section>
+      ) : null}
 
       {guide.links && guide.links.length > 0 ? (
         <Section title="이어서 볼 곳">

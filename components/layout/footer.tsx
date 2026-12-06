@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AmporyMark, AmporyWordmark } from "@/components/brand/ampory-mark";
 import { getElectricalCategories, getFacilityCategories } from "@/lib/data/categories";
+import { OFFICIAL_BLOG_HOME } from "@/lib/official-blog/config";
 
 export function Footer() {
   const electrical = getElectricalCategories();
@@ -83,6 +84,17 @@ export function Footer() {
               <Link href="/sources" className="hover:text-primary">
                 참고 문헌·출처
               </Link>
+            </li>
+            <li>
+              <a
+                href={OFFICIAL_BLOG_HOME.KR.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary"
+              >
+                {OFFICIAL_BLOG_HOME.KR.label}
+              </a>
+              <p className="text-xs leading-5 text-muted/90">{OFFICIAL_BLOG_HOME.KR.description}</p>
             </li>
           </ul>
         </div>

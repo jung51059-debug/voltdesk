@@ -25,6 +25,8 @@ import { englishUnitAria, localizeFormSchema } from "@/lib/us/schema-en";
 import type { UsToolPresentation } from "@/lib/us/tool-presentation";
 import { usCategoryHref, usCategoryLabel } from "@/lib/us/tool-presentation";
 import { regionalPath } from "@/lib/region/config";
+import { RelatedBlogReadingForCalculator } from "@/components/content/related-blog-reading";
+import { RelatedTechnicalGuidesUs } from "@/components/content/related-technical-guides";
 
 function visible(field: FieldDef, values: Record<string, string>) {
   if (!field.visibleWhen) return true;
@@ -350,6 +352,10 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
           </ul>
         </nav>
       ) : null}
+
+      <RelatedTechnicalGuidesUs calculatorSlug={tool.slug} />
+
+      <RelatedBlogReadingForCalculator region="US" calculatorSlug={tool.slug} />
 
       {confirmReset ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Confirm reset">

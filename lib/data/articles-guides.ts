@@ -297,7 +297,7 @@ export const guideArticles: ReferenceArticle[] = [
       { question: "직렬 셀 수는?", answer: "공칭 DC 전압을 모듈 전압으로 나눕니다. 병렬은 필요 Ah/스트링 Ah." },
     ],
     "2026-08-29",
-    ["art-ups-on-generator", "art-ups-vs-generator", "art-generator-sizing"],
+    ["art-ups-on-generator", "art-ups-vs-generator", "art-generator-sizing", "art-ups-redundancy-n-plus-one-2n"],
   ),
   guide(
     "art-generator-sizing",

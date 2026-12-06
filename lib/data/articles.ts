@@ -1,6 +1,7 @@
 import type { CalculatorTool, ReferenceArticle } from "@/lib/types";
 import { getToolById } from "@/lib/data/tools";
 import { guideArticles } from "@/lib/data/articles-guides";
+import { phase4GuideArticles } from "@/lib/data/articles-guides-phase4";
 
 export const baseArticles: ReferenceArticle[] = [
   {
@@ -613,7 +614,7 @@ export const baseArticles: ReferenceArticle[] = [
   },
 ];
 
-export const articles: ReferenceArticle[] = [...baseArticles, ...guideArticles];
+export const articles: ReferenceArticle[] = [...baseArticles, ...guideArticles, ...phase4GuideArticles];
 
 export function getArticleBySlug(slug: string): ReferenceArticle | undefined {
   return articles.find((article) => article.slug === slug);

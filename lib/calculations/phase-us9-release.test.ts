@@ -6,20 +6,29 @@ import { usSitemapIndexablePaths, isUsPathSearchIndexable } from "@/lib/us/relea
 import fs from "node:fs";
 
 describe("US-9 public release SEO (build-time flag required)", () => {
-  it("non-public builds keep the legacy KR-only 132-entry sitemap", () => {
-    expect(sitemapEntries()).toHaveLength(146);
-    expect(sitemapEntries().some((path) => path.startsWith("/us"))).toBe(false);
+  it("non-public builds keep the legacy KR-only sitemap (37 guides / 149 locs)", () => {
+    vi.stubEnv("VERCEL", "0");
+    vi.stubEnv("AMPORY_US_LOCAL_MODE", "disabled");
+    vi.stubEnv("AMPORY_US_BUILD_MODE", "disabled");
+    try {
+      expect(sitemapEntries()).toHaveLength(149);
+      expect(sitemapEntries().some((path) => path.startsWith("/us"))).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("public builds expose US-12G indexable URLs and KR+US sitemap totals", () => {
+    vi.stubEnv("VERCEL", "0");
+    vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     try {
       const usIndexable = usSitemapIndexablePaths();
       expect(usIndexable).toHaveLength(76);
       for (const path of usIndexable) expect(isUsPathSearchIndexable(path)).toBe(true);
-      expect(sitemapEntries()).toHaveLength(146 + 76);
+      expect(sitemapEntries()).toHaveLength(149 + 76);
       const krOnly = sitemapEntries().filter((path) => !path.startsWith("/us"));
-      expect(krOnly).toHaveLength(146);
+      expect(krOnly).toHaveLength(149);
     } finally {
       vi.unstubAllEnvs();
     }

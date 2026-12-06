@@ -4,8 +4,10 @@ import type { UsGuideRecord } from '@/lib/us/guides/types';
 import { GROUP_B_TOOLS } from '@/lib/us/group-b-tools';
 import { UsDevBanner } from '@/components/us/dev-banner';
 import { guidePath } from '@/lib/us/linking/content-links';
+import { buildUsToolPresentation } from '@/lib/us/tool-presentation';
 import { JsonLd } from '@/components/seo/json-ld';
 import { SITE } from '@/lib/types';
+import { RelatedBlogReadingForGuide } from '@/components/content/related-blog-reading';
 
 function toolHref(slug: string): string {
   const domain = GROUP_B_TOOLS.find((t) => t.slug === slug)?.domain ?? 'electrical';
@@ -40,13 +42,15 @@ export function UsReferenceGuidePage({ guide }: { guide: UsGuideRecord }) {
         <section>
           <h2 className="text-lg font-semibold">Related calculators</h2>
           <ul className="mt-2 list-disc pl-5 text-sm">
-            {guide.relatedCalculatorSlugs.filter(slug=>isUsNavigationVisible(toolHref(slug))).map((slug) => (
+            {guide.relatedCalculatorSlugs.filter(slug=>isUsNavigationVisible(toolHref(slug))).map((slug) => {
+              const presentation = buildUsToolPresentation(slug);
+              return (
               <li key={slug}>
                 <Link className="text-primary underline" href={toolHref(slug)}>
-                  {slug.replaceAll('-', ' ')}
+                  {presentation?.name ?? slug.replaceAll('-', ' ')}
                 </Link>
               </li>
-            ))}
+            );})}
           </ul>
         </section>
       ) : null}
@@ -64,6 +68,7 @@ export function UsReferenceGuidePage({ guide }: { guide: UsGuideRecord }) {
           </ul>
         </section>
       ) : null}
+      <RelatedBlogReadingForGuide region="US" guideSlug={guide.slug} />
       <section>
         <h2 className="text-lg font-semibold">FAQ</h2>
         <div className="mt-2 space-y-4">

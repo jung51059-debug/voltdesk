@@ -8,10 +8,18 @@ import { usRoutableCount } from '@/lib/us/us-routable-slugs';
 import { isNecTableEmbedAllowed } from '@/lib/us/regulation/guard';
 
 describe('US-5 acceptance', () => {
-  it('KR baseline unchanged', () => {
+  it('KR baseline with Phase 4 guides (local policy)', () => {
     expect(getPublishedTools()).toHaveLength(82);
-    expect(new Set(sitemapEntries()).size).toBe(146);
-    expect(articles).toHaveLength(34);
+    const krSitemap = sitemapEntries().filter((p) => p !== '/us' && !p.startsWith('/us'));
+    expect(krSitemap).toHaveLength(149);
+    expect(articles).toHaveLength(37);
+    expect(articles.map((a) => a.href)).toEqual(
+      expect.arrayContaining([
+        '/references/ups-redundancy-n-plus-one-2n',
+        '/references/absolute-gauge-vacuum-pressure-guide',
+        '/references/ess-battery-capacity-sizing-guide',
+      ]),
+    );
   });
 
   it('US routable calculators', () => {

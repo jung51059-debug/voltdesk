@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { OFFICIAL_BLOG_HOME } from "@/lib/official-blog/config";
 
 export const metadata: Metadata = {
   title: { absolute: "Ampory 소개" },
@@ -82,6 +83,24 @@ export default function AboutPage() {
               — 계산기가 쓰는 공식의 근거
             </li>
           </ul>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">공식 블로그</h2>
+          <p>
+            Ampory 네이버 블로그에서는 전기 기초, 계산 공식, 전기설비 및 시설관리 관련 실무 정보를 제공합니다.
+          </p>
+          <p>
+            <a
+              href={OFFICIAL_BLOG_HOME.KR.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary hover:underline"
+            >
+              {OFFICIAL_BLOG_HOME.KR.label}
+            </a>
+            <span className="text-sm text-muted"> — {OFFICIAL_BLOG_HOME.KR.description}</span>
+          </p>
         </section>
 
         <section className="space-y-3">

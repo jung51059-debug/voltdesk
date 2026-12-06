@@ -5,6 +5,9 @@ import { AlertTriangle } from "lucide-react";
 import { CalculatorExplain } from "@/components/calculators/calculator-explain";
 import { ShareDialog } from "@/components/calculators/dialogs";
 import { RelatedResources } from "@/components/calculators/related-resources";
+import { RelatedBlogReadingForCalculator } from "@/components/content/related-blog-reading";
+import { RelatedTechnicalGuidesKr } from "@/components/content/related-technical-guides";
+import { krTechnicalGuidesForCalculator } from "@/lib/content/kr-technical-guides";
 import { ResultPanel } from "@/components/calculators/result-panel";
 import { ResultHandoff } from "@/components/calculators/result-handoff";
 import { TechnicalDisclosure } from "@/components/calculators/technical-disclosure";
@@ -146,6 +149,11 @@ export function CalculatorWorkspace({
   related: CalculatorTool[];
   articles: ReferenceArticle[];
 }) {
+  const technicalGuides = useMemo(() => krTechnicalGuidesForCalculator(tool.slug), [tool.slug]);
+  const relatedArticles = useMemo(() => {
+    const inGuides = new Set(technicalGuides.map((g) => g.href));
+    return articles.filter((a) => !inGuides.has(a.href));
+  }, [articles, technicalGuides]);
   const schema = formSchemas[tool.slug];
   const { prefs } = usePreferences();
   const [values, setValues] = useState<Record<string, string>>(() => {
@@ -434,7 +442,7 @@ export function CalculatorWorkspace({
 
       <RelatedResources
         related={related}
-        articles={articles}
+        articles={relatedArticles}
         sourceToolSlug={tool.slug}
         category={category?.slug}
         share={
@@ -443,6 +451,10 @@ export function CalculatorWorkspace({
           </button>
         }
       />
+
+      <RelatedTechnicalGuidesKr guides={technicalGuides} />
+
+      <RelatedBlogReadingForCalculator region="KR" calculatorSlug={tool.slug} />
 
       <ShareDialog
         open={shareOpen}
