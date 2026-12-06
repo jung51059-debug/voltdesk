@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CategoryHubClient } from "@/components/tools/category-hub-client";
 import { getCategoryBySlug, getHubCategories } from "@/lib/data/categories";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, mergeKrAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,10 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category || category.order >= 90) return {};
+  const krPath = `/tools/categories/${category.slug}`;
   return {
     title: `${category.name} 도구`,
     description: category.description,
-    alternates: { canonical: `/tools/categories/${category.slug}` },
+    alternates: mergeKrAlternates(krPath),
   };
 }
 
