@@ -61,6 +61,6 @@ describe("US-12D content audit export", () => {
       path.join(outDir, "content-quality-matrix.json"),
       JSON.stringify({ generatedAt: new Date().toISOString(), calculators }, null, 2),
     );
-    expect(calculators.length).toBe(50);
+    expect(calculators.length).toBe(59);
   });
 });

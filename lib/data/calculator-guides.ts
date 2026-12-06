@@ -1,4 +1,8 @@
+import {VACUUM_GUIDES} from './vacuum-pressure-tools';
+import {EV_GUIDES} from './ev-charging-tools';
 import { impedanceGuides } from "./impedance-tools";
+import { HVAC_GUIDES } from './hvac-tools';
+import {STORAGE_GUIDES} from './energy-storage-tools';
 import { transformerImpedanceGuide } from "./transformer-impedance";
 import { phase3b2aGuides } from "@/lib/data/calculator-guides-phase3b2a";
 import { phase3b2b1Guides } from "@/lib/data/calculator-guides-phase3b2b1";
@@ -35,6 +39,20 @@ export type CalculatorGuide = {
 
 /** 핵심 계산기만. 공식·예제 숫자는 FormulaDefinition을 화면에 재사용한다. */
 export const calculatorGuides: CalculatorGuide[] = [
+  ...HVAC_GUIDES,
+  ...STORAGE_GUIDES, ...EV_GUIDES, ...VACUUM_GUIDES,
+  {
+    slug:'data-center-pue',whenToUse:['동일 기간·범위의 시설과 IT 누적 에너지를 비교할 때'],
+    inputMeaning:[{label:'에너지',text:'시설과 IT의 누적 에너지를 각각 kWh 또는 MWh로 입력합니다.'},{label:'측정 범위',text:'시작일 포함·종료일 미포함 기간과 동일 데이터센터 범위를 확인합니다.'}],
+    interpretation:['1500/1000=1.5, 비IT 에너지 500 kWh입니다.','IT 에너지를 고정한 목표 1.8은 에너지 증가이며 절감이 아닙니다.'],
+    cautions:['계량기 정확성과 ISO 전체 측정·보고 준수를 검증하지 않습니다.'],
+  },
+  {
+    slug:'server-rack-power',whenToUse:['장비별 전력과 수량으로 랙 부하와 필요 용량을 검토할 때'],
+    inputMeaning:[{label:'장비 부하',text:'장비당 전기 입력 W와 정수 수량을 합산합니다.'},{label:'용량 모드',text:'목표 부하율 또는 설계 여유율 중 하나만 적용합니다.'}],
+    interpretation:['5 kW에서 부하율 80%는 6.25 kW, 여유율 20%는 6 kW입니다.','A/B 정상은 절반씩, 장애 시 생존 전원은 전량을 담당한다고 가정합니다.'],
+    cautions:['최종 차단기·전선·PDU·UPS 선정 결과가 아닙니다.'],
+  },
   ...impedanceGuides,
   transformerImpedanceGuide,
   ...phase3b2aGuides,

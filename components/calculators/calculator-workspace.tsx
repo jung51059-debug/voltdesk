@@ -11,6 +11,7 @@ import { TechnicalDisclosure } from "@/components/calculators/technical-disclosu
 import { getCalculatorGuide } from "@/lib/data/calculator-guides";
 import { WarningPanel } from "@/components/calculators/warning-panel";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { useModalFocus } from "@/components/ui/use-modal-focus";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { PowerStripLoadEditor } from "@/components/calculators/power-strip-loads";
 import { formSchemas, type FieldDef } from "@/lib/calculations/schemas";
@@ -159,6 +160,7 @@ export function CalculatorWorkspace({
   const [outcome, setOutcome] = useState<CalculationOutcome | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const resetDialogRef = useModalFocus(confirmReset, () => setConfirmReset(false));
   const formId = useId();
   const category = getCategoryById(tool.categoryId);
   const basis = getStandardBasisBySlug(tool.slug);
@@ -209,6 +211,17 @@ export function CalculatorWorkspace({
     if (!engine) return;
     const next = engine(values, prefs.precision);
     setOutcome(next);
+    if (!next.ok) {
+      const field = Object.keys(next.fieldErrors)[0];
+      requestAnimationFrame(() => {
+        const input = document.getElementById(`${formId}-${field}`)
+          ?? document.getElementById(`${formId}-error-summary`);
+        for (let parent = input?.parentElement; parent; parent = parent.parentElement) {
+          if (parent instanceof HTMLDetailsElement) parent.open = true;
+        }
+        input?.focus();
+      });
+    }
     if (next.ok) {
       trackGaEvent(GA_EVENT.calculationRun, {
         tool_slug: tool.slug,
@@ -272,8 +285,10 @@ export function CalculatorWorkspace({
 
   const actions = (
     <div className="mt-6 space-y-2">
-      {outcome && !outcome.ok && outcome.formError ? (
-        <WarningPanel warnings={[{ level: "error", title: "계산 불가", message: outcome.formError }]} />
+      {outcome && !outcome.ok ? (
+        <div id={`${formId}-error-summary`} tabIndex={-1}>
+          <WarningPanel warnings={[{ level: "error", title: "계산 불가", message: outcome.formError || Object.values(outcome.fieldErrors).join(" ") }]} />
+        </div>
       ) : null}
       <button type="submit" className="h-12 w-full rounded-lg bg-primary text-base font-semibold text-white shadow-sm dark:text-ink">
         계산하기
@@ -438,8 +453,8 @@ export function CalculatorWorkspace({
       />
 
       {confirmReset ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="초기화 확인">
-          <button type="button" className="absolute inset-0 bg-ink/40" onClick={() => setConfirmReset(false)} aria-label="취소" />
+        <div ref={resetDialogRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="초기화 확인">
+          <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/40" onClick={() => setConfirmReset(false)} aria-label="취소" />
           <div className="relative w-[min(400px,calc(100%-1.5rem))] rounded-2xl bg-card p-5">
             <h2 className="text-lg font-semibold">입력값을 지울까요?</h2>
             <p className="mt-2 text-sm text-muted">작성 중인 숫자가 모두 기본 예제값으로 돌아갑니다.</p>

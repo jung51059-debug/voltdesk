@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+**/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -15,6 +16,8 @@
 
 # next.js
 /.next/
+/.next-webpack/
+/.next-us9-closure/
 /out/
 
 # production
@@ -35,10 +38,36 @@ yarn-error.log*
 
 # vercel
 .vercel
+.vercel/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
-.env*
+**/.safety/
+**/chrome-profile*/
+**/chrome-baseline/
+**/chrome-final/
+**/chrome-regression-review/
+.aws/
+
+# Raw artifacts excluded; retain explicitly approved small fixtures and summaries
+/artifacts/*
+!/artifacts/us3/
+/artifacts/us3/*
+!/artifacts/us3/BUILD-FAILURE-NOTES.md
+!/artifacts/engineering-phase7-final/
+/artifacts/engineering-phase7-final/*
+!/artifacts/engineering-phase7-final/summary.json
+!/artifacts/engineering-phase7-final/evidence-manifest.json
+!/artifacts/engineering-phase8a-final/
+/artifacts/engineering-phase8a-final/*
+!/artifacts/engineering-phase8a-final/summary.json
+!/artifacts/engineering-phase8a-final/evidence-manifest.json
+!/artifacts/engineering-phase8b-final/
+/artifacts/engineering-phase8b-final/*
+!/artifacts/engineering-phase8b-final/summary.json
+!/artifacts/engineering-phase8b-final/evidence-manifest.json
+!/artifacts/engineering-phase8b-final/staging-manifest.json
+!/artifacts/engineering-phase8b-final/source-digest.json
+!/artifacts/engineering-phase8b-final/verification-log.json

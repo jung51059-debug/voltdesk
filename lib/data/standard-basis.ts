@@ -402,6 +402,14 @@ export const standardBases: StandardBasis[] = [
   row("retrofit-compare", "formula-retrofit", "general-engineering", ["engineering"], "engineering", "전후 에너지·단순 회수.", "절감 참고", ["생애주기비용 전체가 아닙니다."]),
 ];
 
+standardBases.push(
+  row('data-center-pue', 'formula-data-center-pue', 'international-reference', ['iso','engineering'], 'engineering', '같은 기간의 시설 에너지 / IT 에너지.', 'site-energy PUE 산술', ['기간·계량 범위 확인은 사용자 선언이며 ISO 전체 측정·보고 준수는 검증하지 않습니다.'], {relatedStandards:['ISO/IEC 30134-2:2026 공개 소개 참고']}),
+  row('server-rack-power', 'formula-server-rack-power', 'general-engineering', ['engineering','manufacturer'], 'engineering', '전기 입력 W×수량 합산 및 PF를 이용한 전류 환산.', '서버랙 부하·설계용량 및 가정된 A/B 비교', ['실제 이중 PSU 전환·PDU·UPS 특성 및 차단기·전선 선정은 별도 검토합니다.']),
+);
+for(const slug of ['tons-refrigeration-to-kw','chiller-cop','chilled-water-flow']) standardBases.push(row(slug,'formula-'+slug,'general-engineering',['engineering'],'engineering','IT 열단위 정의, COP 비율 및 Q=ρcpV̇ΔT 열평형.','사용자 입력 단위·경계·물성 기반 계산',['물 기본값은 근사치입니다. AHRI 시험·인증 및 장비 최종 선정은 구현하지 않습니다.']));
+for(const slug of ['battery-round-trip-efficiency','battery-c-rate'])standardBases.push(row(slug,'formula-'+slug,'general-engineering',['engineering','manufacturer'],'engineering','동일 경계 에너지 비율 또는 전류/Ah 정규화 비율.','에너지·C-rate 산술 및 사용자 입력 조건',['SOC·측정 경계·제조사 허용 전류 확인 필요. 설치·화재안전·제품 인증 판정 아님.']));
+for(const slug of ['ev-charging-time','ev-charging-cost','ev-charger-amperage'])standardBases.push(row(slug,'formula-'+slug,'general-engineering',['engineering','manufacturer'],'engineering','SOC 에너지 수지, 사용자 입력 요금 및 AC/DC 전력·전류 산술.','명시한 전력·과금 경계에서의 산술 추정',['충전곡선·실시간 요금·전선/차단기 선정·설치 인증을 구현하지 않습니다.']));
+standardBases.push(row('vacuum-pressure-converter','formula-vacuum-pressure-converter','general-engineering',['engineering'],'engineering','Pa 기준 단위 환산과 명시한 기준압력의 절대압·게이지압·진공도 산술.','고정 단위 정의 및 사용자 입력 기준압력',['실제 대기압 자동 추정·펌프 선정·진공 작업 합격·계측기 교정/인증 판정이 아닙니다.']));
 const bySlug = new Map(standardBases.map((item) => [item.slug, item]));
 const byFormula = new Map(standardBases.map((item) => [item.formulaId, item]));
 

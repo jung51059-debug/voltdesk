@@ -1,26 +1,20 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { X } from "lucide-react";
 import type { FormulaDefinition } from "@/lib/types";
+import { useModalFocus } from "@/components/ui/use-modal-focus";
 
 export function FormulaDrawer({ formula, open, onClose }: { formula: FormulaDefinition; open: boolean; onClose: () => void }) {
   const titleId = useId();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  const dialogRef = useModalFocus(open, onClose);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-      <button type="button" className="absolute inset-0 bg-ink/40" aria-label="닫기" onClick={onClose} />
+    <div ref={dialogRef} className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/40" aria-label="닫기" onClick={onClose} />
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-border bg-card shadow-[var(--shadow)] duration-200">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 id={titleId} className="text-lg font-semibold">
@@ -74,10 +68,11 @@ export function AssumptionDialog({
   onClose: () => void;
 }) {
   const titleId = useId();
+  const dialogRef = useModalFocus(open, onClose);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-      <button type="button" className="absolute inset-0 bg-ink/40" aria-label="닫기" onClick={onClose} />
+    <div ref={dialogRef} className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/40" aria-label="닫기" onClick={onClose} />
       <div className="relative m-3 max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow)]">
         <h2 id={titleId} className="text-lg font-semibold">
           계산 가정과 한계
@@ -115,6 +110,7 @@ export function ShareDialog({
   shareUrl?: string;
 }) {
   const [copied, setCopied] = useState<"link" | "summary" | null>(null);
+  const dialogRef = useModalFocus(open, onClose);
   if (!open) return null;
 
   async function copy(kind: "link" | "summary") {
@@ -124,8 +120,8 @@ export function ShareDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="계산 공유">
-      <button type="button" className="absolute inset-0 bg-ink/40" onClick={onClose} aria-label="닫기" />
+    <div ref={dialogRef} className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="계산 공유">
+      <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/40" onClick={onClose} aria-label="닫기" />
       <div className="relative w-[min(420px,calc(100%-1.5rem))] rounded-2xl bg-card p-5 shadow-[var(--shadow)]">
         <h2 className="text-lg font-semibold">계산 공유</h2>
         <p className="mt-2 text-sm text-muted">입력 조건이 포함된 주소 또는 결과 요약을 복사합니다. 부하명·현장명은 넣지 않습니다.</p>

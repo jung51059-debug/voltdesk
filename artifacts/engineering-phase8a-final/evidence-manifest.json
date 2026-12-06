@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-06T05:19:34.229Z",
+  "head": "a36e7afb4ede1ec39f4bbd883c281da196e99356",
+  "sourceDigest": "fe265807b3603cd59285f4bf73e7f4c1444b200c9f10bab3d5708374dcd16e8f",
+  "report": {
+    "file": "AMPORY-CALCULATOR-EXPANSION-PHASE8A-REPORT.md",
+    "bytes": 47652,
+    "sha256": "520e71c78a4c11bd7d002a926534ca8f26111d36a2e126fc009583581b1603ca"
+  },
+  "files": [
+    {
+      "file": "artifact-dependencies.json",
+      "bytes": 152886,
+      "sha256": "da764c0b09429bcfe0d0cb0f32e22d5c597a82eac330741bfeee224d0c5142ac"
+    },
+    {
+      "file": "baseline-integrity.json",
+      "bytes": 2924,
+      "sha256": "f8347f162e1b1159a20c16bf1421bb9abfd1b0df8a67dd625b9513c84985e98f"
+    },
+    {
+      "file": "execution-plan.json",
+      "bytes": 12657,
+      "sha256": "3867150faffdf7cbf491a708a260cd8b28a36c433a0da58a13e8c359fe43d7c3"
+    },
+    {
+      "file": "final-integrity.json",
+      "bytes": 3505,
+      "sha256": "6d34847c4aebb43a8c7653f9776a3df1d09a3bc6286dcb8224a8cb6219729ac7"
+    },
+    {
+      "file": "git-audit.json",
+      "bytes": 84454,
+      "sha256": "6648db3da8a3b552d1d69ae99f7078e0b561d9721b0f1c9ce959ccbf48ec136e"
+    },
+    {
+      "file": "inventory-and-counterparts.json",
+      "bytes": 13628,
+      "sha256": "3f199b111d812943a2b2acc3c8ba30eb8bd3985a053164344080ce2c5633a712"
+    },
+    {
+      "file": "policy-A.json",
+      "bytes": 65651,
+      "sha256": "4718c113cb34c19201e120be3fbeab69eb087dbd78fe9b785dba54ed7224a09d"
+    },
+    {
+      "file": "policy-B.json",
+      "bytes": 70155,
+      "sha256": "c56706354c8bc6369057e95368045c5b035cc1031d447bba1509fd2bdf3d4d6e"
+    },
+    {
+      "file": "policy-current.json",
+      "bytes": 64831,
+      "sha256": "95781c917f3ee08c6f4b23b365f982f5fd009763d1d2befee82f0ab97fcd8dd9"
+    },
+    {
+      "file": "production-local-diff.json",
+      "bytes": 2257,
+      "sha256": "eb09037e6febd1bea91be3b0e4c5bab959105ff8d0b175618990e15ebd850628"
+    },
+    {
+      "file": "production-management.json",
+      "bytes": 313,
+      "sha256": "bbd2218537fbcc8a5e6f6babd522f6c5dcaf6be7d56121ba89c2a9809a5bbae9"
+    },
+    {
+      "file": "production-observation.json",
+      "bytes": 27262,
+      "sha256": "d7ff9169dd30eb65d1ce900b773a775bb74e974a3aa6a8916e0e3f06a019596a"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 1616,
+      "sha256": "0b6259fe5739b6831e1ecf3b7c3eded134030601361059ad5290ee6b0f7f6a92"
+    },
+    {
+      "file": "watcher-lifecycle.json",
+      "bytes": 9924,
+      "sha256": "62490e782fd56d53460c2df1e6be4b3b67a53a17dd173620bd1b04971710b65a"
+    }
+  ],
+  "totalBytes": 512063,
+  "phase7EvidenceLocation": "artifacts/engineering-phase7-final/",
+  "externalProtectedArchive": "C:\\Users\\ksal3\\flutter-test\\electric-phase2-safety-20261204",
+  "noDeploymentOrGitMutation": true
+}

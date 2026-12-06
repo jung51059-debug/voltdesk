@@ -4,6 +4,8 @@ import { internalCalculatorBySlug } from '@/lib/us/internal-calculators';
 import { getUsCalculatorContent } from '@/lib/us/content/registry';
 import { usPageMetadata } from '@/lib/seo-us';
 import { UsExpansionEditorial } from '@/components/calculators/us/us-expansion-editorial';
+import {EvCostModes} from '@/components/calculators/ev-cost-modes';
+import {EvCostSupplement} from '@/components/calculators/ev-charging-page';
 
 const tool = internalCalculatorBySlug('ev-charging-cost')!;
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,5 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
   return usPageMetadata({ title: tool.title, description: overview, path: tool.href });
 }
 export default function EvChargingCostPage() {
-  return <><EvChargingCostUs /><UsExpansionEditorial slug="ev-charging-cost" /></>;
+  return <><EvCostModes><EvChargingCostUs /><UsExpansionEditorial slug="ev-charging-cost" /></EvCostModes><EvCostSupplement/></>;
 }

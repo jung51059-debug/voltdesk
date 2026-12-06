@@ -9,13 +9,13 @@ import { isNecTableEmbedAllowed } from '@/lib/us/regulation/guard';
 
 describe('US-5 acceptance', () => {
   it('KR baseline unchanged', () => {
-    expect(getPublishedTools()).toHaveLength(71);
-    expect(new Set(sitemapEntries()).size).toBe(132);
+    expect(getPublishedTools()).toHaveLength(82);
+    expect(new Set(sitemapEntries()).size).toBe(146);
     expect(articles).toHaveLength(34);
   });
 
   it('US routable calculators', () => {
-    expect(usRoutableCount()).toBe(65);
+    expect(usRoutableCount()).toBe(74);
   });
 
   it('US guides preview', () => {

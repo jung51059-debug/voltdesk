@@ -7,7 +7,7 @@ import { previewUsThreePhaseCurrent, US_QUICK_CURRENT_DEFAULTS } from "./quick-c
 describe("US homepage public data contract", () => {
   const home = buildUsHomeCatalog();
   it("preserves the approved public inventory and excludes every blocked route", () => {
-    expect(home.counts).toEqual({ calculators: 50, guides: 8, workspaces: 3, publicPages: 92 });
+    expect(home.counts).toEqual({ calculators: 59, guides: 8, workspaces: 3, publicPages: 104 });
     const all = [...home.calculators, ...home.guides, ...home.workspaces, ...home.categories, ...home.searchItems];
     const blocked = new Set(allowlist.filter(row => row.status === "BLOCKED_TECHNICAL").map(row => row.path));
     for (const item of all) {
@@ -29,8 +29,8 @@ describe("US homepage public data contract", () => {
     for (const tool of home.calculators) for (const href of tool.guideHrefs) expect(home.guides.some(guide => guide.href === href)).toBe(true);
     expect(home.storage.keys.favorites).toBe("voltdesk:favorites:us");
     expect(home.storage.keys.recentTools).toBe("voltdesk:recent-tools:us");
-    expect(home.storage.eligibleIds).toHaveLength(53);
-    expect(new Set(home.storage.eligibleIds).size).toBe(53);
+    expect(home.storage.eligibleIds).toHaveLength(62);
+    expect(new Set(home.storage.eligibleIds).size).toBe(62);
   });
   it.each(["AWG", "motor", "transformer", "three phase", "kVA"])("searches published US content for %s", query => {
     const hits = searchUsHome(home.searchItems, query);

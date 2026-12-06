@@ -66,5 +66,15 @@ export function buildBrowserIndependentExpectations(): Record<string, BrowserExp
     source: 'DEMAND_FACTOR_SUM',
   };
 
+  hints['server-rack-power'] = {value:5,metric:'loadKw',source:'SUM_TEN_500_W_DIVIDED_BY_1000'};
+  hints['tons-refrigeration-to-kw']={value:351.6852842066667,metric:'thermalKw',source:'100_TIMES_12000_TIMES_IT_BTU_DIVIDED_BY_3600000'};
+  hints['chiller-cop']={value:5.024075488666667,metric:'cop',source:'351_6852842066667_DIVIDED_BY_70'};
+  hints['chilled-water-flow']={value:75.73016312226,metric:'US GPM',source:'100_DIVIDED_BY_1000_4_186_5_THEN_US_GALLON_CONVERSION'};
+  hints['battery-round-trip-efficiency']={value:90,metric:'RTE percent',source:'450_DIVIDED_BY_500_TIMES_100'};
+  hints['battery-c-rate']={value:0.5,metric:'C-rate',source:'50_AMPERES_DIVIDED_BY_100_AMPERE_HOURS'};
+
+  hints['ev-charging-time']={value:36/6.3,metric:'Estimated charging time',source:'60_TIMES_0_6_DIVIDED_BY_7_TIMES_0_9'};
+  hints['ev-charger-amperage']={value:30,metric:'Calculated current',source:'7200_WATTS_DIVIDED_BY_240_VOLTS'};
+  hints['vacuum-pressure-converter']={value:100,metric:'Absolute pressure',source:'100_PASCALS_IDENTITY_WITHOUT_ATMOSPHERIC_REFERENCE'};
   return hints;
 }

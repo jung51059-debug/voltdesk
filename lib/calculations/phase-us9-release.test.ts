@@ -7,7 +7,7 @@ import fs from "node:fs";
 
 describe("US-9 public release SEO (build-time flag required)", () => {
   it("non-public builds keep the legacy KR-only 132-entry sitemap", () => {
-    expect(sitemapEntries()).toHaveLength(132);
+    expect(sitemapEntries()).toHaveLength(146);
     expect(sitemapEntries().some((path) => path.startsWith("/us"))).toBe(false);
   });
 
@@ -15,11 +15,11 @@ describe("US-9 public release SEO (build-time flag required)", () => {
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     try {
       const usIndexable = usSitemapIndexablePaths();
-      expect(usIndexable).toHaveLength(64);
+      expect(usIndexable).toHaveLength(76);
       for (const path of usIndexable) expect(isUsPathSearchIndexable(path)).toBe(true);
-      expect(sitemapEntries()).toHaveLength(132 + 64);
+      expect(sitemapEntries()).toHaveLength(146 + 76);
       const krOnly = sitemapEntries().filter((path) => !path.startsWith("/us"));
-      expect(krOnly).toHaveLength(132);
+      expect(krOnly).toHaveLength(146);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -37,15 +37,15 @@ describe("US-9 public release SEO (build-time flag required)", () => {
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     try {
       const indexable = new Set(usSitemapIndexablePaths());
-      expect(hreflangPairs).toHaveLength(39);
+      expect(hreflangPairs).toHaveLength(53);
       for (const pair of hreflangPairs) {
         expect(indexable.has(pair.usPath), pair.usPath).toBe(true);
         expect(isUsPathSearchIndexable(pair.usPath)).toBe(true);
         expect(pair.usPath).not.toBe("/us/workspaces");
       }
       const ready = inventory.filter((r) => r.status.startsWith("READY_"));
-      expect(ready).toHaveLength(92);
-      expect(ready.filter((r) => r.proposedIndex)).toHaveLength(64);
+      expect(ready).toHaveLength(104);
+      expect(ready.filter((r) => r.proposedIndex)).toHaveLength(76);
     } finally {
       vi.unstubAllEnvs();
     }

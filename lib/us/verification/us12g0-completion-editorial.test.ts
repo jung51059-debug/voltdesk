@@ -13,12 +13,12 @@ afterEach(()=>vi.unstubAllEnvs());
 it('search and About descriptions derive the current public counts from the catalog',()=>{
  vi.stubEnv('AMPORY_US_LOCAL_MODE','public');vi.stubEnv('VERCEL','0');
  const items=buildUsHomeCatalog().searchItems;
- const description='Search 50 published calculators, 8 guides, and 3 workspaces.';
+ const description='Search 59 published calculators, 8 guides, and 3 workspaces.';
  expect(describeUsSearchCatalog(items)).toBe(description);
  expect(renderToStaticMarkup(createElement(UsSearchClient,{items}))).toContain(description);
  expect(renderToStaticMarkup(createElement(UsSearchDialog,{items,onClose:()=>{}}))).toContain(description);
  const about=renderToStaticMarkup(createElement(UsAboutPage)).replace(/<!-- -->/g,'');
- expect(about).toContain('50 calculators, 8 guides, and 3 browser-local planning tools');
+ expect(about).toContain('59 calculators, 8 guides, and 3 browser-local planning tools');
 });
 it('PUE guide describes the published calculator without a stale publication hold',()=>{
  const text=INTERNAL_PUE_GUIDE.sections.flatMap(section=>section.paragraphs).join(' ');

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UsDevBanner } from "@/components/us/dev-banner";
 import { usPageMetadata } from "@/lib/seo-us";
 import Link from "next/link";
-import { US_SEARCH_INDEX } from "@/lib/us/search-index";
+import { getUsDiscoveryCatalog } from '@/lib/us/home/catalog';
 
 export const metadata: Metadata = usPageMetadata({
   title: "Electrical power, motor, and cable calculators",
@@ -11,7 +11,7 @@ export const metadata: Metadata = usPageMetadata({
 });
 
 export default function UsElectricalHubPage() {
-  const ready = US_SEARCH_INDEX.filter(e => e.type === 'calculator' && e.href.startsWith('/us/tools/electrical/'));
+  const ready = getUsDiscoveryCatalog().calculators.filter(e => e.href.startsWith('/us/tools/electrical/'));
   return (
     <div className="space-y-8">
       <UsDevBanner />

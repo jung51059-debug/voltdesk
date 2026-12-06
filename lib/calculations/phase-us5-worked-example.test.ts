@@ -1,3 +1,5 @@
+import {calculateVacuumPressure} from './engineering-vacuum-pressure';
+import {calculateEvTime,calculateEvAmperage} from './engineering-ev-charging';
 import { describe, expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { buildBrowserIndependentExpectations } from '@/lib/us/verification/browser-independent-expectations';
@@ -18,6 +20,9 @@ import { calculateDataCenterPue, pueDefaults } from '@/lib/us/data-center-pue';
 import { calculateSolarPanel, solarPanelDefaults } from '@/lib/us/solar-panel-calculator';
 import { calculateEvChargingCost, evChargingDefaults } from '@/lib/us/ev-charging-cost';
 import { calculateElectricalLoad, electricalLoadDefaults } from '@/lib/us/electrical-load-estimator';
+import { calculateRackPower, rackPowerDefaults } from '@/lib/calculations/engineering-data-center';
+import {convertThermal,calculateCop,calculateWater} from './engineering-hvac';
+import {calculateRte,calculateCRate} from './engineering-energy-storage';
 function runEngine(slug: string, input: Record<string, string>, metric: string): number {
   if (slug === 'rlc-impedance') return rlcImpedance(parseRlc(input)).z;
   if (slug === 'trend-analysis') {
@@ -40,7 +45,19 @@ describe('US-5 worked example QA (61)', () => {
       let actual = hint.value;
       let expected = hint.value;
       let inputs = 'defaults';
+      if (slug === 'server-rack-power') {
+        actual = calculateRackPower(rackPowerDefaults('US')).loadKw;
+        inputs = '500 W × 10; single-phase 208 V; PF 1; utilization 80%';
+      }
+      if(slug==='tons-refrigeration-to-kw'){actual=convertThermal(100,'TR','kW');inputs='100 TR';}
+      if(slug==='chiller-cop'){actual=calculateCop({mode:'cop',cooling:100,unit:'TR',electrical:70,boundary:'chiller'}).cop;inputs='100 TR; 70 electrical kW; chiller boundary';}
+      if(slug==='chilled-water-flow'){actual=calculateWater({mode:'flow',load:100,loadUnit:'kW',circuit:'chilled',fluid:'water',density:1000,cp:4.186,supply:44.6,returning:53.6,temperatureUnit:'F'}).flows['US GPM'];inputs='100 kW; 44.6 to 53.6 F; 1000 kg/m3; 4.186 kJ/kgK';}
+      if(slug==='battery-round-trip-efficiency'){actual=calculateRte({mode:'measured',input:{value:500,unit:'kWh'},output:{value:450,unit:'kWh'},socConfirmed:true,cycleConfirmed:true,boundary:'AC-to-AC'}).rtePercent;inputs='500 kWh in, 450 kWh out, matched SOC/cycle, AC-to-AC';}
+      if(slug==='battery-c-rate'){actual=calculateCRate({mode:'rate',capacity:100,capacityUnit:'Ah',current:50,currentUnit:'A',direction:'discharge'}).rate;inputs='100 Ah, 50 A discharge';}
 
+      if(slug==='ev-charging-time'){actual=calculateEvTime({mode:'rated',capacity:60,capacityUnit:'kWh',capacityBasis:'usable',startPercent:20,targetPercent:80,charging:'AC',chargerPower:7,powerUnit:'kW',efficiencyPercent:90}).hours;inputs='60 kWh usable; SOC20-80; AC7kW; 90%';}
+      if(slug==='ev-charger-amperage'){actual=calculateEvAmperage({circuit:'ac1',direction:'current',value:7.2,powerUnit:'kW',voltage:240,powerBasis:'input',powerFactor:1}).currentA;inputs='7.2 input kW; single phase 240V; PF1';}
+      if(slug==='vacuum-pressure-converter'){actual=calculateVacuumPressure({mode:'unit',value:100,from:'Pa',to:'Torr'}).absolutePa;inputs='100 Pa absolute; target Torr; no reference applied';}
       const closure = GROUP_A_CLOSURE.find((c) => c.slug === slug);
       if (closure) {
         const input = { ...formSchemas[slug]?.defaults, ...closure.inputs };
@@ -127,7 +144,7 @@ describe('US-5 worked example QA (61)', () => {
       expect(pass && guideOk, slug).toBe(true);
     }
 
-    expect(rows.length).toBe(65);
+    expect(rows.length).toBe(74);
     const csv = [
       'slug,inputs,independent_expected,engine_actual,tolerance,status,fix',
       ...rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')),

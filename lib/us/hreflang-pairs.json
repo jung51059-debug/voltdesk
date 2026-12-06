@@ -1,5 +1,9 @@
 [
   {
+    "usPath": "/us/tools/facility/data-center-pue",
+    "krPath": "/tools/facility/data-center-pue"
+  },
+  {
     "usPath": "/us",
     "krPath": "/"
   },
@@ -154,5 +158,57 @@
   {
     "usPath": "/us/references/motor-horsepower-and-current",
     "krPath": "/references/motor-current"
+  },
+  {
+    "usPath": "/us/tools/facility/server-rack-power",
+    "krPath": "/tools/facility/server-rack-power"
+  },
+  {
+    "usPath": "/us/tools/facility/tons-refrigeration-to-kw",
+    "krPath": "/tools/facility/tons-refrigeration-to-kw"
+  },
+  {
+    "usPath": "/us/tools/facility/chiller-cop",
+    "krPath": "/tools/facility/chiller-cop"
+  },
+  {
+    "usPath": "/us/tools/facility/chilled-water-flow",
+    "krPath": "/tools/facility/chilled-water-flow"
+  },
+  {
+    "usPath": "/us/tools/facility/battery-round-trip-efficiency",
+    "krPath": "/tools/facility/battery-round-trip-efficiency"
+  },
+  {
+    "usPath": "/us/tools/facility/battery-c-rate",
+    "krPath": "/tools/facility/battery-c-rate"
+  },
+  {
+    "usPath": "/us/tools/facility/ev-charging-time",
+    "krPath": "/tools/facility/ev-charging-time"
+  },
+  {
+    "usPath": "/us/tools/facility/ev-charger-amperage",
+    "krPath": "/tools/facility/ev-charger-amperage"
+  },
+  {
+    "usPath": "/us/tools/facility/vacuum-pressure-converter",
+    "krPath": "/tools/facility/vacuum-pressure-converter"
+  },
+  {
+    "usPath": "/us/tools/facility/ev-charging-cost",
+    "krPath": "/tools/facility/ev-charging-cost"
+  },
+  {
+    "usPath": "/us/tools/categories/data-center",
+    "krPath": "/tools/categories/data-center"
+  },
+  {
+    "usPath": "/us/tools/categories/hvac-cooling",
+    "krPath": "/tools/categories/hvac-cooling"
+  },
+  {
+    "usPath": "/us/tools/categories/ev-charging",
+    "krPath": "/tools/categories/ev-charging"
   }
 ]

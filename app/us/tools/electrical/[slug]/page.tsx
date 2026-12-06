@@ -20,6 +20,7 @@ import { UsConduitFillPage } from '@/components/calculators/us/us-conduit-fill-p
 import { isUsProductionPublic } from '@/lib/us/release-seo';
 import { validationModel } from '@/lib/us/validated-calculators';
 import { UsValidatedCalculator } from '@/components/calculators/us/us-validated-calculator';
+import { UsCalculatorSeo } from '@/components/seo/us-calculator-seo';
 
 const DEDICATED_ROUTES = new Set(["rlc-impedance"]);
 const NEW_TOOL_SLUGS = new Set<string>(US_NEW_TOOLS.map((tool) => tool.slug));
@@ -72,12 +73,13 @@ export async function generateStaticParams() {
 
 export default async function UsElectricalToolPage({ params }: Props) {
   const { slug } = await params;
-  if (validationModel(slug)) return <UsValidatedCalculator key={slug} slug={slug} />;
+  const validated = validationModel(slug);
+  if (validated) return <><UsCalculatorSeo title={validated.title} description={validated.scope} path={`/us/tools/electrical/${slug}`} domain="electrical" showBreadcrumb /><UsValidatedCalculator key={slug} slug={slug} /></>;
   if (NEW_TOOL_SLUGS.has(slug)) return <UsNewToolPage slug={slug} />;
-  if (slug === 'conduit-fill-physical') return <UsConduitFillPage />;
+  if (slug === 'conduit-fill-physical') return <><UsCalculatorSeo title="Conduit Fill — Physical Areas" description="User-supplied raceway and insulated conductor areas; no NEC table lookup." path="/us/tools/electrical/conduit-fill-physical" domain="electrical" /><UsConduitFillPage /></>;
   if(US_CABLE_TOOLS.some(tool=>tool.slug===slug)) return <UsCablePage slug={slug}/>;
   const groupC = GROUP_C_TOOLS.find((tool) => tool.slug === slug);
-  if (groupC) return <UsGroupCPage spec={groupC} />;
+  if (groupC) return <><UsCalculatorSeo title={groupC.title} path={`/us/tools/electrical/${slug}`} domain="electrical" application={false} /><UsGroupCPage spec={groupC} /></>;
   const groupB = GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='electrical');
   if(groupB) return <UsGroupBPage spec={groupB}/>;
   if (DEDICATED_ROUTES.has(slug)) notFound();

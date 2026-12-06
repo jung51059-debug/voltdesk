@@ -45,7 +45,7 @@ describe('US-6 final closure deliverables', () => {
       6 + US_ROUTABLE_SLUGS.length + US_GUIDE_SLUGS.length + US_WORKSPACES.length + getHubCategories().length + 9,
     );
     expect(total).toBe(pages + 2);
-    expect(usSearchIndexRecordCount()).toBe(102); // Includes the four US-only calculators registered in G-0 Completion.
+    expect(usSearchIndexRecordCount()).toBe(114); // Includes the four US-only calculators registered in G-0 Completion.
   });
 
   it('US-6 browser matrix row count = pages × 5 viewports', () => {

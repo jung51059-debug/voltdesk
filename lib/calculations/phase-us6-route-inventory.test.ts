@@ -15,7 +15,7 @@ describe('US-6 route inventory', () => {
   const rows = buildUsRouteInventory();
 
   it('counts match expected structure', () => {
-    expect(US_ROUTABLE_SLUGS.length).toBe(65);
+    expect(US_ROUTABLE_SLUGS.length).toBe(74);
     expect(usRoutablePageCount()).toBe(
       6 + US_ROUTABLE_SLUGS.length + US_GUIDE_SLUGS.length + US_WORKSPACES.length + getHubCategories().length + 9,
     );

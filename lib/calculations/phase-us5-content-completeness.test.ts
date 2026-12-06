@@ -15,7 +15,7 @@ const REQUIRED_KEYS = [
 ] as const;
 
 describe('US-5 calculator English content (65)', () => {
-  expect(US_ROUTABLE_SLUGS).toHaveLength(65);
+  expect(US_ROUTABLE_SLUGS).toHaveLength(74);
 
   for (const slug of US_ROUTABLE_SLUGS) {
     it(`${slug}: guide sections populated`, () => {

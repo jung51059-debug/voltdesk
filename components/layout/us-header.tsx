@@ -105,16 +105,6 @@ export function UsHeader({ searchItems }: { searchItems: UsHomeSearchItem[] }) {
                 </Link>
               </li>
             ))}
-            <li className="sm:hidden">
-              <Link prefetch={false} href="/us/favorites" className="block min-h-11 rounded-lg px-3 py-2 text-sm hover:bg-info" onClick={() => setOpenMenu(false)}>
-                Favorites
-              </Link>
-            </li>
-            <li className="md:hidden">
-              <Link prefetch={false} href="/us/settings" className="block min-h-11 rounded-lg px-3 py-2 text-sm hover:bg-info" onClick={() => setOpenMenu(false)}>
-                Settings
-              </Link>
-            </li>
           </ul>
         </nav>
       ) : null}

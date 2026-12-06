@@ -1,0 +1,34 @@
+import {EngineeringRelatedLinks} from './engineering-related-links';
+import Link from 'next/link';
+import {JsonLd} from '@/components/seo/json-ld';
+import {breadcrumbJsonLd,calculatorJsonLd,faqJsonLd} from '@/lib/seo';
+import {SITE} from '@/lib/types';
+import {STORAGE_COPY,STORAGE_SOURCES,STORAGE_TOOLS,type StorageKind} from '@/lib/data/energy-storage-tools';
+import {EnergyStorageCalculator} from './energy-storage-calculator';
+
+export function StorageEditorial({kind,region}:{kind:StorageKind;region:'KR'|'US'}){
+  const en=region==='US',t=(ko:string,us:string)=>en?us:ko,c=STORAGE_COPY[kind],faqs=en?c.faqsEn:c.faqsKo,slug=kind==='capacity'?'battery-capacity':kind;
+  const sources=kind==='capacity'?STORAGE_SOURCES.filter((_,i)=>[0,1,3,4,5,6,8].includes(i)):kind==='battery-c-rate'?STORAGE_SOURCES.filter((_,i)=>[1,3,7].includes(i)):STORAGE_SOURCES.filter((_,i)=>[0,1,2,9].includes(i));
+  return <div data-storage-editorial={kind} className="mx-auto mt-8 min-w-0 max-w-4xl space-y-7 break-words">
+    <JsonLd data={faqJsonLd(faqs)}/>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{kind==='capacity'?t('ESS 저장용량 기능과 기존 배터리 모드','ESS energy sizing and the existing battery mode'):t('계산기 소개','About this calculator')}</h2><p>{en?c.introEn:c.introKo}</p></section>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{t('공식과 입력 변수','Formulas and input variables')}</h2><p className="break-words font-mono text-sm leading-7">{c.formula}</p><p>{en?c.variablesEn:c.variablesKo}</p><p>{t('새 모드의 내부 계산은 반올림하지 않으며 표시 단계에서만 반올림합니다. 기존 배터리 모드의 반올림·결과 형식은 유지합니다.','New calculations retain internal precision and round only for display. The existing battery mode retains its rounding and result format.')}</p></section>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{t('사용 방법','How to use')}</h2><ol className="list-decimal space-y-2 pl-5"><li>{t('계산 모드와 단위, 부하 또는 계량 경계를 선택합니다.','Choose a calculation mode, units and the load or metering boundary.')}</li><li>{t('현재 표시된 입력을 작성합니다. 백분율은 80%이면 80을 입력합니다. 선택 항목은 켠 경우에만 적용됩니다.','Complete the visible inputs. Enter 80 for 80%. Optional factors are applied only when enabled.')}</li><li>{t('측정 모드의 SOC·시험 조건을 확인하고 계산합니다. 변경 시 이전 결과가 지워지므로 다시 계산하세요.','Confirm SOC and cycle conditions in measured mode, then calculate. An edit clears the previous result, so recalculate after changes.')}</li></ol></section>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{t('독립 계산 예제와 결과 해석','Independent examples and interpretation')}</h2><p>{en?c.exampleEn:c.exampleKo}</p></section>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{t('적용 조건과 기술적 한계','Conditions and technical limitations')}</h2><p>{en?c.limitsEn:c.limitsKo}</p>{kind==='capacity'?<p>{t('부하측 공급 가능 에너지에는 선택한 여유가 포함됩니다. 목표 부하 에너지와 구분하세요. 손실은 목표 부하를 공급할 때의 방전 경로 손실이며 충전·왕복 손실이 아닙니다. 제조사의 usable energy에 DoD를 다시 적용하지 마세요.','Deliverable load-side energy includes the selected margin and is distinct from target load energy. The displayed loss covers discharging to the target load, not charging or round-trip losses. Do not apply DoD again to a manufacturer usable-energy figure.')}</p>:null}<p>{t('용량·효율·C-rate 산술은 설치·화재안전·제품 인증을 판정하지 않습니다. 국내 KEC 적용과 미국 설치 규정은 각각의 실제 프로젝트에서 확인해야 하며 서로 동일한 요구사항으로 치환하지 않습니다.','Energy, efficiency and C-rate arithmetic does not determine installation safety, fire protection or product certification. Korean KEC requirements and US installation requirements require separate project-specific review and are not interchangeable.')}</p></section>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{kind==='capacity'?t('ESS 추가 FAQ','ESS extension FAQ'):'FAQ'}</h2>{faqs.map(f=><details key={f.question} className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">{f.question}</summary><p className="mt-3 leading-7">{f.answer}</p></details>)}</section>
+    <EngineeringRelatedLinks slug={slug} region={region}/>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{t('확인한 기술자료와 적용 범위','Technical sources and scope')}</h2><ul className="space-y-3">{sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">{s.title}</a><p className="mt-1 text-sm text-muted">{en?s.note:t('단위·성능 경계 또는 안전 표준의 공개 적용 범위를 참고했습니다. 전문 전체 준수·인증을 뜻하지 않습니다.','')}</p></li>)}</ul>{kind==='capacity'?<p>{t('UL 9540은 ESS 시스템·장비 안전 표준이고 UL 9540A는 열폭주 화재 전파 시험방법입니다. 시험방법과 시스템 인증을 혼동하지 않습니다.','UL 9540 covers ESS system/equipment safety; UL 9540A is a thermal-runaway fire-propagation test method. A test method is distinct from system certification.')}</p>:null}</section>
+    <p className="text-sm text-muted">{t('ESS 콘텐츠 확인일: 2026-12-04','Storage content checked: December 4, 2026')}</p>
+  </div>;
+}
+export function EnergyStoragePage({kind,region}:{kind:Exclude<StorageKind,'capacity'>;region:'KR'|'US'}){
+  const en=region==='US',tool=STORAGE_TOOLS.find(t=>t.slug===kind)!,c=STORAGE_COPY[kind],title=en?c.en:c.ko,prefix=en?'/us':'',pagePath=prefix+tool.href;
+  const crumbs=[{name:en?'Home':'홈',href:prefix||'/'},{name:en?'Facility':'시설',href:prefix+'/tools/facility'},{name:title,href:pagePath}];
+  const schema=en?{'@context':'https://schema.org','@type':'WebApplication',name:title,description:c.introEn,url:SITE.url+pagePath,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',inLanguage:'en-US',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}}:calculatorJsonLd(tool);
+  return <article className="mx-auto min-w-0 max-w-4xl space-y-7 break-words"><JsonLd data={schema}/><JsonLd data={breadcrumbJsonLd(crumbs)}/><nav aria-label={en?'Breadcrumb':'현재 위치'} className="flex flex-wrap gap-3 text-sm text-muted">{crumbs.map((r,i)=>i===crumbs.length-1?<span key={r.href} aria-current="page">{r.name}</span>:<Link key={r.href} href={r.href} prefetch={false}>{r.name}</Link>)}</nav><header><h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1><p className="mt-3 leading-7 text-muted">{en?c.introEn:c.introKo}</p></header><EnergyStorageCalculator kind={kind} region={region}/><StorageEditorial kind={kind} region={region}/></article>;
+}
+export function BatteryStorageSupplement({region,heading}:{region:'KR'|'US';heading:string}){
+  const url='/us/tools/facility/battery-capacity';
+  return <>{region==='US'?<><JsonLd data={{'@context':'https://schema.org','@type':'WebApplication',name:heading,description:STORAGE_COPY.capacity.introEn,url:SITE.url+url,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',inLanguage:'en-US',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}}}/><JsonLd data={breadcrumbJsonLd([{name:'Home',href:'/us'},{name:'Facility',href:'/us/tools/facility'},{name:heading,href:url}])}/></>:null}<StorageEditorial kind="capacity" region={region}/></>;
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_KR } from "next/font/google";
 import { AdSenseLoader } from "@/components/ads/adsense-loader";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SiteChrome } from "@/components/layout/site-chrome";
@@ -10,19 +9,6 @@ import { ToastProvider } from "@/components/providers/toast-provider";
 import { getRegionConfig, type RegionCode } from "@/lib/region/config";
 import { SITE } from "@/lib/types";
 import "@/app/globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "optional",
-});
-
-const noto = Noto_Sans_KR({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-noto",
-  display: "optional",
-});
 
 /** Default export metadata applies to KR routes; /us/* layouts override. */
 export const metadata: Metadata = {
@@ -58,7 +44,7 @@ export const metadata: Metadata = {
 
 const themeScript = `(function(){try{var p=JSON.parse(localStorage.getItem('voltdesk:preferences')||'{}');var t=p.theme||'system';var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
-export function RegionDocument({ children, region }: { children: React.ReactNode; region: RegionCode }) {
+export function RegionDocument({ children, region, fontClassName }: { children: React.ReactNode; region: RegionCode; fontClassName: string }) {
 
   const cfg = getRegionConfig(region);
   const Favorites = region === "US" ? UsFavoriteProvider : FavoriteProvider;
@@ -66,7 +52,7 @@ export function RegionDocument({ children, region }: { children: React.ReactNode
   return (
     <html
       lang={cfg.htmlLang}
-      className={`${inter.variable} ${region === "KR" ? noto.variable : ""} h-full antialiased`}
+      className={`${fontClassName} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-surface font-sans text-ink">

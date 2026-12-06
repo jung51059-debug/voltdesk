@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RegionDocument } from "@/components/layout/region-document";
+import { inter } from "@/lib/fonts/inter";
 import { US_DEFAULT_ROBOTS } from "@/lib/region/feature-flags";
 import { SITE } from "@/lib/types";
 import "./accessibility.css";
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
   openGraph: {locale: "en_US", siteName: "Ampory US", type: "website"},
 };
 export default function UsLayout({children}: {children: React.ReactNode}) {
-  return <RegionDocument region="US">{children}</RegionDocument>;
+  return <RegionDocument region="US" fontClassName={inter.variable}>{children}</RegionDocument>;
 }

@@ -1,5 +1,11 @@
+import {VACUUM_TOOLS} from './vacuum-pressure-tools';
+import { ENGINEERING_RELATED_SLUGS } from '@/lib/discovery/engineering-related';
+import {EV_TOOLS} from './ev-charging-tools';
 import type { CalculatorTool } from "@/lib/types";
 import { extraTools } from "@/lib/data/tools-extra";
+import { DATA_CENTER_TOOLS } from "@/lib/data/data-center-tools";
+import { HVAC_TOOLS } from './hvac-tools';
+import {STORAGE_TOOLS} from './energy-storage-tools';
 import { formSchemas } from "@/lib/calculations/schemas";
 
 export const baseTools: CalculatorTool[] = [
@@ -877,7 +883,7 @@ export const baseTools: CalculatorTool[] = [
   },
 ];
 
-export const tools: CalculatorTool[] = [...baseTools, ...extraTools].map(tool => {
+export const tools: CalculatorTool[] = [...baseTools, ...extraTools, ...DATA_CENTER_TOOLS, ...HVAC_TOOLS, ...STORAGE_TOOLS, ...EV_TOOLS, ...VACUUM_TOOLS].map(tool => {
   const cableRelated = ["voltage-drop", "path-voltage-drop", "cable-resistance", "cable-sizing", "cable-ampacity", "cable-parallel", "short-circuit", "transformer-impedance"];
   const rlcRelated = ["power-factor", "power-triangle", "power-factor-correction"];
   const extra = cableRelated.includes(tool.slug) ? ["tool-cable-impedance"] : rlcRelated.includes(tool.slug) ? ["tool-rlc-impedance"] : [];
@@ -962,7 +968,8 @@ export function getToolsByCategory(categoryId: string): CalculatorTool[] {
 }
 
 export function getRelatedTools(tool: CalculatorTool): CalculatorTool[] {
-  return tool.relatedToolIds
+  const ids = ENGINEERING_RELATED_SLUGS[tool.slug]?.map(slug => `tool-${slug}`) ?? tool.relatedToolIds;
+  return ids
     .map((id) => getToolById(id))
     .filter((item): item is CalculatorTool => item !== undefined && item.status === "published" && item.id !== tool.id);
 }

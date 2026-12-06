@@ -1,0 +1,326 @@
+{
+  "sourceDigest": "fe265807b3603cd59285f4bf73e7f4c1444b200c9f10bab3d5708374dcd16e8f",
+  "sourceFiles": 611,
+  "head": "a36e7afb4ede1ec39f4bbd883c281da196e99356",
+  "unitTests": {
+    "total": 2057,
+    "passed": 2057,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "expectations",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "lib/calculations/phase-us5-browser-expectations.test.ts",
+        "--reporter=json",
+        "--outputFile=.safety/phase7/final-expectations.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3129,
+      "log": ".safety\\phase7\\final-expectations.log"
+    },
+    {
+      "name": "worked",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "lib/calculations/phase-us5-worked-example.test.ts",
+        "--reporter=json",
+        "--outputFile=.safety/phase7/final-worked.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3399,
+      "log": ".safety\\phase7\\final-worked.log"
+    },
+    {
+      "name": "content",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "lib/calculations/phase-us5-deliverables.test.ts",
+        "--reporter=json",
+        "--outputFile=.safety/phase7/final-content.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3359,
+      "log": ".safety\\phase7\\final-content.log"
+    },
+    {
+      "name": "us6",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "lib/calculations/phase-us6-deliverables.test.ts",
+        "--reporter=json",
+        "--outputFile=.safety/phase7/final-us6.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3520,
+      "log": ".safety\\phase7\\final-us6.log"
+    },
+    {
+      "name": "tests",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        ".safety/phase7/final-vitest.config.mts",
+        "--reporter=json",
+        "--outputFile=.safety/phase7/final-tests.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 9217,
+      "log": ".safety\\phase7\\final-tests.log"
+    },
+    {
+      "name": "types",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 7019,
+      "log": ".safety\\phase7\\final-types.log"
+    },
+    {
+      "name": "eslint",
+      "args": [
+        ".safety/phase7/lint-source.cjs",
+        "final"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 11883,
+      "log": ".safety\\phase7\\final-eslint.log"
+    },
+    {
+      "name": "build",
+      "args": [
+        ".safety/phase7/build-monitored.cjs",
+        "final"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 166484,
+      "log": ".safety\\phase7\\final-build.log"
+    }
+  ],
+  "staticPages": 282,
+  "functional": {
+    "total": 141,
+    "numeric": 136,
+    "supportedBehavior": 5,
+    "unverifiedFeaturesNotCountedAsPassed": true
+  },
+  "browser": {
+    "baseLayouts": 282,
+    "detailedSixWidthCombinations": 144,
+    "uniqueCalculatorRouteWidthCombinations": 378,
+    "zoom200Pages": 24,
+    "commonDiscoveryCases": 8
+  },
+  "accessibility": {
+    "automatedPages": 141,
+    "violations": 0,
+    "screenReaderFullAudit": false
+  },
+  "seo": {
+    "pages": 141,
+    "errors": 0,
+    "duplicateMetadata": 0
+  },
+  "http": {
+    "checks": 380,
+    "internalLinks": 201,
+    "broken": 0,
+    "publicLeaks": 0
+  },
+  "formulaReview": {
+    "readyForApproval": 9,
+    "actualPending": 9,
+    "allowlistUnchanged": true
+  },
+  "policyCurrent": {
+    "calculators": 50,
+    "sitemap": 210,
+    "search": 81,
+    "homeSearch": 61,
+    "usIndexable": 64
+  },
+  "policyA": {
+    "calculators": 59,
+    "sitemap": 219,
+    "search": 90,
+    "homeSearch": 70,
+    "usIndexable": 73
+  },
+  "policyB": {
+    "calculators": 59,
+    "sitemap": 222,
+    "search": 93,
+    "homeSearch": 70,
+    "usIndexable": 76
+  },
+  "hreflang": {
+    "existing": 40,
+    "newNineUnique": 9,
+    "extraEVCost": 1,
+    "calculatorCandidateTotal": 50,
+    "withCategoriesTotal": 53,
+    "currentApplied": 40
+  },
+  "sourceChanges": [
+    {
+      "path": "app/(kr)/layout.tsx",
+      "before": "cade1bbf65d04b0023aace58b48ccaa273c1a8e61332f6987d35ad3400a25928",
+      "after": "b70ca7a5642e5625cc955ec47a07e36989a97862040f4c16e8c9de2fd653c48d",
+      "kind": "modified"
+    },
+    {
+      "path": "app/us/layout.tsx",
+      "before": "9ad591e804d260aa561e8a6a4f11d0e0ea612c7d2e1c7d758995d791a18d02c6",
+      "after": "3d9256f6d092f38094a0bf87003ddb5ff9ccf3558d77742be8671873b518d672",
+      "kind": "modified"
+    },
+    {
+      "path": "components/calculators/calculator-workspace.tsx",
+      "before": "d21fdf8624fd7280aca1a4aac974b509b2a50c35c8fe76d1a8be27bfd970bd67",
+      "after": "6ab259c028f7527d226c842c7d616b842f7a496e392d4a9f197623a0002fa6d2",
+      "kind": "modified"
+    },
+    {
+      "path": "components/calculators/dialogs.tsx",
+      "before": "9604c6c2955ebb23d10069ef5a1ad75f760e74a55a5a2b64a9b6fad04f662d77",
+      "after": "90229f0301cba39e2c1d0b411679b29feac130dd937506577fd4e2a7f04ddcf9",
+      "kind": "modified"
+    },
+    {
+      "path": "components/calculators/server-rack-calculator.tsx",
+      "before": "e6bef121cd32da90aac13e728329e9f1eff5cc2b047b961336f0dc582eef2a75",
+      "after": "22b409aa95824ad3c506808e9fd0ab69ce8781ef0f9b2800014e1e29a60fb6de",
+      "kind": "modified"
+    },
+    {
+      "path": "components/layout/region-document.tsx",
+      "before": "3c328d57ea3bafa127914afa7cab475501796dd87f8d80ac6e603715f4701f21",
+      "after": "1689ff9e4611fa102f18c9e3f6db79f0a83b92f8cb20a4483d832149926db2c2",
+      "kind": "modified"
+    },
+    {
+      "path": "components/layout/region-switcher.tsx",
+      "before": "8e404356d4c6159346f3d8014d3d0f6616d8c537c9dd65d1ae3c2e9cd7ffa08f",
+      "after": "78db9b1236ecdbee5b07a2d2fc2a2cadf7ac3a622eca5415617576dab6fe8fe3",
+      "kind": "modified"
+    },
+    {
+      "path": "components/schedules/sld-client.tsx",
+      "before": "0dc08af0c1dc5ea2c22954812bbd91d9e2d35be98d7498e997d84f66f22a66da",
+      "after": "2afb91b3465ecb36091c83921f352a6bf39d0662a9a884591e4c4f35ef6fce66",
+      "kind": "modified"
+    },
+    {
+      "path": "components/ui/use-modal-focus.ts",
+      "before": null,
+      "after": "25323fe90ab2ce91a9437f2b5c2347780c207f100755aaacd96ffd00a4896469",
+      "kind": "added"
+    },
+    {
+      "path": "components/us/home/us-home-card.tsx",
+      "before": "a86a319cf77e506882b60be7026d5159670627d51929e40c4079c14a6cf18221",
+      "after": "1fd1994461e49005525028fe8f2871a28bb8da168eecee65f59179dbdff0c8f2",
+      "kind": "modified"
+    },
+    {
+      "path": "lib/fonts/inter.ts",
+      "before": null,
+      "after": "5bf215da769ce86f99eec1a20f4540cad22788ff4a75da01b5585b337152452c",
+      "kind": "added"
+    },
+    {
+      "path": "lib/fonts/korean.ts",
+      "before": null,
+      "after": "fc5acf527be70cace42b2a2524d04c6837a3d7b0bb279ee9143f892e67d9872e",
+      "kind": "added"
+    },
+    {
+      "path": "lib/region/phase7-switch-categories.test.ts",
+      "before": null,
+      "after": "badff6df342072ffc2e4e93c792022cb28645a2b356894dc6278c6f3b0be3c18",
+      "kind": "added"
+    },
+    {
+      "path": "lib/region/switch-targets.server.ts",
+      "before": "904080a3ecb0b658cfcea0db7157bf1faf39cf61918f1dce8b850c43f9099d2b",
+      "after": "71a49e494c97490dcabeed3c3b7fb0ed304648c0a64a37a57aa85e2dd9632964",
+      "kind": "modified"
+    },
+    {
+      "path": "lib/region/switch.ts",
+      "before": "8a39903619c2793c3a514dc4ffde4ea1d9942b50ab325f986f8a996ffd92ba33",
+      "after": "aafa038fb711469c09a6448b69d3fcde9735a40e5fcd87892b4edd97638d029e",
+      "kind": "modified"
+    }
+  ],
+  "coreFreezePreserved": true,
+  "minimumBuildAvailable": 36025008128,
+  "performance": {
+    "recommendedPerformanceTargetMet": 10,
+    "lcpTargetMet": 6,
+    "materialRegressionFlags": [
+      "/tools/facility/vacuum-pressure-converter",
+      "/tools/facility/server-rack-power"
+    ],
+    "boundedFollowup": {
+      "runs": 6,
+      "primaryFinalMediansReplaced": false,
+      "rows": [
+        {
+          "route": "/tools/facility/vacuum-pressure-converter",
+          "performance": 84,
+          "accessibility": 100,
+          "seo": 100,
+          "lcp": 3462.410000159768,
+          "tbt": 51.922000000000025,
+          "cls": 0,
+          "fcp": 3462.410000159768,
+          "speedIndex": 3462.410000159768,
+          "jsBytes": 173985,
+          "cssBytes": 35151,
+          "fontBytes": 294220
+        },
+        {
+          "route": "/tools/facility/server-rack-power",
+          "performance": 93,
+          "accessibility": 100,
+          "seo": 100,
+          "lcp": 2562.8078,
+          "tbt": 55.5,
+          "cls": 0,
+          "fcp": 2562.8078,
+          "speedIndex": 2562.8078,
+          "jsBytes": 171946,
+          "cssBytes": 35151,
+          "fontBytes": 258008
+        }
+      ],
+      "conclusion": "KR vacuum median remains 84 / 3.462 s in the additional three runs (range 83–99); rack follow-up median 93 / 2.563 s (range 89–97). KR CSS/font transfer and computed typefaces are preserved. Local variance exists, but vacuum median regression is not claimed resolved; recheck on authenticated Preview before production promotion. No further source tuning or body/font removal."
+    }
+  },
+  "phase8": "CONDITIONAL: separate approval required; watcher-gap audit exception and KR vacuum lab median regression remain explicit. Full after-gap protection re-comparison found no unexpected net changes.",
+  "protection": {
+    "checked": 128687,
+    "unexpectedNetChanges": 0,
+    "watcherGapObserved": true,
+    "watcherGap": {
+      "from": "2026-12-05T19:14:39.989Z",
+      "to": "2026-12-06T03:33:44.709Z",
+      "fromKst": "2026-12-06 04:14:39",
+      "toKst": "2026-12-06 12:33:44",
+      "durationMs": 29944720,
+      "scope": "Conservative interval from last initial heartbeat to new watcher start; old actual exit time/cause unknown. Includes idle interruption and the early resume period before stale-status correction."
+    },
+    "fullRecomparisonAfterGap": true
+  }
+}

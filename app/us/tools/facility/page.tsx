@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UsDevBanner } from "@/components/us/dev-banner";
 import { usPageMetadata } from "@/lib/seo-us";
 import Link from "next/link";
-import { US_SEARCH_INDEX } from "@/lib/us/search-index";
+import { getUsDiscoveryCatalog } from '@/lib/us/home/catalog';
 
 export const metadata: Metadata = usPageMetadata({
   title: "Facility energy, generator, and UPS calculators",
@@ -11,7 +11,7 @@ export const metadata: Metadata = usPageMetadata({
 });
 
 export default function UsFacilityHubPage() {
-  const ready = US_SEARCH_INDEX.filter(e => e.type === 'calculator' && e.href.startsWith('/us/tools/facility/'));
+  const ready = getUsDiscoveryCatalog().calculators.filter(e => e.href.startsWith('/us/tools/facility/'));
   return (
     <div className="space-y-8">
       <UsDevBanner />

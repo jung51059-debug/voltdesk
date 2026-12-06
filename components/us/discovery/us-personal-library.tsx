@@ -32,7 +32,7 @@ export function UsPersonalLibrary({ items, favoritesOnly = false }: { items: UsH
       {!favoritesOnly ? <Link href="/us/favorites" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary">Open your favorites</Link> : null}
     </section>
     <section aria-label="Recently used calculators"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Recently used calculators</h2>{recents.length ? <button type="button" className="min-h-11 rounded-lg border border-border px-3 text-sm" onClick={clearUsRecent}>Clear recent calculators</button> : null}</div>
-      {recents.length ? <ol className="mt-3 flex flex-wrap gap-2">{recents.map(item => <li key={item.id}><Link href={item.href} className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-primary">{item.title}</Link></li>)}</ol> : <p className="mt-3 text-base text-muted">No recent calculators yet. Open a published calculator to start your local history.</p>}
+      {recents.length ? <ol className="mt-3 flex flex-wrap gap-2">{recents.map(item => <li key={item.id}><Link href={item.href} className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-primary">{item.title}</Link></li>)}</ol> : <p className="mt-3 text-base text-muted">No recent calculators yet. Open a {items.some(item=>item.publication==='pending')?'preview':'published'} calculator to start your local history.</p>}
       <p className="mt-3 text-sm text-muted">Up to 12 calculators, most recent first. Guides and workspaces are not included.</p>
     </section>
   </div>;

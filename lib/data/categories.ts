@@ -1,6 +1,14 @@
 import type { ToolCategory } from "@/lib/types";
 
 export const categories: ToolCategory[] = [
+  {id:'cat-ev-charging',slug:'ev-charging',domain:'facility',name:'전기차 충전',nameEn:'EV Charging',description:'충전시간·과금 에너지와 요금·AC/DC 회로 전류를 경계별로 계산합니다.',icon:'Zap',order:7},
+  {id:'cat-hvac',slug:'hvac-cooling',domain:'facility',name:'냉각·공조설비',nameEn:'HVAC & Cooling',description:'냉동톤·열출력, 냉동기 COP와 냉수·응축기 회로 유량을 계산합니다.',icon:'Snowflake',order:6},
+  {
+    id: 'cat-data-center', slug: 'data-center', domain: 'facility',
+    name: '데이터센터', nameEn: 'Data Center',
+    description: '같은 기간의 PUE와 서버랙 부하·A/B 전원 용량을 구분해 계산합니다.',
+    icon: 'Server', order: 5,
+  },
   {
     id: "cat-electrical-basics",
     slug: "electrical-basics",
@@ -65,9 +73,9 @@ export const categories: ToolCategory[] = [
     id: "cat-ups",
     slug: "ups",
     domain: "facility",
-    name: "UPS / 배터리",
-    nameEn: "UPS and batteries",
-    description: "UPS 용량·백업시간과 배터리 Ah 에너지 수지입니다.",
+    name: "UPS / ESS·배터리",
+    nameEn: "UPS, Energy Storage & Battery",
+    description: "UPS 용량·백업시간, 배터리 Ah·ESS 저장용량, 왕복효율과 C-rate를 구분해 계산합니다.",
     icon: "BatteryCharging",
     order: 2,
   },

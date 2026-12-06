@@ -12,9 +12,9 @@ const GROUP_B_BLOCKED = ["load-flow", "sld", "load-schedule", "cable-schedule"];
 
 describe("US-3 acceptance inventory", () => {
   it("KR publication baseline unchanged", () => {
-    expect(getPublishedTools()).toHaveLength(71);
+    expect(getPublishedTools()).toHaveLength(82);
     const urls = new Set(sitemapEntries());
-    expect(urls.size).toBe(132);
+    expect(urls.size).toBe(146);
     expect([...urls].some((u) => u.startsWith("/us"))).toBe(false);
   });
 

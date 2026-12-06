@@ -8,6 +8,16 @@ import { isUsCalculatorRoutable } from "@/lib/us/publication";
  * Region switch without IP redirect. Unmapped or unpublished targets fall back to regional hubs.
  */
 function regionalSwitchTarget(pathname: string, target: RegionCode): string {
+  for (const slug of ['data-center', 'hvac-cooling', 'ev-charging']) {
+    if (target === 'US' && pathname === `/tools/categories/${slug}`) return `/us/tools/categories/${slug}`;
+    if (target === 'KR' && pathname === `/us/tools/categories/${slug}`) return `/tools/categories/${slug}`;
+  }
+  // Dedicated data-center pages exist in both regions. The outer navigation
+  // projection still falls back to the US hub when the target is not public.
+  for (const slug of ['data-center-pue', 'server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','ev-charging-cost','vacuum-pressure-converter']) {
+    if (target === 'US' && pathname === `/tools/facility/${slug}`) return `/us/tools/facility/${slug}`;
+    if (target === 'KR' && pathname === `/us/tools/facility/${slug}`) return `/tools/facility/${slug}`;
+  }
   if (target === "US") {
     if (pathname === "/" || pathname === "") return "/us";
     const pair = getPublishedContentPair(pathname, "KR");

@@ -1,0 +1,4406 @@
+{
+  "note": "Phase 3 starting published tool identities and immutable source hashes. Regression snapshots, distinct from independent new arithmetic expectations.",
+  "tools": [
+    {
+      "id": "tool-single-phase-current",
+      "slug": "single-phase-current",
+      "href": "/tools/electrical/single-phase-current",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "단상 부하전류 계산기",
+      "nameEn": "Single-phase load current calculator",
+      "pageHeading": "단상 부하전류 계산기",
+      "metaTitle": "단상 전류 계산기, 220V kW를 A로 계산",
+      "metaDescription": "단상 I=P/(V·PF·η)로 220V 전열·조명·소형 동력 전류를 계산합니다. 3kW·220V·PF1이면 13.64A입니다. 3상 선전류와 식을 구분합니다.",
+      "description": "단상 유효전력, 전압, 역률, 효율로 부하전류를 계산합니다.",
+      "longDescription": "단상 전열, 조명, 소형 동력의 정상 운전 전류를 산정합니다. 결과는 참고용 부하전류이며 차단기나 케이블 선정의 최종 기준이 아닙니다. 3상은 √3가 들어가는 3상 전류 계산기를 쓰세요.",
+      "formulaId": "formula-single-phase-current",
+      "tags": [
+        "단상",
+        "전류",
+        "부하",
+        "A",
+        "kW"
+      ],
+      "synonyms": [
+        "단상전류",
+        "single phase current",
+        "1상 전류",
+        "load current",
+        "I=P/V",
+        "220V 전류"
+      ],
+      "relatedToolIds": [
+        "tool-three-phase-current",
+        "tool-power-factor",
+        "tool-voltage-drop",
+        "tool-kw-kva-hp"
+      ],
+      "relatedArticleIds": [
+        "art-single-vs-three",
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "3상 전류 계산기와 무엇이 다른가요?",
+          "answer": "단상은 I=P/(V·PF·η), 3상은 I=P/(√3·V·PF·η)입니다. 380V 3상 선전류가 필요하면 3상 전류 계산기를 쓰세요."
+        },
+        {
+          "question": "역률을 모르면 어떻게 하나요?",
+          "answer": "저항성 전열·백열 부하는 1.0에 가깝습니다. 모터나 전자식 부하는 명판 역률을 사용하세요. 모르면 0.8~0.85를 가정하되, 결과를 설계 확정값으로 쓰지 마세요."
+        },
+        {
+          "question": "효율은 언제 입력하나요?",
+          "answer": "모터처럼 기계 출력을 입력하는 경우에만 효율을 반영합니다. 전기 입력 전력을 이미 알고 있으면 효율은 1.0으로 두세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-three-phase-current",
+      "slug": "three-phase-current",
+      "href": "/tools/electrical/three-phase-current",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "3상 부하전류 계산기",
+      "nameEn": "Three-phase load current calculator",
+      "pageHeading": "3상 전류 계산기 - 380V kW를 A로 계산",
+      "metaTitle": "3상 전류 계산기, 380V kW를 A로 계산",
+      "metaDescription": "전압, 부하전력, 역률을 입력해 3상 선전류를 계산합니다. 380V 30kW·역률 0.9·효율 1은 약 50.64A이며, 공식과 확인할 사항을 함께 제공합니다.",
+      "description": "선간전압, 유효전력, 역률로 3상 선전류를 계산합니다.",
+      "longDescription": "380V, 30kW, 역률 0.9, 효율 1이면 선전류는 약 50.64A입니다. 계산된 전류만으로 차단기나 전선 굵기를 정하지 않습니다.",
+      "formulaId": "formula-three-phase-current",
+      "tags": [
+        "3상",
+        "전류",
+        "선전류",
+        "380V",
+        "440V"
+      ],
+      "synonyms": [
+        "삼상전류",
+        "3상 전류",
+        "three phase current",
+        "선전류",
+        "부하전류",
+        "load current"
+      ],
+      "relatedToolIds": [
+        "tool-kw-kva-hp",
+        "tool-power-factor",
+        "tool-voltage-drop",
+        "tool-transformer-load",
+        "tool-single-phase-current"
+      ],
+      "relatedArticleIds": [
+        "art-motor-kw-input",
+        "art-kw-vs-kva",
+        "art-single-vs-three",
+        "art-phase-unbalance-neutral",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "380V 30kW는 몇 A인가요?",
+          "answer": "역률 0.9, 효율 1이면 30,000W / (√3 × 380 × 0.9) = 50.64A입니다. 효율을 0.92로 두면 55.05A입니다."
+        },
+        {
+          "question": "역률이 낮아지면 전류는 어떻게 변하나요?",
+          "answer": "같은 전력과 전압에서 역률은 분모에 있습니다. 역률이 낮아지면 선전류는 커집니다."
+        },
+        {
+          "question": "계산된 전류로 바로 차단기를 선정해도 되나요?",
+          "answer": "안 됩니다. 부하 특성, 기동전류, 허용전류, 설치조건과 제조사 자료를 따로 확인해야 합니다."
+        },
+        {
+          "question": "효율은 언제 1로 두나요?",
+          "answer": "입력한 kW가 이미 전기 입력이면 효율은 1입니다. 모터 축출력이면 명판 효율로 나눕니다. 화면 기본값 0.92는 예시입니다."
+        },
+        {
+          "question": "380V와 400V 중 무엇을 넣나요?",
+          "answer": "실제 사용 선간전압을 넣습니다. 한국 저압 동력은 380V가 흔하고, IEC 공칭은 400V인 경우가 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-contract-power-current",
+      "slug": "contract-power-current",
+      "href": "/tools/electrical/contract-power-current",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "계약전력 예상 전류 계산기",
+      "nameEn": "Contract power to current",
+      "pageHeading": "계약전력 5kW·10kW는 몇 A일까?",
+      "metaTitle": "계약전력 5kW·10kW는 몇 A? 예상 전류 계산",
+      "metaDescription": "계약전력 또는 부하전력(kW)을 입력하면 단상 220V·3상 380V 조건에서 예상 부하전류(A)를 계산합니다. 5kW, 10kW 전류 예시와 계약전력·차단기 차이도 확인하세요.",
+      "description": "입력한 전력(kW)을 단상 또는 3상 예상 부하전류(A)로 환산합니다.",
+      "longDescription": "계약전력 또는 부하전력을 A로 볼 때 참고하는 계산입니다. 한국전력 계약전력을 산정하거나 차단기를 선정하지 않습니다.",
+      "formulaId": "formula-contract-power-current",
+      "tags": [
+        "계약전력",
+        "kW",
+        "전류",
+        "단상",
+        "3상"
+      ],
+      "synonyms": [
+        "계약전력 계산",
+        "계약전력 5kW",
+        "계약전력 10kW",
+        "5kW 몇 A",
+        "10kW 몇 A",
+        "5kW 전류",
+        "10kW 전류",
+        "kW A 변환",
+        "계약전력 차단기"
+      ],
+      "relatedToolIds": [
+        "tool-single-phase-current",
+        "tool-three-phase-current",
+        "tool-kw-kva-hp",
+        "tool-breaker-current",
+        "tool-cable-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-single-vs-three",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-10-04",
+      "faqs": [
+        {
+          "question": "계약전력 5kW는 몇 A인가요?",
+          "answer": "단상 220V, 역률 1.0, 효율 1이면 약 22.73A입니다. 3상 380V, 역률 0.9, 효율 1이면 약 8.44A입니다. 전압·상수·역률이 바뀌면 전류도 바뀝니다."
+        },
+        {
+          "question": "계약전력 10kW는 몇 A인가요?",
+          "answer": "단상 220V, 역률 1.0, 효율 1이면 약 45.45A입니다. 3상 380V, 역률 0.9, 효율 1이면 약 16.88A입니다. 같은 10kW라도 조건마다 전류가 다릅니다."
+        },
+        {
+          "question": "계약전력을 넘으면 차단기가 바로 떨어지나요?",
+          "answer": "그렇게 단순하지 않습니다. 계약전력은 전기사용계약의 전력 기준이고, 차단기는 회로의 전류와 시간 특성으로 동작합니다. 5kW를 조금 넘는 순간 바로 차단된다고 볼 수 없습니다."
+        },
+        {
+          "question": "계약전력과 차단기 용량은 같은 건가요?",
+          "answer": "아닙니다. 계약전력은 kW이고 차단기 정격은 A입니다. 부하전류만으로 차단기를 고르지 않으며, 전선 허용전류, 차단기 특성, 단락전류와 설비 조건을 함께 봅니다."
+        },
+        {
+          "question": "단상 220V와 3상 380V의 전류가 왜 다른가요?",
+          "answer": "같은 전력이라도 전압이 높고 3상이면 전류가 작아집니다. 단상은 P/(V×PF×η), 3상은 P/(√3×V×PF×η)입니다."
+        },
+        {
+          "question": "계산 결과로 차단기 용량을 결정해도 되나요?",
+          "answer": "안 됩니다. 이 값은 입력한 전력의 예상 부하전류입니다. 차단기 정격, 케이블 굵기, 계약전력 변경은 별도 검토가 필요합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-power-strip-capacity",
+      "slug": "power-strip-capacity",
+      "href": "/tools/electrical/power-strip-capacity",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "콘센트·멀티탭 용량 계산기",
+      "nameEn": "Power strip capacity calculator",
+      "pageHeading": "멀티탭 16A면 몇 W까지 사용할 수 있을까?",
+      "metaTitle": "멀티탭 16A는 몇 W? 220V 최대용량 계산",
+      "metaDescription": "멀티탭 16A가 몇 W인지 계산하고 여러 전기기기의 소비전력을 합산해 정격과 비교해보세요. 220V 16A 계산 예시와 멀티탭 사용 시 확인할 사항도 함께 정리합니다.",
+      "description": "멀티탭·콘센트의 정격전류로 이론상 전력(W)을 계산하고, 연결 기기 소비전력 합계와 비교합니다.",
+      "longDescription": "220V 16A는 220 × 16 = 3,520W입니다. 이 값은 표시 정격을 곱한 단순 계산이며, 안전한 사용을 보장하지 않습니다. 전기제품의 소비전력을 더해 그 숫자와 비교할 수 있습니다.",
+      "formulaId": "formula-power-strip-capacity",
+      "tags": [
+        "멀티탭",
+        "콘센트",
+        "16A",
+        "소비전력",
+        "W"
+      ],
+      "synonyms": [
+        "멀티탭 16A",
+        "16A 몇 W",
+        "220V 16A",
+        "멀티탭 최대용량",
+        "멀티탭 허용전력",
+        "멀티탭 소비전력",
+        "멀티탭 과부하",
+        "콘센트 16A",
+        "220V 몇 W",
+        "전기제품 소비전력 합산"
+      ],
+      "relatedToolIds": [
+        "tool-single-phase-current",
+        "tool-contract-power-current",
+        "tool-breaker-current",
+        "tool-cable-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-single-vs-three",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-10-04",
+      "faqs": [
+        {
+          "question": "멀티탭 16A는 몇 W인가요?",
+          "answer": "220V라면 220 × 16 = 3,520W입니다. 전압이 다르면 결과도 달라집니다. 이 값은 단순 계산이며 안전한 사용전력을 보장하지 않습니다."
+        },
+        {
+          "question": "220V 16A는 몇 W인가요?",
+          "answer": "220 × 16 = 3,520W, 즉 3.52kW입니다. 표시된 전압과 전류를 곱한 계산값입니다."
+        },
+        {
+          "question": "멀티탭에 3,520W까지 연결해도 되나요?",
+          "answer": "이 계산만으로 그렇다고 말할 수 없습니다. 멀티탭과 연결 기기의 정격, 제조사 사용조건을 확인하세요."
+        },
+        {
+          "question": "전기포트와 전자레인지를 같은 멀티탭에 연결해도 되나요?",
+          "answer": "소비전력을 더해 표시 정격과 비교할 수는 있지만, 연결해도 되는지는 이 페이지가 정하지 않습니다. 고소비전력 제품은 벽면 콘센트 직접 연결을 요구하는 경우가 있으니 사용설명서를 확인하세요."
+        },
+        {
+          "question": "멀티탭을 여러 개 이어서 사용해도 되나요?",
+          "answer": "이어 꽂으면 구멍 수만 늘고 공급할 수 있는 용량이 늘어나지는 않습니다. 멀티탭을 연속해서 연결하는 방식은 피하세요."
+        },
+        {
+          "question": "멀티탭 정격은 어디에서 확인하나요?",
+          "answer": "멀티탭 본체 라벨이나 사용설명서의 정격전압·정격전류를 확인합니다. 제품마다 표시가 다릅니다."
+        },
+        {
+          "question": "소비전력은 어디에서 확인하나요?",
+          "answer": "기기 라벨, 명판, 사용설명서의 소비전력(W)을 확인합니다. 이 페이지의 예시 숫자는 실제 제품과 다를 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-amp-to-kw",
+      "slug": "amp-to-kw",
+      "href": "/tools/electrical/amp-to-kw",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "전류(A) → 예상 전력(kW) 계산기",
+      "nameEn": "Current to power calculator",
+      "pageHeading": "20A는 몇 kW일까? 전류(A) → 전력(kW) 계산",
+      "metaTitle": "20A는 몇 kW? 220V·380V 전력 계산",
+      "metaDescription": "20A, 30A가 몇 kW인지 계산해보세요. 단상 220V와 3상 380V에서 전류(A)를 전력(W·kW)으로 변환하고 계산식과 예시를 함께 확인할 수 있습니다.",
+      "description": "전압, 전류, 단상·3상, 역률로 전기 입력 전력(W·kW)을 계산합니다.",
+      "longDescription": "단상 220V, 20A, 역률 1.0이면 4,400W, 즉 4.40kW입니다. 이 값은 전력 환산이며 차단기에 그 부하를 연결해도 된다는 뜻이 아닙니다.",
+      "formulaId": "formula-amp-to-kw",
+      "tags": [
+        "전류",
+        "kW",
+        "A",
+        "220V",
+        "380V"
+      ],
+      "synonyms": [
+        "20A 몇 kW",
+        "20A 몇 W",
+        "220V 20A",
+        "220V 20A 몇 W",
+        "30A 몇 kW",
+        "30A 몇 W",
+        "220V 30A",
+        "380V 20A",
+        "암페어 와트 변환",
+        "A kW 계산",
+        "차단기 20A 몇 kW",
+        "차단기 30A 몇 kW"
+      ],
+      "relatedToolIds": [
+        "tool-single-phase-current",
+        "tool-three-phase-current",
+        "tool-breaker-current",
+        "tool-cable-sizing",
+        "tool-kw-kva-hp"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-single-vs-three",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-10-04",
+      "faqs": [
+        {
+          "question": "20A는 몇 kW인가요?",
+          "answer": "단상 220V, 역률 1.0이면 220 × 20 × 1 = 4,400W, 즉 4.40kW입니다. 전압, 단상·3상, 역률이 바뀌면 결과도 바뀝니다. 차단기 허용 부하가 아닙니다."
+        },
+        {
+          "question": "220V 20A는 몇 W인가요?",
+          "answer": "단상, 역률 1.0이면 4,400W입니다. 역률이 1보다 작으면 유효전력은 더 작아집니다."
+        },
+        {
+          "question": "30A는 몇 kW인가요?",
+          "answer": "단상 220V, 역률 1.0이면 6.60kW입니다. 30A 차단기의 안전 최대 부하는 아닙니다."
+        },
+        {
+          "question": "220V 30A는 몇 W인가요?",
+          "answer": "단상, 역률 1.0이면 6,600W입니다."
+        },
+        {
+          "question": "380V 20A는 몇 kW인가요?",
+          "answer": "3상 380V, 역률 0.9이면 약 11.85kW입니다. 단상 220V, 역률 1.0의 4.40kW와는 다릅니다."
+        },
+        {
+          "question": "차단기 20A면 4.4kW까지 사용할 수 있나요?",
+          "answer": "그렇게 단정할 수 없습니다. 4.40kW는 단상 220V, 역률 1.0에서 20A를 전력으로 환산한 값입니다. 부하전류, 차단기 정격, 케이블 허용전류, 설치조건, 부하 특성을 함께 확인해야 합니다."
+        },
+        {
+          "question": "A를 kW로 바꾸려면 무엇을 알아야 하나요?",
+          "answer": "전압, 단상인지 3상인지, 역률이 필요합니다. 전류만으로는 kW가 하나로 정해지지 않습니다."
+        },
+        {
+          "question": "단상과 3상은 계산식이 왜 다른가요?",
+          "answer": "단상은 P = V × I × PF이고, 3상은 P = √3 × V × I × PF입니다. 3상은 선간전압에 √3을 곱합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-kw-kva-hp",
+      "slug": "kw-kva-hp",
+      "href": "/tools/electrical/kw-kva-hp",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "kW / kVA / HP 환산기",
+      "nameEn": "kW / kVA / HP converter",
+      "pageHeading": "kW·kVA 변환 계산기",
+      "metaTitle": "kW kVA 변환 계산기, 역률 반영",
+      "metaDescription": "역률을 반영해 kW와 kVA를 변환합니다. 100kW·역률 0.8은 125kVA이고, 둘을 같은 값으로 보면 안 되는 경우를 함께 설명합니다.",
+      "description": "유효전력(kW)과 피상전력(kVA)을 역률로 변환합니다. 마력(HP) 환산도 같은 화면에서 합니다.",
+      "longDescription": "100kW를 역률 0.8로 나누면 125kVA이고, 125kVA에 0.8을 곱하면 100kW입니다. 역률이 1이 아니면 kW와 kVA는 같지 않습니다.",
+      "formulaId": "formula-kw-kva-hp",
+      "tags": [
+        "kW",
+        "kVA",
+        "HP",
+        "환산",
+        "마력"
+      ],
+      "synonyms": [
+        "킬로와트",
+        "킬로볼트암페어",
+        "마력",
+        "horsepower",
+        "converter",
+        "단위변환"
+      ],
+      "relatedToolIds": [
+        "tool-power-factor",
+        "tool-transformer-load",
+        "tool-transformer-sizing",
+        "tool-three-phase-current"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-motor-kw-input",
+        "art-power-factor-poor",
+        "art-transformer-sizing"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "100kW는 몇 kVA인가요?",
+          "answer": "역률 0.8이면 100 / 0.8 = 125kVA입니다. 역률을 모르면 kVA를 정할 수 없습니다."
+        },
+        {
+          "question": "kW와 kVA는 어떻게 다른가요?",
+          "answer": "kW는 실제로 일을 하는 유효전력입니다. kVA는 전압과 전류가 담당하는 피상전력입니다. kW = kVA × 역률입니다."
+        },
+        {
+          "question": "역률 없이 kW와 kVA를 같은 값으로 봐도 되나요?",
+          "answer": "역률이 1일 때만 같습니다. 역률이 낮으면 같은 일을 해도 kVA와 전류가 더 커집니다."
+        },
+        {
+          "question": "125kVA는 몇 kW인가요?",
+          "answer": "역률 0.8이면 125 × 0.8 = 100kW입니다."
+        },
+        {
+          "question": "모터 10HP는 전기 용량이 얼마인가요?",
+          "answer": "출력 10HP는 7.46kW입니다. 전기 입력은 효율로 더 크고, 변압기 용량은 그 입력을 역률로 나눈 kVA로 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-power-factor",
+      "slug": "power-factor",
+      "href": "/tools/electrical/power-factor",
+      "categoryId": "cat-power-quality",
+      "domain": "electrical",
+      "name": "역률 계산기",
+      "nameEn": "Power factor calculator",
+      "pageHeading": "역률 계산기",
+      "metaTitle": "역률 계산기, kW·kVA로 PF와 kvar",
+      "metaDescription": "kW와 kVA 또는 전압·전류로 역률과 무효전력을 계산합니다. 80kW·100kVA면 PF 0.80, Q 60kvar입니다. 전력 삼각형과 역할을 구분합니다.",
+      "description": "kW와 kVA, 또는 전압·전류로부터 역률과 무효전력을 구합니다.",
+      "longDescription": "유효전력과 피상전력의 비로 역률을 계산하고, 무효전력 크기를 함께 표시합니다. P·Q·S 조합을 바꿔 가며 맞추려면 전력 삼각형 계산기를 쓰세요.",
+      "formulaId": "formula-power-factor",
+      "tags": [
+        "역률",
+        "PF",
+        "무효전력",
+        "kvar"
+      ],
+      "synonyms": [
+        "power factor",
+        "cosφ",
+        "코사인파이",
+        "역률개선",
+        "무효전력"
+      ],
+      "relatedToolIds": [
+        "tool-power-triangle",
+        "tool-pfc",
+        "tool-kw-kva-hp",
+        "tool-transformer-load",
+        "tool-three-phase-current",
+        "tool-rlc-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-pfc-location",
+        "art-power-factor-poor",
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "전력 삼각형·역률 개선과 무엇이 다른가요?",
+          "answer": "이 화면은 P·S(또는 V·I)로 현재 PF와 Q를 구합니다. 전력 삼각형은 P·Q·S 조합을 바꿀 때, 역률 개선 콘덴서는 현재·목표 역률로 필요 kvar를 볼 때 씁니다."
+        },
+        {
+          "question": "좋은 역률의 기준은 무엇인가요?",
+          "answer": "한 숫자로 좋은 역률을 정하지 않습니다. 같은 유효전력에서 역률이 낮으면 피상전력과 전류가 커질 수 있습니다. 한전 계약의 합격선은 약관으로 확인하세요."
+        },
+        {
+          "question": "필요 kvar도 나오나요?",
+          "answer": "현재 Q 크기만 보여 줍니다. 목표 역률까지 필요한 콘덴서 kvar는 역률 개선 콘덴서 계산기에서 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-load",
+      "slug": "transformer-load",
+      "href": "/tools/electrical/transformer-load",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "변압기 용량·부하율 계산기",
+      "nameEn": "Transformer capacity and load ratio calculator",
+      "pageHeading": "변압기 부하율 계산기",
+      "metaTitle": "변압기 부하율 계산기, 운전 kVA÷정격",
+      "metaDescription": "이미 있는 변압기 정격 대비 운전 부하율을 계산합니다. 500kVA에 300kW·역률 0.8이면 75%입니다. 필요 용량 산정은 변압기 용량 산정 계산기를 쓰세요.",
+      "description": "정격 kVA와 부하(kW 또는 kVA)로 변압기 부하율을 계산합니다.",
+      "longDescription": "부하가 kW이면 역률로 kVA를 만든 다음 정격으로 나눕니다. 500kVA, 300kW, 역률 0.8은 375kVA, 부하율 75%입니다. 전압·전류 측정도 가능하고, 온도·고조파 보정은 하지 않습니다. 수요에서 필요 kVA를 만드는 것은 변압기 용량 산정입니다.",
+      "formulaId": "formula-transformer-load",
+      "tags": [
+        "변압기",
+        "부하율",
+        "kVA",
+        "TR"
+      ],
+      "synonyms": [
+        "변압기 부하율",
+        "transformer load",
+        "변압기용량",
+        "TR 부하",
+        "부하율 계산"
+      ],
+      "relatedToolIds": [
+        "tool-kw-kva-hp",
+        "tool-power-factor",
+        "tool-transformer-sizing",
+        "tool-three-phase-current",
+        "tool-field-compare"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-load",
+        "art-kw-vs-kva",
+        "art-transformer-sizing",
+        "art-demand-vs-load-factor"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "500kVA 변압기에 300kW를 사용하면 부하율은 얼마인가요?",
+          "answer": "역률 0.8이면 300 / 0.8 = 375kVA이고, 375 / 500 × 100 = 75%입니다."
+        },
+        {
+          "question": "kW를 그대로 kVA로 나누면 되나요?",
+          "answer": "안 됩니다. 부하가 kW이면 역률로 kVA를 만든 다음 정격 kVA로 나눕니다."
+        },
+        {
+          "question": "역률이 변하면 부하율도 변하나요?",
+          "answer": "kW가 같아도 역률이 낮아지면 부하 kVA가 커져 부하율이 올라갑니다."
+        },
+        {
+          "question": "부하율 몇 %가 적정한가요?",
+          "answer": "이 계산이 정하지 않습니다. 부하 특성, 피크부하, 운전조건, 설비 구성과 적용 기준을 함께 봐야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-voltage-drop",
+      "slug": "voltage-drop",
+      "href": "/tools/electrical/voltage-drop",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "전압강하 계산기",
+      "nameEn": "Voltage drop calculator",
+      "metaTitle": "전압강하 계산기, 한 구간 전선·거리 ΔV",
+      "metaDescription": "한 케이블 구간의 전류·거리·도체 저항으로 단상·3상 전압강하를 계산합니다. 80A·80m·0.727Ω/km·380V면 8.06V(2.12%)입니다. 여러 구간 합산은 경로 전압강하를 쓰세요.",
+      "description": "전류, 편도 길이, 도체 저항으로 단상·3상 한 구간 전압강하를 계산합니다.",
+      "longDescription": "기본 모드는 3상 √3·I·L·r/1000, 단상 2·I·L·r/1000 저항 근사입니다. 상세 모드는 R·X·역률·온도(이론 저항) 또는 제조사 Ω/km로 정현파 정상상태 ΔV·손실을 근사합니다. 인입~부하 여러 구간은 경로 전압강하 계산기입니다.",
+      "formulaId": "formula-voltage-drop",
+      "tags": [
+        "전압강하",
+        "케이블",
+        "VD",
+        "전선"
+      ],
+      "synonyms": [
+        "voltage drop",
+        "전압 강하",
+        "선로전압강하",
+        "케이블 전압강하",
+        "VD%"
+      ],
+      "relatedToolIds": [
+        "tool-three-phase-current",
+        "tool-single-phase-current",
+        "tool-cable-resistance",
+        "tool-path-voltage-drop",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-voltage-drop",
+        "art-motor-start-dip",
+        "art-voltage-drop-guide",
+        "art-cable-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "이 계산기는 어떤 식을 쓰나요?",
+          "answer": "기본 모드는 ΔV = k·I·L·r/1000(k=2 단상, √3 3상)입니다. 상세 모드는 리액턴스·역률·온도(이론 저항) 또는 제조사 R·X로 정현파 정상상태 ΔV·손실을 근사합니다. 최종 설계 적합 판정이 아닙니다."
+        },
+        {
+          "question": "80A, 80m, 0.727Ω/km, 380V 3상은 얼마인가요?",
+          "answer": "기본 모드(저항만)는 8.06V·2.12%입니다. 상세 모드(r=0.727, x=0.08, PF0.8 지상, 100m)는 약 8.724V·2.296%·손실 1396W 근사입니다."
+        },
+        {
+          "question": "한 구간 결과로 인입부터 기기까지 판단해도 되나요?",
+          "answer": "구간 전압강하입니다. 인입구부터 기기까지는 경로 전압강하 계산기에서 구간을 더해 봅니다."
+        },
+        {
+          "question": "전압강하 허용치는 얼마인가요?",
+          "answer": "기본 계산은 허용 %를 강제하지 않습니다. 수전 수용가면 KEC 232.3.9 검토를 켠 뒤 수전방식·부하종류를 넣을 수 있습니다. 계산 구간이 인입구→기기 전체 경로와 같을 때만 구간 ΔV%와 표 232.3-1 허용 참고값을 비교합니다. 구간만 계산한 경우에는 비교하지 않고, 경로 전압강하 계산기에서 누적합니다. 독립 자가발전기에는 해당하지 않습니다. 적합 판정이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-path-voltage-drop",
+      "slug": "path-voltage-drop",
+      "href": "/tools/electrical/path-voltage-drop",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "경로 전압강하 계산기",
+      "nameEn": "Path voltage drop calculator",
+      "pageHeading": "경로 전압강하 계산기",
+      "metaTitle": "경로 전압강하 계산기, 구간 누적 ΔV",
+      "metaDescription": "인입부터 부하까지 여러 구간 전압강하를 합산합니다. 80A·80m·0.727Ω/km 한 구간은 8.06V(2.12%)입니다. 한 구간 전용 계산기와 역할을 구분합니다.",
+      "description": "인입구부터 최종 부하까지 여러 배선 구간의 누적 전압강하를 검토합니다.",
+      "longDescription": "KEC 232.3.9 관련 검토를 위해 기준점부터 최종 기기까지 구간 ΔV를 합산합니다. 한 케이블만 보면 전압강하 계산기를 쓰세요. 표 비교는 선택이며 적합 판정이 아닙니다.",
+      "formulaId": "formula-path-voltage-drop",
+      "tags": [
+        "전압강하",
+        "경로",
+        "KEC",
+        "누적",
+        "VD"
+      ],
+      "synonyms": [
+        "path voltage drop",
+        "경로 전압강하",
+        "누적 전압강하",
+        "전체 경로 전압강하",
+        "인입 전압강하"
+      ],
+      "relatedToolIds": [
+        "tool-voltage-drop",
+        "tool-cable-sizing",
+        "tool-cable-resistance",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-voltage-drop-guide",
+        "art-motor-start-dip",
+        "art-voltage-drop",
+        "art-cable-sizing"
+      ],
+      "complexity": "advanced",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "기존 전압강하 계산기와 무엇이 다른가요?",
+          "answer": "기존 도구는 케이블 한 구간을 빠르게 계산합니다. 이 도구는 구간별 기본(저항) 또는 상세(R·X·역률)를 더해 누적합니다. KEC 232.3.9 관련 참고값 비교는 선택입니다."
+        },
+        {
+          "question": "변압기를 꼭 넣어야 하나요?",
+          "answer": "아닙니다. 저압 수전은 보통 계량기 2차측부터, 고압 이상 수전은 변압기 2차측부터 해당 부하까지입니다. 구간은 자유롭게 추가합니다."
+        },
+        {
+          "question": "모터 기동은 몇 %까지 허용되나요?",
+          "answer": "Ampory가 허용 %를 만들지 않습니다. 기동·돌입 상태에서는 표 232.3-1과 직접 비교하지 않으며, 관련 기기 표준의 전압범위를 확인하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-cable-resistance",
+      "slug": "cable-resistance",
+      "href": "/tools/electrical/cable-resistance",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "도체 저항 계산기",
+      "nameEn": "Conductor resistance calculator",
+      "metaTitle": "도체 저항, Cu·Al 단면·길이로 20°C R·Ω/km",
+      "metaDescription": "구리·알루미늄 저항률과 단면·편도 길이로 편도 Ω과 Ω/km을 냅니다. Al 70 mm²·45 m이면 0.4029 Ω/km. 온도·표피효과 없음. 허용전류·케이블 선정 아님.",
+      "description": "재질, 단면적, 길이로 도체 저항과 km당 저항을 계산합니다.",
+      "longDescription": "구리·알루미늄의 20°C 저항률 근사값으로 도체 저항을 계산합니다. 전압강하 계산의 입력값(Ω/km)을 준비할 때 사용합니다.",
+      "formulaId": "formula-cable-resistance",
+      "tags": [
+        "케이블",
+        "저항",
+        "단면적",
+        "구리",
+        "알루미늄"
+      ],
+      "synonyms": [
+        "전선 저항",
+        "conductor resistance",
+        "Ω/km",
+        "케이블 사이즈"
+      ],
+      "relatedToolIds": [
+        "tool-voltage-drop",
+        "tool-three-phase-current",
+        "tool-transformer-current",
+        "tool-cable-sizing",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-cable-sizing",
+        "art-voltage-drop"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "이 값으로 케이블을 선정해도 되나요?",
+          "answer": "안 됩니다. 20°C 저항 근사만 나옵니다. 허용전류, 전압강하, 단락, 포설은 따로 봅니다."
+        },
+        {
+          "question": "km당 저항을 전압강하에 넣으면 되나요?",
+          "answer": "Ω/km를 전압강하 계산기의 r에 넣습니다. 단상 왕복 Ω을 그 칸에 넣으면, 단상 식의 2와 겹칩니다."
+        },
+        {
+          "question": "온도가 오르면 저항은?",
+          "answer": "이 계산은 20°C 근사라 더 뜨거울 때의 증가를 반영하지 않습니다. 온도 계수를 곱하는 칸은 없습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-breaker-current",
+      "slug": "breaker-current",
+      "href": "/tools/electrical/breaker-current",
+      "categoryId": "cat-breaker",
+      "domain": "electrical",
+      "name": "차단기 정격 참고 계산기",
+      "nameEn": "Breaker rating reference calculator",
+      "pageHeading": "차단기 정격 참고 계산기",
+      "metaTitle": "차단기 정격 참고 계산기, Icu 비교는 입력값만",
+      "metaDescription": "부하전류 여유율과 Ib·In·Iz 숫자 관계를 참고로 봅니다. 차단기 차단용량을 자동 선정하거나 안전 적합을 확정하지 않습니다. Icu와 단락전류는 사용자가 넣은 값만 나란히 비교합니다.",
+      "description": "부하전류 여유율과 선택 입력 시 Ib·In·Iz·I₂·Icu 숫자를 참고로 보여 줍니다. 차단용량 자동 선정이 아닙니다.",
+      "longDescription": "기본은 부하전류 × 임의 여유율입니다. KEC 적합 판정이 아닙니다. In·Iz를 넣으면 숫자만 나란히 표시합니다. I₂는 제조사 기술사양 또는 제품표준에서 확인한 값만 받으며, 없으면 I₂ 조건은 미검토입니다. 단락전류 kA와 Icu kA를 넣으면 두 입력만 비교하며, Ics·카테고리·보호협조·기기 선정을 확정하지 않습니다.",
+      "formulaId": "formula-breaker-ref",
+      "tags": [
+        "차단기",
+        "MCCB",
+        "정격전류",
+        "In",
+        "Icu"
+      ],
+      "synonyms": [
+        "MCCB",
+        "ELB",
+        "NFB",
+        "breaker",
+        "차단기 용량",
+        "차단용량",
+        "Icu",
+        "Ics"
+      ],
+      "relatedToolIds": [
+        "tool-short-circuit",
+        "tool-three-phase-current",
+        "tool-single-phase-current",
+        "tool-cable-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-fault-vs-icu",
+        "art-elb-30a-30ma",
+        "art-mccb-vs-elb",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "계산 결과의 차단기를 그대로 선정해도 되나요?",
+          "answer": "아니요. 임의 여유율은 KEC 212.4.1 협조 조건이 아닙니다. 단락전류, 선택차단, Iz, 제조사 특성곡선을 확인하세요."
+        },
+        {
+          "question": "Icu를 넣으면 차단용량이 합격인가요?",
+          "answer": "아닙니다. 넣은 단락전류 kA와 Icu kA를 같은 단위로 나란히 볼 뿐입니다. Ics, 직류 성분, 적용 카테고리, 설치 조건은 검토하지 않으며 자동 선정·적합 확정이 아닙니다."
+        },
+        {
+          "question": "단락전류는 어디서 구하나요?",
+          "answer": "3상 단락전류 계산기에서 예상 Ik″를 근사한 뒤, 그 kA를 이 화면의 단락전류 칸에 넣을 수 있습니다. 그 근사만으로 차단기를 정하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-ups-backup-time",
+      "slug": "ups-backup-time",
+      "href": "/tools/facility/ups-backup-time",
+      "categoryId": "cat-ups",
+      "domain": "facility",
+      "name": "UPS 백업시간 계산기",
+      "nameEn": "UPS backup time calculator",
+      "metaTitle": "UPS 백업시간 계산기, V·Ah·부하 kW로 분 환산",
+      "metaDescription": "384V·100Ah·20kW·η0.92·DOD0.8이면 약 84.79분입니다. Peukert·온도·제조사 런타임 곡선은 대체하지 않으며 UPS kVA는 UPS 용량 계산기를 쓰세요.",
+      "description": "배터리 전압·용량과 부하전력으로 추정 백업시간을 계산합니다.",
+      "longDescription": "배터리 공칭 에너지에 효율과 방전심도를 곱해 일정한 전력 부하에 대한 백업시간을 추정합니다. 제조사 런타임 테이블을 대체하지 않습니다.",
+      "formulaId": "formula-ups-backup",
+      "tags": [
+        "UPS",
+        "배터리",
+        "백업시간",
+        "Ah"
+      ],
+      "synonyms": [
+        "UPS 시간",
+        "battery runtime",
+        "비상전원 시간",
+        "축전지",
+        "방전시간"
+      ],
+      "relatedToolIds": [
+        "tool-ups-capacity",
+        "tool-generator-load"
+      ],
+      "relatedArticleIds": [
+        "art-ups-vs-generator",
+        "art-transformer-load",
+        "art-ups-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "DOD는 얼마로 넣나요?",
+          "answer": "연축전지는 0.5~0.8, 리튬은 제조사 권고를 따릅니다. 수명과 온도를 고려해 보수적으로 넣는 것이 안전합니다."
+        },
+        {
+          "question": "384V 100Ah 20kW 기본 예시의 시간은?",
+          "answer": "η=0.92, DOD=0.8, 노화 1일 때 추정 약 84.79분입니다. t=(V·Ah·η·DOD)/P 에너지 수지이며 제조사 분 표와 다를 수 있습니다."
+        },
+        {
+          "question": "UPS 용량 계산기와 무엇이 다른가요?",
+          "answer": "용량 계산기는 kVA 선정, 이 화면은 이미 정해진 배터리 에너지로 버티는 시간(분)을 봅니다. 순서는 보통 kVA→Ah→시간입니다."
+        },
+        {
+          "question": "Peukert 효과를 반영하나요?",
+          "answer": "아니요. 고율 방전·온도에 따라 실제 Ah가 줄어들 수 있어, 제조사 런타임 곡선과 온도 시험이 우선입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-ups-capacity",
+      "slug": "ups-capacity",
+      "href": "/tools/facility/ups-capacity",
+      "categoryId": "cat-ups",
+      "domain": "facility",
+      "name": "UPS 용량 계산기",
+      "nameEn": "UPS capacity calculator",
+      "metaTitle": "UPS 용량 계산기, 부하 kW·역률·여유로 kVA",
+      "metaDescription": "40kW·PF0.8·여유25%·UPS PF0.9면 62.5kVA입니다. N+1·고조파는 사용자가 더하고 백업 분은 UPS 백업시간 계산기입니다.",
+      "description": "부하 kW, 역률, 여유율로 필요 UPS kVA를 산정합니다.",
+      "longDescription": "IT·설비 부하의 유효전력과 역률, 장래 여유, 출력 역률을 반영해 필요 UPS 용량(kVA)을 계산합니다. N+1 구성은 모듈 대수를 별도로 검토하세요.",
+      "formulaId": "formula-ups-capacity",
+      "tags": [
+        "UPS",
+        "kVA",
+        "용량",
+        "여유율"
+      ],
+      "synonyms": [
+        "UPS 용량",
+        "UPS sizing",
+        "무정전전원",
+        "인버터 용량"
+      ],
+      "relatedToolIds": [
+        "tool-ups-backup-time",
+        "tool-kw-kva-hp",
+        "tool-power-factor"
+      ],
+      "relatedArticleIds": [
+        "art-ups-on-generator",
+        "art-ups-vs-generator",
+        "art-ups-sizing",
+        "art-kw-vs-kva"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "역률이 낮은 부하는 왜 kVA가 커지나요?",
+          "answer": "UPS는 전류(피상전력)를 감당해야 합니다. 같은 kW라도 역률이 낮으면 필요 kVA가 커집니다."
+        },
+        {
+          "question": "40kW PF0.8 여유 25% 예시 kVA는?",
+          "answer": "설계 50kW, max(50/0.8, 50/0.9)=62.5kVA입니다. 부하 PF와 UPS 출력 PF 중 큰 값으로 나눕니다."
+        },
+        {
+          "question": "백업 시간은 여기서 나오나요?",
+          "answer": "기본 모드는 kVA만입니다. Ah·시간은 상세 모드 참고 또는 UPS 백업시간 계산기를 쓰세요."
+        },
+        {
+          "question": "장래 여유 0.2는 무엇인가요?",
+          "answer": "소수로 20% 증가입니다. kW×(1+여유)가 설계 부하 kW가 됩니다. 표준 여유를 자동 넣지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-generator-load",
+      "slug": "generator-load",
+      "href": "/tools/facility/generator-load",
+      "categoryId": "cat-generator",
+      "domain": "facility",
+      "name": "발전기 부하율 계산기",
+      "nameEn": "Generator load ratio calculator",
+      "pageHeading": "발전기 부하율 계산기",
+      "metaTitle": "발전기 부하율 계산기, 정격 대비 실부하 %",
+      "metaDescription": "이미 있는 발전기 정격 kW 대비 실부하 비율을 계산합니다. 필요 용량 합산은 비상발전기 용량 산정, 기동 ΔV는 발전기 기동 전압강하를 쓰세요.",
+      "description": "발전기 정격 대비 실부하 비율을 계산합니다.",
+      "longDescription": "프라임 또는 스탠바이 정격 kW와 실제 부하로 부하율을 계산합니다. 30% 미만과 스탠바이 70% 초과는 참고 알림이며, 운전 허용 판정이 아닙니다.",
+      "formulaId": "formula-generator-load",
+      "tags": [
+        "발전기",
+        "부하율",
+        "비상발전기",
+        "kW"
+      ],
+      "synonyms": [
+        "generator load",
+        "비상발전기",
+        "GEN 부하",
+        "디젤발전기",
+        "부하율"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-load",
+        "tool-generator-load-test",
+        "tool-generator-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-generator-sizing",
+        "art-ups-vs-generator",
+        "art-demand-vs-load-factor",
+        "art-transformer-load"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "스탠바이와 프라임 정격의 차이는 무엇인가요?",
+          "answer": "스탠바이는 정전 시 제한된 비상 운전용이고, 프라임은 변동 부하의 장시간 주전원용으로 명판에 적힌 출력입니다. 두 칸의 kW가 다르므로, 지금 읽는 명판 종류와 같은 값을 넣습니다."
+        },
+        {
+          "question": "부하율 22.5%면 저부하로 불합격인가요?",
+          "answer": "아닙니다. 스탠바이 400 kW에 실부하 90 kW를 넣으면 22.5%입니다. 30% 미만이면 참고 알림이 나오지만, 그 30%는 운전 허용의 판정값이 아닙니다. 엔진 손상이나 시험 합격을 정하지 않습니다."
+        },
+        {
+          "question": "명판에 kVA만 있으면 어떻게 넣나요?",
+          "answer": "정격 입력을 kVA로 바꾸고 역률을 넣습니다. 625 kVA에 역률 0.8을 곱하면 정격 500 kW입니다. 실부하가 320 kW이면 부하율은 320 / 500 × 100 = 64%입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-monthly-energy",
+      "slug": "monthly-energy",
+      "href": "/tools/facility/monthly-energy",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "월간 전력사용량 비교",
+      "nameEn": "Monthly electricity consumption comparison",
+      "metaTitle": "월간 전력 비교, 두 달 kWh·30일 환산·단가 추정",
+      "metaDescription": "기준·비교 달 kWh 차이와 %를 냅니다. 8,600→7,900 kWh면 −8.14%. 30일 환산·평균 단가 선택. 한전 청구·기본요금 반영 없음.",
+      "description": "두 달의 kWh, 최대수요, 추정 요금을 비교합니다.",
+      "longDescription": "기준 월과 비교 월의 전력량·최대수요를 비교하고, 선택적으로 일수 보정과 평균 단가를 적용합니다. 한전 요금 계산기가 아닙니다.",
+      "formulaId": "formula-monthly-energy",
+      "tags": [
+        "전력량",
+        "kWh",
+        "요금",
+        "비교",
+        "EMS"
+      ],
+      "synonyms": [
+        "전기사용량",
+        "월간 비교",
+        "전력소비",
+        "electricity consumption",
+        "에너지 비교",
+        "검침"
+      ],
+      "relatedToolIds": [
+        "tool-energy-cost",
+        "tool-retrofit-compare",
+        "tool-trend-analysis"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-power-factor-poor"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-08-20",
+      "faqs": [
+        {
+          "question": "일수가 같으면 보정을 끄나요?",
+          "answer": "두 달 일수가 같으면 원시 검침 비교로 충분합니다. 31일과 28일처럼 다르면 30일 환산을 켜야 사용 강도를 비교합니다."
+        },
+        {
+          "question": "요금 차이가 청구서와 같나요?",
+          "answer": "같지 않습니다. 사용량 차이에 평균 단가만 곱합니다. 기본요금, 계절 차등, 역률 가감은 없습니다."
+        },
+        {
+          "question": "사용량이 줄면 결과가 음수인가요?",
+          "answer": "비교 월에서 기준 월을 빼므로, 비교 월이 더 적으면 사용량 차이와 변화율이 음수입니다."
+        }
+      ]
+    },
+    {
+      "domain": "electrical",
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-24",
+      "relatedArticleIds": [],
+      "id": "tool-cable-impedance",
+      "slug": "cable-impedance",
+      "href": "/tools/electrical/cable-impedance",
+      "categoryId": "cat-cable",
+      "name": "케이블 저항·리액턴스·임피던스 계산기",
+      "nameEn": "Cable Resistance, Reactance & Impedance Calculator",
+      "metaTitle": "케이블 임피던스 계산기｜전선 저항·온도 보정·R·X 비교",
+      "metaDescription": "구리·알루미늄 전선의 이론 직류저항과 온도 보정, 리액턴스, 임피던스를 계산합니다. 제조사 교류저항 직접 입력과 전선 굵기·길이별 비교를 구분해 제공합니다.",
+      "description": "전선의 이론 직류저항 또는 제조사 R·X로 케이블 직렬 임피던스를 검토합니다.",
+      "longDescription": "편도 한 도체의 저항과 리액턴스를 구하고 굵기·길이에 따른 변화를 비교합니다. 이론 직류저항 기반 근사와 제조사 교류저항 데이터의 차이를 구분합니다.",
+      "formulaId": "formula-cable-impedance",
+      "tags": [
+        "케이블",
+        "임피던스",
+        "저항",
+        "리액턴스"
+      ],
+      "synonyms": [
+        "전선 저항",
+        "cable impedance",
+        "전선 온도 보정"
+      ],
+      "relatedToolIds": [
+        "tool-voltage-drop",
+        "tool-path-voltage-drop",
+        "tool-cable-sizing",
+        "tool-cable-ampacity",
+        "tool-short-circuit",
+        "tool-transformer-impedance",
+        "tool-cable-parallel",
+        "tool-rlc-impedance"
+      ],
+      "faqs": [
+        {
+          "question": "이론 저항과 교류저항은 같은가요?",
+          "answer": "아닙니다. 이론 모드는 20℃ 고유저항으로 직류저항을 계산합니다. 교류저항에는 표피·근접효과와 케이블 구조가 영향을 줍니다. 실제 설계에는 해당 제조사 교류저항을 권장합니다."
+        },
+        {
+          "question": "길이는 왕복 길이인가요?",
+          "answer": "편도 한 도체의 길이(m)입니다. 결과 R과 X도 한 도체 기준이며, 단상 왕복 또는 3상 전체 계수는 전압강하·손실 계산에서 적용합니다."
+        },
+        {
+          "question": "기본 인덕턴스는 확정 사양인가요?",
+          "answer": "0.25mH/km는 계산 예시입니다. 실제 리액턴스는 케이블 구조·배열·주파수에 따라 달라지므로 제조사 자료로 확인하세요."
+        },
+        {
+          "question": "구리 25mm²·100m의 90℃ 저항은?",
+          "answer": "20℃ 이론 저항 0.06896Ω에 1+0.00393×70을 곱하면 0.087930896Ω입니다. 저항 증가율은 27.51%입니다."
+        },
+        {
+          "question": "제조사 저항에도 온도 보정이 되나요?",
+          "answer": "직접 입력한 교류저항과 리액턴스는 그대로 길이에 비례 적용합니다. 기준 온도·주파수는 기록용이며 자동 재보정이나 주파수 환산을 하지 않습니다."
+        },
+        {
+          "question": "굵기 비교가 제조사 규격표인가요?",
+          "answer": "아닙니다. 동일한 단위 길이당 인덕턴스를 가정한 이론 비교입니다. 제조사 입력 모드에서는 다른 굵기의 데이터를 만들지 않습니다."
+        },
+        {
+          "question": "차단기와 케이블을 확정해도 되나요?",
+          "answer": "설계 검토 보조값입니다. 허용전류, 단락 내량, 보호협조, KEC·관련 KS·IEC 규격과 제조사 자료를 별도로 확인해야 합니다."
+        }
+      ]
+    },
+    {
+      "domain": "electrical",
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-24",
+      "relatedArticleIds": [],
+      "id": "tool-rlc-impedance",
+      "slug": "rlc-impedance",
+      "href": "/tools/electrical/rlc-impedance",
+      "categoryId": "cat-electrical-basics",
+      "name": "RLC 임피던스 계산기",
+      "nameEn": "RLC Impedance Calculator",
+      "metaTitle": "RLC 임피던스 계산기｜직렬 회로 역률·위상각·공진주파수",
+      "metaDescription": "직렬 R·L·C·RL·RC·LC·RLC 회로의 리액턴스, 임피던스, RMS 전류와 전력을 계산합니다. 단위 변환과 주파수 그래프, 이상적 무손실 공진의 한계를 함께 설명합니다.",
+      "description": "직렬 RLC 회로의 교류 임피던스·역률·전류·전력과 공진주파수를 계산합니다.",
+      "longDescription": "정현파 정상상태의 이상적인 직렬 RLC 회로를 SI 단위로 계산합니다. 유도성·용량성 리액턴스와 위상 관계를 비교하며 병렬 회로나 과도응답은 해석하지 않습니다.",
+      "formulaId": "formula-rlc-impedance",
+      "tags": [
+        "RLC",
+        "공진",
+        "위상각",
+        "역률"
+      ],
+      "synonyms": [
+        "reactance",
+        "직렬 임피던스",
+        "공진주파수"
+      ],
+      "relatedToolIds": [
+        "tool-cable-impedance",
+        "tool-power-factor",
+        "tool-power-triangle",
+        "tool-voltage-drop"
+      ],
+      "faqs": [
+        {
+          "question": "병렬 RLC 회로도 계산하나요?",
+          "answer": "이번 계산기는 직렬 R·L·C·RL·RC·LC·RLC만 지원합니다. 병렬회로, 비선형 소자와 과도응답은 포함하지 않습니다."
+        },
+        {
+          "question": "전압은 실효값인가요?",
+          "answer": "정현파 교류 RMS 전압입니다. 전류도 RMS이며 P=I²R, Q=I²X, S=VI로 계산합니다. 단일 직렬회로이므로 3상 계수를 곱하지 않습니다."
+        },
+        {
+          "question": "진상과 지상은 어떻게 구분하나요?",
+          "answer": "합성 X=XL−XC가 양수면 전류 지상, 음수면 진상입니다. X=0이고 임피던스가 0이 아니면 전압·전류가 동상입니다."
+        },
+        {
+          "question": "이상적인 LC 공진에서 전류가 안 나오는 이유는?",
+          "answer": "R=0이고 XL=XC이면 이상적 임피던스가 0입니다. 유한한 정상상태 전류를 정의할 수 없어 미정으로 표시합니다. 실제 회로에는 손실과 전원 임피던스가 존재합니다."
+        },
+        {
+          "question": "0Hz나 0F를 입력할 수 있나요?",
+          "answer": "AC 주파수는 양수여야 하며 C를 포함하는 회로의 정전용량도 양수여야 합니다. L=0은 허용하지만 선택하지 않은 소자 값은 계산에 반영하지 않습니다."
+        },
+        {
+          "question": "기본 예제의 전류와 역률은?",
+          "answer": "10Ω·100mH·100μF·60Hz·220V RMS에서 |Z|≈14.994745Ω, 전류≈14.671807A, 지상 역률≈0.666900입니다. 공진주파수는 약 50.329212Hz입니다."
+        },
+        {
+          "question": "실제 부품 선정에 그대로 사용할 수 있나요?",
+          "answer": "부품 오차·권선 저항·기생 성분·온도와 전원 임피던스를 생략한 이상회로입니다. 정격·절연·발열·공진 과전압을 별도로 검토해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-impedance",
+      "slug": "transformer-impedance",
+      "href": "/tools/electrical/transformer-impedance",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "변압기 %임피던스 계산기",
+      "nameEn": "Transformer percent impedance",
+      "metaTitle": "변압기 %임피던스 계산기, %Z·Ω 양방향 변환",
+      "metaDescription": "3상 변압기 kVA와 기준 선간전압으로 %Z와 임피던스 Ω를 양방향 변환합니다. 1,000kVA·380V·5%는 0.00722Ω이며, 변압기 단자 단락전류 근사와 기준 측 환산을 설명합니다.",
+      "description": "정격 kVA와 기준 선간전압으로 %Z ↔ |Z|(Ω)를 변환하고 단자 단락전류를 근사합니다.",
+      "longDescription": "명판 %임피던스와 선택한 전압 측의 Ω를 서로 변환합니다. 3상 전체 정격용량과 선간전압을 사용하며, 단락전류는 상위 전원 임피던스를 무시한 c=1 근사입니다.",
+      "formulaId": "formula-transformer-impedance",
+      "tags": [
+        "변압기",
+        "%Z",
+        "임피던스",
+        "Ω"
+      ],
+      "synonyms": [
+        "percent impedance",
+        "transformer impedance",
+        "퍼센트 임피던스"
+      ],
+      "relatedToolIds": [
+        "tool-short-circuit",
+        "tool-transformer-current",
+        "tool-transformer-sizing",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-short-circuit",
+        "art-transformer-sizing"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-23",
+      "faqs": [
+        {
+          "question": "%Z란 무엇인가요?",
+          "answer": "정격전류를 흐르게 하는 단락시험 전압을 정격전압의 백분율로 나타낸 값입니다. 동일한 정격 기준에서 %Z = 100|Z|/Zbase입니다."
+        },
+        {
+          "question": "|Z|로 R과 X를 구할 수 있나요?",
+          "answer": "|Z| = √(R²+X²)이므로 크기만으로 둘을 분리할 수 없습니다. X/R 또는 부하손·시험자료 등 추가 정보가 필요합니다."
+        },
+        {
+          "question": "고압측과 저압측 Ω가 다른 이유는?",
+          "answer": "같은 정격용량 기준에서 Ω는 전압비의 제곱에 비례합니다. Z고압 = Z저압 × (V고압/V저압)²이며 동일한 대응 정격 기준의 %Z는 같습니다."
+        },
+        {
+          "question": "이 단락전류로 차단기를 선정해도 되나요?",
+          "answer": "이 값은 변압기 단자 3상 단락의 단순 근사입니다. 전원·케이블 임피던스, 전압계수, 회전기 기여분, 보호협조와 적용 조건을 별도로 검토해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-motor-current",
+      "slug": "motor-current",
+      "href": "/tools/electrical/motor-current",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "모터 정격전류 계산기",
+      "nameEn": "Motor full load current",
+      "pageHeading": "모터 정격전류 계산기",
+      "metaTitle": "모터 정격전류 계산기, FLC·kW·HP",
+      "metaDescription": "축출력·전압·역률·효율로 모터 FLC를 계산합니다. 3상 30kW·380V·PF0.85·η0.92면 58.29A입니다. 기동전류는 모터 기동 계산기에서 봅니다.",
+      "description": "단상·3상 모터 출력과 전압·역률·효율로 정격전류(FLC)를 계산합니다.",
+      "longDescription": "축출력을 기준으로 3상 I = P/(√3 V PF η), 단상 I = P/(V PF η)를 적용합니다. 기동전류·기동 전압강하는 모터 기동 계산기에서 다룹니다. 참고용 5~8배는 DOL 구간이며 명판이 우선입니다.",
+      "formulaId": "formula-motor-current",
+      "tags": [
+        "모터",
+        "FLC",
+        "정격전류",
+        "HP"
+      ],
+      "synonyms": [
+        "motor current",
+        "full load current",
+        "전동기 전류",
+        "FLC",
+        "모터전류"
+      ],
+      "relatedToolIds": [
+        "tool-motor-slip",
+        "tool-motor-starting",
+        "tool-field-compare",
+        "tool-cable-sizing",
+        "tool-breaker-current"
+      ],
+      "relatedArticleIds": [
+        "art-motor-kw-input",
+        "art-motor-current",
+        "art-motor-start-dip"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "모터 기동 계산기와 무엇이 다른가요?",
+          "answer": "이 화면은 정상 운전 FLC입니다. 기동배수·기동 전압강하는 모터 기동 계산기에서 봅니다."
+        },
+        {
+          "question": "HP로 넣어도 되나요?",
+          "answer": "출력 단위에서 HP를 고르면 746 W/HP로 환산합니다. 명판 출력과 전기 입력은 효율만큼 다릅니다."
+        },
+        {
+          "question": "이 전류로 차단기를 골라도 되나요?",
+          "answer": "안 됩니다. 기동방식, 트립 곡선, 케이블 허용전류를 함께 봐야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-motor-slip",
+      "slug": "motor-slip",
+      "href": "/tools/electrical/motor-slip",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "전동기 슬립·동기속도 계산기",
+      "nameEn": "Motor slip and synchronous speed",
+      "pageHeading": "전동기 슬립·동기속도 계산기",
+      "metaTitle": "전동기 슬립·동기속도 계산기, Ns와 슬립률",
+      "metaDescription": "주파수와 극수로 동기속도 Ns를 구하고, 실제 RPM 또는 슬립률로 유도전동기 슬립을 계산합니다. 4극 60Hz 1750RPM 예시를 제공합니다.",
+      "description": "주파수·극수로 동기속도를 구하고, 실제 회전수 또는 슬립률로 유도전동기 슬립을 계산합니다.",
+      "longDescription": "Ns = 120 f / P, s = (Ns − Nr) / Ns × 100입니다. 슬립률을 넣으면 실제 회전수를 역산합니다. 동기전동기에는 슬립이 없으며, 음수 슬립은 회생·과동기 등 일반 전동 운전과 구분해 안내합니다.",
+      "formulaId": "formula-motor-slip",
+      "tags": [
+        "슬립",
+        "동기속도",
+        "RPM",
+        "유도전동기",
+        "극수"
+      ],
+      "synonyms": [
+        "motor slip",
+        "synchronous speed",
+        "슬립 계산",
+        "동기속도",
+        "Ns",
+        "1750 RPM",
+        "4극 60Hz",
+        "전동기 회전수"
+      ],
+      "relatedToolIds": [
+        "tool-motor-current",
+        "tool-motor-starting",
+        "tool-motor-acceleration",
+        "tool-vfd-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-motor-current",
+        "art-motor-kw-input",
+        "art-motor-start-dip"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "4극 60 Hz에서 동기속도는 얼마인가요?",
+          "answer": "Ns = 120 × 60 / 4 = 1800 r/min입니다. 실제 운전은 보통 이보다 조금 낮고, 그 차이가 슬립입니다."
+        },
+        {
+          "question": "1750 r/min이면 슬립은?",
+          "answer": "4극 60 Hz 기준 (1800 − 1750) / 1800 × 100 ≈ 2.78%입니다. 이 화면 기본 예시와 같습니다."
+        },
+        {
+          "question": "슬립이 음수면 고장인가요?",
+          "answer": "반드시 고장은 아닙니다. 실제속도가 동기속도보다 크면 음수 슬립이 나오며, 유도기가 발전(회생)하거나 측정이 틀린 경우입니다. 일반 전동 부하 운전의 슬립으로 읽지 마세요."
+        },
+        {
+          "question": "인버터로 주파수를 바꾸면?",
+          "answer": "동기속도는 주파수에 비례해 바뀝니다. 직접 입력에서 출력 주파수를 넣으세요. 저속·약여자 구간 토크·냉각은 이 계산이 다루지 않습니다."
+        },
+        {
+          "question": "동기전동기에도 쓰나요?",
+          "answer": "쓰지 않습니다. 동기기는 정상 운전에서 슬립이 0에 가깝고, 이 도구의 유도기 슬립 해석과 다릅니다."
+        },
+        {
+          "question": "회전속도계로 어떻게 재나요?",
+          "answer": "접촉식·비접촉식 모두 축 또는 커플링에서 측정합니다. 운전 중 회전체에 손을 대지 말고, 가드·잠금·허가 절차를 지키세요. 측정값은 이 계산의 Nr 칸에 넣습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-motor-starting",
+      "slug": "motor-starting",
+      "href": "/tools/electrical/motor-starting",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "모터 기동 계산기",
+      "nameEn": "Motor starting calculator",
+      "pageHeading": "모터 기동 계산기",
+      "metaTitle": "모터 기동 계산기, 기동전류·기동 전압강하",
+      "metaDescription": "FLC에 사용자가 넣은 기동배수로 기동전류를 보고, 배선이 있으면 기동 시 ΔV도 근사합니다. 정상 운전 FLC만 보려면 모터 정격전류 계산기를 쓰세요.",
+      "description": "모터 정격전류를 기준으로 기동전류를 추정하고, 기동 시 배선 전압강하를 함께 검토합니다.",
+      "longDescription": "정격전류 또는 명판 출력으로 FLC를 구한 뒤, 사용자가 넣은 기동배수를 적용합니다. 배선 조건을 넣으면 기존 저항 근사로 기동 시 전압강하도 봅니다. 기동배수와 허용 전압강하는 기본값을 넣지 않으며 제조사·프로젝트 입력이 필요합니다.",
+      "formulaId": "formula-motor-starting",
+      "tags": [
+        "기동전류",
+        "기동 전압강하",
+        "DOL",
+        "Y-Δ",
+        "VFD"
+      ],
+      "synonyms": [
+        "starting current",
+        "inrush",
+        "직입 기동",
+        "스타델타",
+        "모터 기동전류",
+        "모터 기동 전압강하",
+        "기동 VD"
+      ],
+      "relatedToolIds": [
+        "tool-motor-current",
+        "tool-motor-slip",
+        "tool-voltage-drop",
+        "tool-soft-starter",
+        "tool-vfd-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-motor-start-dip",
+        "art-motor-current",
+        "art-voltage-drop"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-30",
+      "faqs": [
+        {
+          "question": "Y-Δ는 왜 배수가 낮나요?",
+          "answer": "이론상 상전압 기동이라 DOL 전류의 약 1/3입니다. 전환 충격과 부하는 별도입니다. 계산에는 제조사 기동배수를 직접 넣으세요."
+        },
+        {
+          "question": "기동배수를 비우면요?",
+          "answer": "기동전류와 기동 전압강하를 계산하지 않고 입력을 요청합니다. 방식별 기본 배수는 넣지 않습니다."
+        },
+        {
+          "question": "허용 전압강하를 비우면요?",
+          "answer": "기동 전압강하(V, %)는 계산하고 허용값과는 비교하지 않습니다. Ampory가 15% 같은 기본 허용치를 넣지 않습니다."
+        },
+        {
+          "question": "FLC 60A·k=6·80m 0.524Ω/km 예시는?",
+          "answer": "I_start=360A, 기동 ΔV≈26.14V, ΔV%≈6.88%입니다. 허용 %를 넣지 않으면 ‘미검토’이며 적합 판정이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-motor-acceleration",
+      "slug": "motor-acceleration",
+      "href": "/tools/electrical/motor-acceleration",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "모터 가속시간 추정",
+      "nameEn": "Motor acceleration time",
+      "pageHeading": "모터 가속시간 추정",
+      "metaTitle": "모터 가속시간 계산기, 관성 J·평균 토크",
+      "metaDescription": "등가 관성 J와 평균 가속 토크로 가속시간을 추정합니다. 토크-속도 곡선·전압강하·펌프·팬 유체 부하는 포함하지 않으며, VFD 램프 설정 초와 같은 값이 아닙니다.",
+      "description": "등가 관성과 평균 가속 토크로 가속시간을 추정합니다.",
+      "longDescription": "토크-속도 곡선과 전압강하를 무시하는 물리 1차 모델입니다. 펌프·팬의 유체 부하는 별도입니다.",
+      "formulaId": "formula-motor-acceleration",
+      "tags": [
+        "가속",
+        "관성",
+        "J"
+      ],
+      "synonyms": [
+        "acceleration time",
+        "관성 기동",
+        "가속시간",
+        "GD2"
+      ],
+      "relatedToolIds": [
+        "tool-motor-current",
+        "tool-motor-starting",
+        "tool-motor-slip",
+        "tool-vfd-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-motor-current",
+        "art-motor-start-dip"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "J를 모르면요?",
+          "answer": "모터·부하의 관성 자료를 합쳐 축 환산 J(kg·m²)를 넣습니다. 없으면 이 도구를 확정값으로 쓰지 마세요."
+        },
+        {
+          "question": "GD²는 어떻게 넣나요?",
+          "answer": "자료에 적힌 GD² 정의·단위를 확인한 뒤 J로 환산합니다. 흔히 J=GD²/4 표기가 있으나 추측으로 나누지 말고 제조사 환산을 따르세요."
+        },
+        {
+          "question": "VFD 램프 시간과 같나요?",
+          "answer": "같지 않습니다. 램프는 주파수 지령 설정이고, 이 값은 J와 평균 토크로 본 역학 가속시간입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-pfc",
+      "slug": "power-factor-correction",
+      "href": "/tools/electrical/power-factor-correction",
+      "categoryId": "cat-power-quality",
+      "domain": "electrical",
+      "name": "역률 개선 콘덴서",
+      "nameEn": "Power factor correction",
+      "pageHeading": "역률 개선 콘덴서",
+      "metaTitle": "역률 개선 콘덴서, 현재·목표 PF→필요 kvar",
+      "metaDescription": "현재·목표 역률로 필요 콘덴서 kvar를 계산합니다. 현재 PF만 보려면 역률 계산기, P·Q·S 조합은 전력 삼각형을 쓰세요.",
+      "description": "현재·목표 역률로 필요 kvar와 피상전력·전류 변화를 계산합니다.",
+      "longDescription": "Qc = P(tanφ1−tanφ2). APFC 뱅크 단수 계산은 다음 단계에서 확장할 수 있게 결과만 분리했습니다.",
+      "formulaId": "formula-pfc",
+      "tags": [
+        "역률",
+        "콘덴서",
+        "kvar",
+        "APFC"
+      ],
+      "synonyms": [
+        "power factor correction",
+        "커패시터",
+        "역률개선",
+        "콘덴서 용량",
+        "무효전력 보상"
+      ],
+      "relatedToolIds": [
+        "tool-power-factor",
+        "tool-power-triangle",
+        "tool-harmonic-filter",
+        "tool-rlc-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-pfc-location",
+        "art-power-factor",
+        "art-power-factor-poor"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "과보상되면?",
+          "answer": "경부하에서 목표 역률이 그대로면 진상이 될 수 있습니다. 이 kvar는 그 운전 구간의 제어를 정하지 않습니다."
+        },
+        {
+          "question": "VFD가 많으면?",
+          "answer": "필요 kvar만 나오고 고조파 공진은 보지 않습니다. 콘덴서만으로 설치를 확정하지 마세요."
+        },
+        {
+          "question": "목표 역률이 현재보다 낮으면?",
+          "answer": "계산하지 않습니다. 이미 달린 콘덴서를 얼마나 뺄지 구하는 식이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-power-triangle",
+      "slug": "power-triangle",
+      "href": "/tools/electrical/power-triangle",
+      "categoryId": "cat-power-quality",
+      "domain": "electrical",
+      "name": "전력 삼각형",
+      "nameEn": "kW kVAR kVA triangle",
+      "pageHeading": "전력 삼각형 계산기",
+      "metaTitle": "전력 삼각형 계산기, kW kvar kVA·역률",
+      "metaDescription": "유효전력 P, 무효전력 Q, 피상전력 S와 역률을 삼각형 관계로 구합니다. 진상·지상 부호와 고조파 진성 역률은 다루지 않으며, 콘덴서 kvar 자동 선정이 아닙니다.",
+      "description": "유효·무효·피상전력과 역률을 삼각형 관계로 구합니다.",
+      "longDescription": "P, Q, S 중 두 가지를 알 때 나머지를 계산합니다. 고조파가 큰 부하는 진성 역률과 다를 수 있습니다.",
+      "formulaId": "formula-power-triangle",
+      "tags": [
+        "kW",
+        "kVAR",
+        "kVA",
+        "역률"
+      ],
+      "synonyms": [
+        "power triangle",
+        "무효전력",
+        "피상전력",
+        "전력삼각형"
+      ],
+      "relatedToolIds": [
+        "tool-power-factor",
+        "tool-pfc",
+        "tool-kw-kva-hp",
+        "tool-rlc-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva",
+        "art-power-factor"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "Q의 부호는?",
+          "answer": "이 도구는 크기만 표시합니다. 진상/지상은 측정 위상으로 구분하세요."
+        },
+        {
+          "question": "kW·kvar·kVA가 같은 숫자면 같은가요?",
+          "answer": "아닙니다. P는 kW, Q는 kvar, S는 kVA로 단위가 다른 양입니다. 숫자만 같다고 같은 양이 아닙니다."
+        },
+        {
+          "question": "콘덴서 용량도 나오나요?",
+          "answer": "나오지 않습니다. 필요 kvar는 역률 개선 콘덴서 계산기에서 현재·목표 역률로 따로 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-thd",
+      "slug": "thd",
+      "href": "/tools/electrical/thd",
+      "categoryId": "cat-power-quality",
+      "domain": "electrical",
+      "name": "THD 계산기",
+      "nameEn": "THD calculator",
+      "metaTitle": "THD 계산, 기본파·고조파 실효값 전압·전류 %",
+      "metaDescription": "기본파와 고조파 RMS로 THD%를 냅니다. 전류 85 A·12·7·4 A면 약 17.01%. 차수 번호가 아닌 실효값 입력. 허용 한도·합격 판정 없음.",
+      "description": "기본파와 고조파 실효값으로 전압 또는 전류 THD를 계산합니다.",
+      "longDescription": "THD = √(ΣHn²)/H1×100. 전압 THD와 전류 THD를 구분해 입력합니다. 허용 한도는 판정하지 않습니다.",
+      "formulaId": "formula-thd",
+      "tags": [
+        "THD",
+        "고조파",
+        "왜형률"
+      ],
+      "synonyms": [
+        "total harmonic distortion",
+        "고조파",
+        "왜율"
+      ],
+      "relatedToolIds": [
+        "tool-harmonic-filter",
+        "tool-pfc"
+      ],
+      "relatedArticleIds": [
+        "art-power-factor"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "고조파 칸에 5차, 7차 번호를 넣나요?",
+          "answer": "넣지 않습니다. 그 차수의 실효값(V 또는 A)을 넣습니다. 5, 7을 넣으면 차수가 아니라 5와 7이라는 크기로 계산됩니다."
+        },
+        {
+          "question": "8, 4, 2의 순서를 바꾸면 결과가 달라지나요?",
+          "answer": "달라지지 않습니다. 기본파 220 V에서 8, 4, 2 V는 제곱합의 제곱근이라 순서가 달라도 THD는 4.17%입니다."
+        },
+        {
+          "question": "이 백분율로 전압 품질 합격인가요?",
+          "answer": "아닙니다. 넣은 성분과 기본파의 비율만 보여 줍니다. 허용 한도, 측정 구간, 차수 범위는 계측기와 적용 조건을 따로 확인합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-harmonic-filter",
+      "slug": "harmonic-filter",
+      "href": "/tools/electrical/harmonic-filter",
+      "categoryId": "cat-power-quality",
+      "domain": "electrical",
+      "name": "하모닉 필터 기본 검토",
+      "nameEn": "Harmonic filter review",
+      "pageHeading": "하모닉 필터 기본 검토",
+      "metaTitle": "하모닉 필터 검토, 디튠율·공진 차수 근사",
+      "metaDescription": "콘덴서 kvar와 직렬 리액터 %로 대략 동조 차수 n≈1/√p를 추정합니다. 5.5%·7%·14% 디튠 예시를 비교할 수 있으며, 필터 설계·THD 적합·안전 판정이 아닙니다.",
+      "description": "콘덴서-리액터 퍼센트로 대략적인 동조 차수를 추정합니다.",
+      "longDescription": "n≈1/√p 근사입니다. 고조파 측정과 계통 임피던스 없이 필터를 확정하지 마세요.",
+      "formulaId": "formula-harmonic-filter",
+      "tags": [
+        "필터",
+        "디튠",
+        "고조파"
+      ],
+      "synonyms": [
+        "detuned reactor",
+        "harmonic filter",
+        "디튠드",
+        "디튠율"
+      ],
+      "relatedToolIds": [
+        "tool-pfc",
+        "tool-thd",
+        "tool-power-triangle"
+      ],
+      "relatedArticleIds": [
+        "art-power-factor",
+        "art-power-factor-poor"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "7%가 표준인가요?",
+          "answer": "5고조파 디튠에 자주 쓰이는 예일 뿐입니다. 현장 스펙트럼·계통 조건에 따라 다릅니다."
+        },
+        {
+          "question": "디튠과 동조 필터 차이는?",
+          "answer": "디튠은 공진을 특정 고조파 아래로 미는 PFC 쪽에 가깝고, 동조 필터는 특정 차수 경로를 만듭니다. 이 화면은 공진 차수 근사만 합니다."
+        },
+        {
+          "question": "THD로 필터를 골라도 되나요?",
+          "answer": "안 됩니다. THD %와 필터 선정은 다른 질문입니다. 측정·임피던스·제조사 설계가 필요합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-cable-sizing",
+      "slug": "cable-sizing",
+      "href": "/tools/electrical/cable-sizing",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "LV 케이블 굵기 검토",
+      "nameEn": "LV cable sizing review",
+      "pageHeading": "LV 케이블 굵기 검토",
+      "metaTitle": "케이블 굵기 검토, 설계전류·전압강하",
+      "metaDescription": "부하로 Ib를 만들고 허용 전압강하로 단면 하한을 역산합니다. 45kW·380V·80m·3%면 Ib 80.44A, amin 17.11mm²입니다. 허용전류표는 내장하지 않습니다.",
+      "description": "설계전류와 전압강하 기준 최소 단면적을 계산합니다. 허용전류표는 내장하지 않습니다.",
+      "longDescription": "기본/상세 모드를 나눕니다. 결과가 KEC 적합·선정 굵기를 보증하지 않습니다. 표 Iz·보정은 케이블 허용전류 검토에서 사용자가 넣습니다.",
+      "formulaId": "formula-cable-sizing",
+      "tags": [
+        "케이블",
+        "전선",
+        "굵기",
+        "단면적"
+      ],
+      "synonyms": [
+        "cable sizing",
+        "전선 굵기",
+        "케이블 사이즈",
+        "wire",
+        "배선"
+      ],
+      "relatedToolIds": [
+        "tool-voltage-drop",
+        "tool-cable-ampacity",
+        "tool-cable-resistance",
+        "tool-cable-parallel",
+        "tool-breaker-current",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-cable-ampacity-conditions",
+        "art-cable-sizing",
+        "art-voltage-drop",
+        "art-breaker-and-cable"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "허용전류 계산기와 무엇이 다른가요?",
+          "answer": "이 화면은 Ib·전압강하로 단면 하한을 봅니다. 허용전류 검토는 표 Iz와 보정계수로 Ib/Iz'를 비교합니다. 표를 내장하지 않습니다."
+        },
+        {
+          "question": "결과가 곧 선정 굵기인가요?",
+          "answer": "아닙니다. 허용전류·단락내량·보호협조·포설 조건이 빠졌습니다. KEC 적합을 보증하지 않습니다."
+        },
+        {
+          "question": "포설방식을 고르면 보정이 되나요?",
+          "answer": "기록만 합니다. 보정계수는 표 값을 직접 입력해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-cable-parallel",
+      "slug": "cable-parallel",
+      "href": "/tools/electrical/cable-parallel",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "케이블 병렬 운전",
+      "nameEn": "Parallel cables",
+      "pageHeading": "케이블 병렬 운전",
+      "metaTitle": "케이블 병렬 운전 계산기, 회선당 전류·등가저항",
+      "metaDescription": "동일 규격 가정으로 병렬 회선당 전류 I/n과 등가 저항 R/n을 계산합니다. 상도체 수와 병렬 수를 구분하며, 실제 전류 균등 분담을 보증하지 않습니다.",
+      "description": "균등 분담 가정으로 회선당 전류와 등가 저항을 계산합니다.",
+      "longDescription": "길이·접속이 다르면 전류가 치우칩니다. 동일 경로·동일 규격이 원칙입니다.",
+      "formulaId": "formula-cable-parallel",
+      "tags": [
+        "병렬",
+        "케이블"
+      ],
+      "synonyms": [
+        "parallel cable",
+        "병렬 케이블",
+        "병렬 운전"
+      ],
+      "relatedToolIds": [
+        "tool-cable-sizing",
+        "tool-voltage-drop",
+        "tool-cable-ampacity",
+        "tool-cable-resistance",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-cable-sizing",
+        "art-cable-ampacity-conditions",
+        "art-voltage-drop"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "3가닥 병렬이면?",
+          "answer": "병렬 수에 3을 넣습니다. 3상 상도체 L1·L2·L3 개수가 아닙니다."
+        },
+        {
+          "question": "전류가 정말 반반인가요?",
+          "answer": "균등 가정일 때만입니다. 길이·접속·임피던스가 다르면 치우칩니다. 결과가 실제 균등을 보증하지 않습니다."
+        },
+        {
+          "question": "허용전류는 어디서 보나요?",
+          "answer": "이 화면에는 없습니다. 회선당 전류를 구한 뒤 케이블 허용전류·전압강하 계산기에서 따로 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-cable-ampacity",
+      "slug": "cable-ampacity",
+      "href": "/tools/electrical/cable-ampacity",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "케이블 허용전류 검토",
+      "nameEn": "Cable ampacity review",
+      "pageHeading": "케이블 허용전류 검토",
+      "metaTitle": "케이블 허용전류 검토, 표 Iz·보정계수",
+      "metaDescription": "사용자가 넣은 표 허용전류 Iz에 보정계수를 곱해 Ib와 비교합니다. 표는 내장하지 않습니다. 부하·전압강하로 단면 하한을 볼 때는 케이블 굵기 검토를 쓰세요.",
+      "description": "KEC 232.5.2 체계로, 사용자가 넣은 표 허용전류에 보정계수를 곱해 설계전류와 비교합니다. 표는 내장하지 않습니다.",
+      "longDescription": "KEC 232.5.2 / KS C IEC 60364-5-52의 공사방법→허용전류→보정계수 흐름을 안내합니다. 표 수치는 내장하지 않습니다. Ib·VD 하한 역산은 케이블 굵기 검토 계산기입니다.",
+      "formulaId": "formula-cable-ampacity",
+      "tags": [
+        "허용전류",
+        "Iz",
+        "보정"
+      ],
+      "synonyms": [
+        "ampacity",
+        "허용전류",
+        "전류용량"
+      ],
+      "relatedToolIds": [
+        "tool-cable-sizing",
+        "tool-breaker-current",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-cable-ampacity-conditions",
+        "art-cable-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "표 값이 없으면?",
+          "answer": "Iz와 보정계수를 비워 두지 말고 적용 표에서 찾으세요. 추측을 넣으면 그 추측이 Iz'로 나옵니다."
+        },
+        {
+          "question": "Ib/Iz'가 1보다 크면 부적합한가요?",
+          "answer": "넣은 숫자끼리의 비교입니다. 1.299처럼 1을 넘으면 그 입력에서는 설계전류가 보정값보다 큽니다. 표준 적합 판정은 아닙니다."
+        },
+        {
+          "question": "기타 보정을 비우면?",
+          "answer": "1을 곱합니다. 1은 보정을 넣지 않은 입력이며, 표의 계수가 1이라는 뜻은 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-busbar",
+      "slug": "busbar",
+      "href": "/tools/electrical/busbar",
+      "categoryId": "cat-cable",
+      "domain": "electrical",
+      "name": "부스바 단면 검토",
+      "nameEn": "Busbar review",
+      "pageHeading": "부스바 단면 검토",
+      "metaTitle": "부스바 단면 검토, 전류밀도·I²t 참고",
+      "metaDescription": "폭·두께·매수로 단면적과 전류밀도 J=I/A를 구하고, 단락 입력으로 I²t를 만듭니다. 표준 허용전류표·단락 기계력은 포함하지 않으며 제조사 자료 확인이 필요합니다.",
+      "description": "폭·두께·매수로 단면적과 전류밀도를 구하고, 단락 I²t 입력을 만듭니다.",
+      "longDescription": "사용자 허용 밀도는 경험값 비교입니다. 표준 부스바 허용전류표가 아닙니다.",
+      "formulaId": "formula-busbar",
+      "tags": [
+        "부스바",
+        "모선",
+        "전류밀도"
+      ],
+      "synonyms": [
+        "busbar",
+        "bus bar",
+        "모선",
+        "전류밀도"
+      ],
+      "relatedToolIds": [
+        "tool-short-circuit",
+        "tool-cable-sizing",
+        "tool-breaker-current"
+      ],
+      "relatedArticleIds": [
+        "art-fault-vs-icu",
+        "art-short-circuit",
+        "art-cable-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "1.6 A/mm²가 맞나요?",
+          "answer": "흔히 보는 경험 범위일 뿐 이 사이트 권고 기준이 아닙니다. 제작사 허용전류표를 쓰세요."
+        },
+        {
+          "question": "I²t만 보면 단락에 안전한가요?",
+          "answer": "아닙니다. I²t는 열적 부담 참고입니다. 기계력·지지물·제작사 내량은 별도입니다."
+        },
+        {
+          "question": "구리와 알루미늄 차이는?",
+          "answer": "재질 칸은 기록용입니다. 동일 단면이라도 허용전류·접속 조건이 다르므로 제조사 자료를 확인하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-sizing",
+      "slug": "transformer-sizing",
+      "href": "/tools/electrical/transformer-sizing",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "변압기 용량 산정",
+      "nameEn": "Transformer sizing",
+      "pageHeading": "변압기 용량 산정",
+      "metaTitle": "변압기 용량 산정, 수요 kW→필요 kVA",
+      "metaDescription": "최대수요·역률·여유·손실로 필요 kVA와 상용 후보를 봅니다. 720kW·PF0.9 기본은 800kVA, 상세 여유 시 약 1042kVA입니다. 운전 부하율과는 다릅니다.",
+      "description": "최대수요, 역률, 여유, 손실로 필요 kVA와 상용 용량 후보를 제시합니다.",
+      "longDescription": "기본 모드는 여유·손실을 넣지 않습니다. 상세에서 설계·증설 여유와 배전손실을 곱합니다. 이미 설치된 변압기 부하율은 부하율 계산기를 쓰세요.",
+      "formulaId": "formula-transformer-sizing",
+      "tags": [
+        "변압기",
+        "kVA",
+        "용량"
+      ],
+      "synonyms": [
+        "transformer sizing",
+        "변압기 용량",
+        "TR 용량",
+        "필요 kVA"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-impedance",
+        "tool-transformer-load",
+        "tool-transformer-current",
+        "tool-short-circuit"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing",
+        "art-transformer-load",
+        "art-demand-vs-load-factor"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "변압기 부하율 계산기와 무엇이 다른가요?",
+          "answer": "이 화면은 수요에서 필요 kVA를 역산합니다. 부하율 계산기는 이미 있는 명판 대비 운전 %를 봅니다."
+        },
+        {
+          "question": "여유율은 어디에 넣나요?",
+          "answer": "상세 모드의 설계·증설 여유와 배전손실에 넣습니다. Ampory가 표준 여유율을 정하지 않습니다."
+        },
+        {
+          "question": "%Z는 어디서 보나요?",
+          "answer": "변압기 명판 또는 시험성적서의 임피던스 전압입니다. 없으면 단락 근사를 끄세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-current",
+      "slug": "transformer-current",
+      "href": "/tools/electrical/transformer-current",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "변압기 1·2차 전류",
+      "nameEn": "Transformer rated current",
+      "metaTitle": "변압기 정격전류, kVA·1·2차 V로 3상 I",
+      "metaDescription": "3상 I=S/(√3V)로 1·2차 전부하 선전류를 냅니다. 750 kVA·6.6/380 V면 2차 1139.51 A·1차 65.61 A. 단상·차단기 선정·역률 없음.",
+      "description": "정격 kVA와 1·2차 전압으로 정격전류를 계산합니다.",
+      "longDescription": "3상 I = S/(√3 V). 단상은 이 식을 쓰지 마세요.",
+      "formulaId": "formula-transformer-current",
+      "tags": [
+        "변압기",
+        "정격전류"
+      ],
+      "synonyms": [
+        "transformer current",
+        "1차전류",
+        "2차전류"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-sizing",
+        "tool-transformer-load",
+        "tool-cable-resistance",
+        "tool-short-circuit",
+        "tool-breaker-current"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing",
+        "art-fault-vs-icu"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "22.9 kV는?",
+          "answer": "22,900 V로 넣거나 단위를 kV로 바꿉니다. 22900을 kV 단위에 넣으면 전류가 달라집니다."
+        },
+        {
+          "question": "2차 전류가 차단기 정격인가요?",
+          "answer": "아닙니다. 정격 kVA가 전부 걸릴 때의 3상 선전류입니다. 프레임 선정은 부하전류와 보호 조건을 따로 봅니다."
+        },
+        {
+          "question": "단상 변압기에도 쓰나요?",
+          "answer": "쓰지 않습니다. 이 식은 √3로 나눕니다. 단상은 용량을 그 권선 전압으로만 나눕니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-parallel",
+      "slug": "transformer-parallel",
+      "href": "/tools/electrical/transformer-parallel",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "병렬 변압기 분담",
+      "nameEn": "Parallel transformers",
+      "pageHeading": "병렬 변압기 분담",
+      "metaTitle": "변압기 병렬 분담 계산기, 용량·%Z 부하율",
+      "metaDescription": "두 대 변압기의 용량과 %Z로 부하 분담 kVA와 부하율을 계산합니다. 전압비·위상·탭·순환전류는 다루지 않으며 병렬 적합 자동 판정이 아닙니다.",
+      "description": "%Z와 용량으로 부하 분담과 부하율을 계산합니다.",
+      "longDescription": "전압비·위상 조건은 확인하지 않습니다. 순환전류 해석이 아닙니다.",
+      "formulaId": "formula-transformer-parallel",
+      "tags": [
+        "병렬",
+        "변압기",
+        "%Z"
+      ],
+      "synonyms": [
+        "parallel transformer",
+        "변압기 병렬",
+        "병렬 분담"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-load",
+        "tool-transformer-sizing",
+        "tool-transformer-current",
+        "tool-transformer-loss"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing",
+        "art-transformer-load"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "%Z가 다르면?",
+          "answer": "분담이 한쪽으로 치우칩니다. %Z가 작은 쪽이 더 많이 집니다. 차이가 크면 병렬을 재검토하세요."
+        },
+        {
+          "question": "순환전류도 나오나요?",
+          "answer": "나오지 않습니다. 전압비·위상·탭 조건도 확인하지 않습니다. 부하 분담만 봅니다."
+        },
+        {
+          "question": "합 용량만 보면 되나요?",
+          "answer": "안 됩니다. 한쪽 분담이 정격을 넘으면 과부하입니다. 각 대 부하율을 함께 보세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-transformer-loss",
+      "slug": "transformer-loss",
+      "href": "/tools/electrical/transformer-loss",
+      "categoryId": "cat-transformer",
+      "domain": "electrical",
+      "name": "변압기 손실·효율",
+      "nameEn": "Transformer losses",
+      "pageHeading": "변압기 손실·효율 계산기",
+      "metaTitle": "변압기 손실·효율 계산기, 철손·동손·부하율",
+      "metaDescription": "명판 무부하손 P0와 전부하 동손 Pk로 부하율별 총 손실과 효율을 추정합니다. 전형 손실표를 내장하지 않으며, 냉각 방식 전환·효율 등급 적합 판정이 아닙니다.",
+      "description": "명판 무부하손·부하손으로 해당 부하율의 효율을 추정합니다.",
+      "longDescription": "전형 손실 값을 내장하지 않습니다. 명판 또는 시험 성적 수치를 넣으세요.",
+      "formulaId": "formula-transformer-loss",
+      "tags": [
+        "손실",
+        "효율",
+        "변압기"
+      ],
+      "synonyms": [
+        "transformer efficiency",
+        "철손",
+        "동손",
+        "변압기 효율"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-load",
+        "tool-transformer-sizing",
+        "tool-transformer-current"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "냉각 방식은?",
+          "answer": "ONAN/ONAF 용량 전환은 포함하지 않습니다."
+        },
+        {
+          "question": "P0와 Pk는 어디서 보나요?",
+          "answer": "변압기 명판 또는 시험성적서의 무부하손·부하손(kW)입니다. 추정값을 넣으면 그 추정이 결과로 나옵니다."
+        },
+        {
+          "question": "부하율 80%가 최적인가요?",
+          "answer": "아닙니다. 최적 부하율은 P0·Pk 비에 따라 달라지며, 이 화면은 넣은 운전점의 손실·효율만 보여 줍니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-short-circuit",
+      "slug": "short-circuit",
+      "href": "/tools/electrical/short-circuit",
+      "categoryId": "cat-power-system",
+      "domain": "electrical",
+      "name": "3상 단락전류 계산기",
+      "nameEn": "Three-phase short circuit",
+      "pageHeading": "3상 단락전류 계산기",
+      "metaTitle": "3상 단락전류 계산기, Ik″ 근사 · 차단기 선정 아님",
+      "metaDescription": "변압기·케이블 등으로 3상 초기 대칭 단락전류 Ik″와 첨두를 근사합니다. 차단기 차단용량을 자동 선정하거나 안전 적합을 확정하지 않습니다. Icu 비교는 차단기 정격 참고 계산기에서 사용자가 넣은 값만 봅니다.",
+      "description": "변압기·계통·케이블·발전기·모터 기여로 초기 대칭 단락전류와 첨두를 근사합니다. 차단기 선정·적합 판정이 아닙니다.",
+      "longDescription": "IEC 60909 참고. Ik″·κ 일부 근사만 사용하며 보정계수 K 전체와 불평형 사고는 구현하지 않습니다. IEC 60909 계산·준수가 아닙니다. 지락전류를 추정값으로 제공하지 않습니다. 나온 kA는 사고전류 참고이며, Icu/Ics와 비교·기기 선정은 차단기 정격 참고 계산기와 제조사 자료에서 사용자가 확인합니다.",
+      "formulaId": "formula-short-circuit",
+      "tags": [
+        "단락",
+        "Ik",
+        "fault",
+        "MVA",
+        "차단용량"
+      ],
+      "synonyms": [
+        "short circuit",
+        "fault current",
+        "단락전류",
+        "고장전류",
+        "3상 단락",
+        "Icu",
+        "차단용량"
+      ],
+      "relatedToolIds": [
+        "tool-breaker-current",
+        "tool-transformer-sizing",
+        "tool-cable-sizing",
+        "tool-earth-conductor",
+        "tool-cable-impedance"
+      ],
+      "relatedArticleIds": [
+        "art-fault-vs-icu",
+        "art-short-circuit"
+      ],
+      "complexity": "advanced",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "1선 지락도 나오나요?",
+          "answer": "나오지 않습니다. 3상 대칭만 계산하며, 그 값을 나눠 지락전류로 쓰지 않습니다."
+        },
+        {
+          "question": "c=1.05가 그 전압의 계수인가요?",
+          "answer": "예제에 넣은 1.05일 뿐입니다. 전압 등급별 표는 확인 후 직접 바꿉니다."
+        },
+        {
+          "question": "이 kA로 차단기를 정해도 되나요?",
+          "answer": "안 됩니다. Ik″는 계통 쪽 사고전류 근사이고, Icu는 차단기가 끊을 수 있다고 표시한 능력의 한 종류입니다. Ics 등 다른 정격은 별도입니다. 이 화면은 차단용량 자동 선정·보호협조·안전 적합 확정을 하지 않으며, 숫자 비교는 차단기 정격 참고 계산기에서 사용자가 넣은 값만 합니다."
+        },
+        {
+          "question": "최소 단락전류도 나오나요?",
+          "answer": "아닙니다. 사용자가 넣은 c·임피던스 조합의 Ik″만 계산합니다. 원격 사고점·고저항 조건의 최소값이나 전류 기반 보호협조는 별도 검토입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-ct-ratio",
+      "slug": "ct-ratio",
+      "href": "/tools/electrical/ct-ratio",
+      "categoryId": "cat-breaker",
+      "domain": "electrical",
+      "name": "CT 변류비 계산기",
+      "nameEn": "CT ratio",
+      "pageHeading": "CT 변류비 계산기",
+      "metaTitle": "CT 변류비 계산기, 100/5A·2차 전류 환산",
+      "metaDescription": "CT 1차·2차 정격으로 변류비와 부하전류에 대한 이상 2차 전류를 환산합니다. 오차 계급·포화·ALF 적합 판정이 아니며, CT 2차 개방 안전 절차를 대체하지 않습니다.",
+      "description": "1차·2차 정격으로 변류비와 예상 2차 전류를 계산하고 100/5A 표기를 설명합니다.",
+      "longDescription": "계측/보호 용도를 기록합니다. 오차 계급과 포화는 제조사 데이터입니다.",
+      "formulaId": "formula-ct-ratio",
+      "tags": [
+        "CT",
+        "변류기",
+        "100/5"
+      ],
+      "synonyms": [
+        "current transformer",
+        "CT비",
+        "변류비",
+        "5A CT",
+        "PT",
+        "100/5A"
+      ],
+      "relatedToolIds": [
+        "tool-pt-ratio",
+        "tool-protection-relay",
+        "tool-three-phase-current"
+      ],
+      "relatedArticleIds": [
+        "art-ct-ratio",
+        "art-ct-100-5"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "400/5A의 의미는?",
+          "answer": "1차 400 A일 때 2차 5 A가 되도록 설계된 CT입니다. 비는 80:1입니다."
+        },
+        {
+          "question": "계측용과 보호용 차이는?",
+          "answer": "계측용은 정격 근처 정확도, 보호용은 사고 전류에서도 포화하지 않는 특성이 중요합니다. 용도 칸은 기록이며 선정을 확정하지 않습니다."
+        },
+        {
+          "question": "2차를 열어 둬도 되나요?",
+          "answer": "안 됩니다. 운전 중 CT 2차 개방은 고전압 위험이 있습니다. 작업 전 단락·접지 절차를 따르세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-pt-ratio",
+      "slug": "pt-ratio",
+      "href": "/tools/electrical/pt-ratio",
+      "categoryId": "cat-breaker",
+      "domain": "electrical",
+      "name": "PT / VT 변성비",
+      "nameEn": "PT VT ratio",
+      "pageHeading": "PT / VT 변성비",
+      "metaTitle": "PT·VT 변성비 계산기, 22.9kV/110V",
+      "metaDescription": "1차·2차 전압으로 PT/VT 변성비 n=V1/V2를 계산합니다. 22.9kV/110V면 n=208.18입니다. CT 변류비와 역할을 구분합니다.",
+      "description": "1차·2차 전압으로 변성비를 계산합니다.",
+      "longDescription": "계기용 변압기의 부담·계급·과도 특성은 포함하지 않습니다. 전류 변류비는 CT 계산기를 쓰세요.",
+      "formulaId": "formula-pt-ratio",
+      "tags": [
+        "PT",
+        "VT",
+        "변성기"
+      ],
+      "synonyms": [
+        "potential transformer",
+        "voltage transformer",
+        "PT비",
+        "계기용 변압기"
+      ],
+      "relatedToolIds": [
+        "tool-ct-ratio",
+        "tool-transformer-current"
+      ],
+      "relatedArticleIds": [
+        "art-ct-ratio"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "CT 변류비 계산기와 무엇이 다른가요?",
+          "answer": "PT는 전압 변성비, CT는 전류 변류비입니다. 2차 전류·부담 환산은 CT 화면에서 봅니다."
+        },
+        {
+          "question": "2차가 110 V인 이유?",
+          "answer": "계기·계전기 입력 정격과 맞추기 위한 관례입니다."
+        },
+        {
+          "question": "이 비로 PT를 선정해도 되나요?",
+          "answer": "변성비 숫자만 계산합니다. 오차 계급·부담·퓨즈는 제조사 자료로 선정하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-vfd-sizing",
+      "slug": "vfd-sizing",
+      "href": "/tools/electrical/vfd-sizing",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "VFD 용량 검토",
+      "nameEn": "VFD sizing review",
+      "pageHeading": "VFD 용량 검토",
+      "metaTitle": "VFD·인버터 용량 검토, 여유·감소계수",
+      "metaDescription": "모터 kW·전류와 여유율·감소계수로 인버터 용량 하한을 검토합니다. 자동 선정이 아니며, 과부하 듀티·EMC·장케이블은 제조사 표를 따릅니다.",
+      "description": "모터 kW·전류와 여유·감소계수로 드라이브 용량 하한을 검토합니다.",
+      "longDescription": "자동 선정이 아닙니다. 과부하 듀티와 EMC는 제조사 표를 따르세요.",
+      "formulaId": "formula-vfd",
+      "tags": [
+        "VFD",
+        "인버터",
+        "드라이브"
+      ],
+      "synonyms": [
+        "variable frequency drive",
+        "인버터 용량",
+        "VVVF",
+        "인버터 선정"
+      ],
+      "relatedToolIds": [
+        "tool-motor-current",
+        "tool-soft-starter",
+        "tool-motor-slip",
+        "tool-motor-starting"
+      ],
+      "relatedArticleIds": [
+        "art-vfd"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "모터와 동일 kW면 충분?",
+          "answer": "고토크·장케이블·고온이면 부족할 수 있습니다. 전류 기준과 제조사 명판 듀티를 보세요."
+        },
+        {
+          "question": "감소계수는 무엇인가요?",
+          "answer": "고온·고지·고캐리어 등 제조사 표의 용량 감소를 사용자가 넣는 배수입니다. 내장 표가 없습니다."
+        },
+        {
+          "question": "소프트스타터와 무엇이 다른가요?",
+          "answer": "소프트스타터는 기동 완화에 가깝고, VFD는 운전 중 주파수·토크 제어용입니다. 목적에 맞게 고르세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-soft-starter",
+      "slug": "soft-starter",
+      "href": "/tools/electrical/soft-starter",
+      "categoryId": "cat-motor",
+      "domain": "electrical",
+      "name": "소프트스타터 간이 검토",
+      "nameEn": "Soft starter review",
+      "pageHeading": "소프트스타터 간이 검토",
+      "metaTitle": "소프트스타터 검토, 기동전류·듀티",
+      "metaDescription": "FLC·기동배수·시간·횟수로 기동전류와 열적 듀티 지표를 봅니다. 60A·3.5배면 I_start 210A입니다. VFD 용량 검토와 목적이 다릅니다.",
+      "description": "FLC, 기동배수, 시간, 시간당 횟수로 열적 듀티 지표를 만듭니다.",
+      "longDescription": "제조사 열모델이 아닙니다. 카탈로그의 기동 횟수 제한이 우선입니다. 운전 중 주파수 제어는 VFD 용량 검토를 쓰세요.",
+      "formulaId": "formula-soft-starter",
+      "tags": [
+        "소프트스타터",
+        "기동"
+      ],
+      "synonyms": [
+        "soft starter",
+        "소프트 스타터"
+      ],
+      "relatedToolIds": [
+        "tool-motor-starting",
+        "tool-vfd-sizing",
+        "tool-motor-current"
+      ],
+      "relatedArticleIds": [
+        "art-vfd"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "VFD 용량 검토와 무엇이 다른가요?",
+          "answer": "소프트스타터는 기동 완화·듀티 지표용입니다. VFD는 운전 중 주파수·용량 하한을 봅니다."
+        },
+        {
+          "question": "지표의 단위는?",
+          "answer": "상대 비교용 무차원에 가깝습니다. 합격선이 없습니다."
+        },
+        {
+          "question": "기동 전압강하도 나오나요?",
+          "answer": "나오지 않습니다. 배선 기동 전압강하는 모터 기동 계산기에서 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-protection-relay",
+      "slug": "protection-relay",
+      "href": "/tools/electrical/protection-relay",
+      "categoryId": "cat-breaker",
+      "domain": "electrical",
+      "name": "보호계전기 IEC 곡선",
+      "nameEn": "IEC inverse relay time",
+      "pageHeading": "보호계전기 IEC 곡선",
+      "metaTitle": "보호계전기 IEC IDMT 계산기, SI·VI·EI·TMS",
+      "metaDescription": "픽업·TMS와 IEC SI/VI/EI/LTI 곡선으로 반한시 동작시간을 계산합니다. DT·제조사 고유 곡선은 미지원이며 보호협조 자동 적합 판정이 아닙니다.",
+      "description": "픽업, TMS, IEC SI/VI/EI/LTI 곡선으로 동작시간을 계산합니다.",
+      "longDescription": "향후 협조 곡선 플롯을 위해 같은 상수 구조를 사용합니다. 제조사 곡선과 DT 요소는 별도입니다.",
+      "formulaId": "formula-relay",
+      "tags": [
+        "OCR",
+        "TMS",
+        "계전기",
+        "IEC"
+      ],
+      "synonyms": [
+        "protection relay",
+        "OCR",
+        "IDMT",
+        "time dial",
+        "픽업",
+        "반한시"
+      ],
+      "relatedToolIds": [
+        "tool-ct-ratio",
+        "tool-short-circuit",
+        "tool-breaker-current"
+      ],
+      "relatedArticleIds": [
+        "art-short-circuit",
+        "art-fault-vs-icu",
+        "art-ct-100-5"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "IEEE 곡선은?",
+          "answer": "이번 버전은 IEC IDMT(SI/VI/EI/LTI)만 제공합니다."
+        },
+        {
+          "question": "TMS를 바꾸면?",
+          "answer": "같은 전류에서도 동작시간이 비례해 늘거나 줄어듭니다. 협조는 곡선 플롯으로 따로 확인하세요."
+        },
+        {
+          "question": "보호협조에 바로 써도 되나요?",
+          "answer": "안 됩니다. DT·제조사 곡선·방향요소·CT 오차는 없습니다. 협조 적합 자동 판정이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-lux",
+      "slug": "lux",
+      "href": "/tools/electrical/lux",
+      "categoryId": "cat-lighting",
+      "domain": "electrical",
+      "name": "조도(루멘법) 계산기",
+      "nameEn": "Lumen method lux",
+      "pageHeading": "조도(루멘법) 계산기",
+      "metaTitle": "조도·루멘법 계산기, 등기구 수",
+      "metaDescription": "면적·목표 조도·광속·이용률·유지율로 등기구 수를 산정합니다. 12×8m·300lx·3200lm이면 21개입니다. 배광·균제도는 포함하지 않습니다.",
+      "description": "공간 크기와 목표 조도, 광속, 이용률·유지율로 등기구 수를 산정합니다.",
+      "longDescription": "평균조도 1차 산정입니다. 실제 배광·유지율·설치 환경에 따라 현장 조도가 달라질 수 있습니다. 균제도·글레어는 포함하지 않습니다.",
+      "formulaId": "formula-lux",
+      "tags": [
+        "조도",
+        "lux",
+        "조명",
+        "루멘"
+      ],
+      "synonyms": [
+        "lux calculator",
+        "조도 계산",
+        "루멘법",
+        "조명계산"
+      ],
+      "relatedToolIds": [
+        "tool-lighting-density"
+      ],
+      "relatedArticleIds": [
+        "art-lux"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "사무실 300 lx가 규정인가요?",
+          "answer": "작업면 권장 범위의 예입니다. 해당 장소 기준을 확인하세요."
+        },
+        {
+          "question": "계산 수량대로 달면 되나요?",
+          "answer": "평균조도 1차 수량입니다. 배치·균제도·눈부심·배광은 별도 설계가 필요합니다."
+        },
+        {
+          "question": "이용률·유지율은 어디서 얻나요?",
+          "answer": "방 형상·반사율·배광 표와 유지관리 계수표에서 넣습니다. Ampory가 표를 내장하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-lighting-density",
+      "slug": "lighting-density",
+      "href": "/tools/electrical/lighting-density",
+      "categoryId": "cat-lighting",
+      "domain": "electrical",
+      "name": "조명 전력밀도",
+      "nameEn": "Lighting power density",
+      "metaTitle": "조명 전력밀도 계산기, W/m²·LED 절감량",
+      "metaDescription": "조명 합산 W와 면적 m²로 LPD를 계산하고 교체 전후 전력 차이로 절감 kWh를 비교합니다. lux 조도 성능과 구분하며 배광·유지율 검토가 필요합니다.",
+      "description": "W/m²와 기존 대비 LED 교체 절감 참고를 계산합니다.",
+      "longDescription": "건축 에너지 기준 적합 판정이 아닙니다. 요금은 평균 단가 곱셈입니다.",
+      "formulaId": "formula-lpd",
+      "tags": [
+        "LPD",
+        "W/m²",
+        "LED"
+      ],
+      "synonyms": [
+        "lighting power density",
+        "조명밀도",
+        "LED 절감"
+      ],
+      "relatedToolIds": [
+        "tool-lux",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [
+        "art-lux"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "W/m²를 lux로 바꿀 수 있나요?",
+          "answer": "전력밀도만으로 조도를 정할 수 없습니다. 등기구 광속·배광·배치·이용률·유지율이 필요합니다."
+        },
+        {
+          "question": "조명 전력에는 무엇을 넣나요?",
+          "answer": "해당 구역 조명의 실제 입력전력을 합산합니다. 드라이버 손실 포함 여부와 면적 범위를 같은 기준으로 맞추세요."
+        },
+        {
+          "question": "절감 금액이 실제 청구서와 같나요?",
+          "answer": "전력 차이×연간 시간×사용자 단가의 참고입니다. 기본요금·계약종별·시간대별 요금은 별도입니다."
+        },
+        {
+          "question": "LPD가 낮으면 설계가 완료되나요?",
+          "answer": "조도·균제도·눈부심은 별도로 확인해야 합니다. 배광 자료와 유지율을 반영한 조명 설계가 필요합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-solar-pv",
+      "slug": "solar-pv",
+      "href": "/tools/electrical/solar-pv",
+      "categoryId": "cat-solar",
+      "domain": "electrical",
+      "name": "태양광 기본 설계",
+      "nameEn": "Solar PV sizing",
+      "metaTitle": "태양광 용량 계산기, 일일 kWh로 kWp·패널 수",
+      "metaDescription": "일일 사용량·PSH·시스템 효율로 필요 kWp와 패널 수를 산정합니다. 설비용량과 발전량을 구분하고 계절·손실 조건을 검토하세요. 발전량·수익을 보증하지 않습니다.",
+      "description": "일일 사용량과 PSH로 필요 kWp, 패널 수, 인버터·배터리를 추정합니다.",
+      "longDescription": "계통연계 / 독립형 / 하이브리드를 나눕니다. 일사량은 사용자가 넣습니다.",
+      "formulaId": "formula-solar",
+      "tags": [
+        "태양광",
+        "PV",
+        "kWp"
+      ],
+      "synonyms": [
+        "solar",
+        "photovoltaic",
+        "태양광 용량",
+        "PV 설계"
+      ],
+      "relatedToolIds": [
+        "tool-battery-capacity",
+        "tool-ups-capacity"
+      ],
+      "relatedArticleIds": [
+        "art-solar-pv"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "kWp와 kWh는 어떻게 다른가요?",
+          "answer": "kWp는 모듈 설비의 정격용량, kWh는 일정 기간의 에너지입니다. 같은 용량도 일사량·계절·손실에 따라 발전량이 달라집니다."
+        },
+        {
+          "question": "PSH는 낮 시간 전체인가요?",
+          "answer": "일사량을 정격 일사 강도의 시간으로 환산한 값입니다. 지역·월별 자료를 사용하며 단순 일조시간과 구분하세요."
+        },
+        {
+          "question": "패널 수는 어떻게 반올림하나요?",
+          "answer": "반올림 전 필요 kWp를 패널 정격 W로 나눠 올림합니다. 표시된 kWp를 다시 나누면 경계에서 다를 수 있습니다."
+        },
+        {
+          "question": "예상 발전량과 수익이 보장되나요?",
+          "answer": "입력 PSH·효율과 올림한 패널 수의 에너지 수지 참고입니다. 시간별 기상·음영·정산을 모델링하지 않아 발전량·수익 보증에 쓸 수 없습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-grounding-rod",
+      "slug": "grounding-rod",
+      "href": "/tools/electrical/grounding-rod",
+      "categoryId": "cat-grounding",
+      "domain": "electrical",
+      "name": "접지봉 저항 간이 계산",
+      "nameEn": "Ground rod resistance",
+      "pageHeading": "접지봉 저항 간이 계산",
+      "metaTitle": "접지봉 저항 계산기, ρ·길이·직경 Dwight 근사",
+      "metaDescription": "토양저항률과 봉 길이·직경으로 수직 접지봉 Ω을 근사합니다. ρ100·L2.4 m·d14 mm·2본 k1.2면 약 25.98 Ω. KEC 합격·실측을 대체하지 않습니다.",
+      "description": "수직봉 근사식으로 접지저항을 추정합니다. 실측이 우선입니다.",
+      "longDescription": "IEEE 80 그리드 설계가 아닙니다. 국내 시공 기준의 인증 구현도 아닙니다.",
+      "formulaId": "formula-grounding-rod",
+      "tags": [
+        "접지",
+        "접지봉",
+        "접지저항"
+      ],
+      "synonyms": [
+        "grounding",
+        "earth rod",
+        "접지저항",
+        "어스"
+      ],
+      "relatedToolIds": [
+        "tool-soil-resistivity",
+        "tool-earth-conductor"
+      ],
+      "relatedArticleIds": [
+        "art-grounding"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "목표 1 Ω이 자동으로 나오나요?",
+          "answer": "아닙니다. KEC·시설별 목표 Ω를 내장하지 않습니다. 계산값과 현장 측정을 별도로 비교합니다."
+        },
+        {
+          "question": "병렬 보정계수는 뭘 넣나요?",
+          "answer": "봉 간격·토양에 따라 사용자가 k_space를 넣습니다. Ampory는 표준 간격표를 자동 적용하지 않습니다."
+        },
+        {
+          "question": "토양저항률은 어디서 구하나요?",
+          "answer": "Wenner 4극 측정으로 환산한 ρ를 쓰는 흐름이 일반적입니다. 토양저항률 계산기를 먼저 쓸 수 있습니다."
+        },
+        {
+          "question": "계산값이 측정보다 작은데 괜찮나요?",
+          "answer": "흔합니다. 층상 토양·연결·계절·측정법 차이 때문입니다. 설계·검사는 측정값과 시방서가 우선입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-soil-resistivity",
+      "slug": "soil-resistivity",
+      "href": "/tools/electrical/soil-resistivity",
+      "categoryId": "cat-grounding",
+      "domain": "electrical",
+      "name": "토양저항률 (Wenner)",
+      "nameEn": "Soil resistivity",
+      "metaTitle": "토양저항률 계산기, Wenner 4전극 겉보기 ρ",
+      "metaDescription": "Wenner 4전극법의 전극 간격과 측정 저항으로 겉보기 토양저항률을 환산합니다. 층상·수분·계절 영향과 접지 설계의 차이를 확인하세요.",
+      "description": "4극법 측정 저항과 간격으로 겉보기 저항률을 환산합니다.",
+      "longDescription": "층상 해석은 하지 않습니다.",
+      "formulaId": "formula-soil",
+      "tags": [
+        "토양저항률",
+        "Wenner"
+      ],
+      "synonyms": [
+        "soil resistivity",
+        "웬너",
+        "대지저항률"
+      ],
+      "relatedToolIds": [
+        "tool-grounding-rod"
+      ],
+      "relatedArticleIds": [
+        "art-grounding"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "전극 간격이 측정 깊이인가요?",
+          "answer": "간격과 깊이는 일대일 관계가 아닙니다. 여러 간격의 겉보기 저항률을 함께 해석해야 층상 구조를 검토할 수 있습니다."
+        },
+        {
+          "question": "측정 저항과 토양저항률은 같은가요?",
+          "answer": "측정 저항 R은 Ω, 환산 저항률 ρ는 Ω·m입니다. 접지극의 접지저항과도 구분합니다."
+        },
+        {
+          "question": "비 온 뒤 측정값을 설계에 써도 되나요?",
+          "answer": "수분과 계절에 따라 달라지므로 측정 조건을 기록하고 건조기 등 다른 조건을 함께 검토하세요."
+        },
+        {
+          "question": "이 값으로 접지저항을 보증할 수 있나요?",
+          "answer": "한 점의 겉보기 저항률 환산입니다. 접지극 형상·층상 모델·시공 후 측정은 별도입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-earth-conductor",
+      "slug": "earth-conductor",
+      "href": "/tools/electrical/earth-conductor",
+      "categoryId": "cat-grounding",
+      "domain": "electrical",
+      "name": "접지도체 굵기 (단열식)",
+      "nameEn": "Earthing conductor adiabatic",
+      "pageHeading": "접지도체 굵기 (단열식)",
+      "metaTitle": "접지도체 굵기 계산기, 단열식 S=(I/k)√t",
+      "metaDescription": "고장전류·차단시간과 사용자 k로 PE 단열식 단면을 봅니다. 5kA·0.5s·k143이면 24.72mm²입니다. 적용 기준·보호장치 조건을 확인하세요.",
+      "description": "KEC 142.3.2 단열식과 별도 보호도체의 설치조건 최소단면적을 분리해 검토합니다. k는 사용자가 넣습니다.",
+      "longDescription": "국내 적용 관련: KEC 142.3.2 보호도체 최소 단면적. 관련 표준: KS C IEC 60364-5-54. 단열식은 차단시간 5초 이하에만 적용합니다. 접지저항 Ω 추정은 접지봉 계산기를 쓰세요.",
+      "formulaId": "formula-earth-conductor",
+      "tags": [
+        "접지도체",
+        "PE",
+        "굵기"
+      ],
+      "synonyms": [
+        "earth conductor",
+        "접지선 굵기",
+        "PE선"
+      ],
+      "relatedToolIds": [
+        "tool-short-circuit",
+        "tool-grounding-rod"
+      ],
+      "relatedArticleIds": [
+        "art-grounding"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "k를 모르면 어떻게 하나요?",
+          "answer": "구리=143 같은 값을 자동으로 넣지 않습니다. 도체 재질, 절연재료 및 허용온도 조건에 맞는 k를 관련 기준에서 확인하세요. 또는 표 142.3-1로 선정하세요."
+        },
+        {
+          "question": "전선관에 넣으면 기계적 보호인가요?",
+          "answer": "전선관·트렁킹 내부 등이 해당할 수 있다는 안내만 합니다. 특정 현장의 설치상태를 Ampory가 판정하지 않습니다."
+        },
+        {
+          "question": "표 142.3-1로도 선정할 수 있나요?",
+          "answer": "협회는 표(가) 또는 계산식(나)으로 산정하고 설치조건(다)에 적합해야 한다고 설명합니다. Ampory는 아직 표 전체를 내장하지 않습니다. 표 적용 기준은 실제 설치 선도체 단면적입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-spd-helper",
+      "slug": "spd-helper",
+      "href": "/tools/electrical/spd-helper",
+      "categoryId": "cat-grounding",
+      "domain": "electrical",
+      "name": "SPD 선정 도우미 (간이)",
+      "nameEn": "SPD helper",
+      "pageHeading": "SPD 점검 도우미",
+      "metaTitle": "SPD 점검 도우미, Type·Uc·설치 위치 체크",
+      "metaDescription": "인입·분전·기기 근접 SPD의 Type·Uc·협조 질문을 정리합니다. In·Iimp·kA 자동 선정이 아니며 IEC 62305 전체 평가가 아닙니다.",
+      "description": "설치 위치별로 확인 항목을 안내합니다. 제품을 자동 선정하지 않습니다.",
+      "longDescription": "IEC 62305 전체 위험평가가 아닙니다. 간이 검토임을 명시합니다.",
+      "formulaId": "formula-spd",
+      "tags": [
+        "SPD",
+        "서지",
+        "낙뢰"
+      ],
+      "synonyms": [
+        "surge protector",
+        "피뢰",
+        "서지보호",
+        "SPD 선정"
+      ],
+      "relatedToolIds": [
+        "tool-grounding-rod"
+      ],
+      "relatedArticleIds": [
+        "art-spd"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "In·Iimp 용량이 자동으로 나오나요?",
+          "answer": "나오지 않습니다. In kA를 넣으면 표시만 합니다. 뇌격 등급·IEC 61643 선정은 제조사·설계 자료입니다."
+        },
+        {
+          "question": "이 도구는 계산기인가요?",
+          "answer": "단락 kA·SPD kA를 구하는 계산기가 아닙니다. 위치별 체크리스트·Uc 검토 안내입니다."
+        },
+        {
+          "question": "Type 1·2·3을 자동 고르나요?",
+          "answer": "아닙니다. 위치 선택에 따라 역할 설명만 바뀝니다. 클래스·카탈로그 매칭은 사용자가 합니다."
+        },
+        {
+          "question": "Uc가 Un보다 낮으면 어떻게 되나요?",
+          "answer": "오입력 가능성 안내가 나옵니다. Uc는 계통 최대 연속 전압보다 커야 한다는 일반 원칙을 상기시킵니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-generator-sizing",
+      "slug": "generator-sizing",
+      "href": "/tools/facility/generator-sizing",
+      "categoryId": "cat-generator",
+      "domain": "facility",
+      "name": "비상발전기 용량 산정",
+      "nameEn": "Standby generator sizing",
+      "pageHeading": "비상발전기 용량 산정",
+      "metaTitle": "비상발전기 용량 산정, 부하 합산·여유",
+      "metaDescription": "일반·모터·UPS 부하와 동시사용률·여유로 필요 kW/kVA를 합산합니다. 이미 있는 세트의 운전 비율은 발전기 부하율 계산기를 쓰세요.",
+      "description": "일반·모터·UPS·비선형 부하와 동시사용률·여유로 필요 kW/kVA를 합산합니다.",
+      "longDescription": "모터 기동은 사용자 환산계수입니다. 제조사 기동 kVA가 있으면 그 값을 반영하세요. 정격 대비 실부하 %만 보려면 발전기 부하율 계산기입니다.",
+      "formulaId": "formula-generator-sizing",
+      "tags": [
+        "발전기",
+        "비상발전기",
+        "용량"
+      ],
+      "synonyms": [
+        "generator sizing",
+        "비상발전기 용량",
+        "디젤 용량"
+      ],
+      "relatedToolIds": [
+        "tool-generator-load",
+        "tool-generator-fuel",
+        "tool-generator-load-test"
+      ],
+      "relatedArticleIds": [
+        "art-ups-on-generator",
+        "art-generator-sizing",
+        "art-ups-vs-generator",
+        "art-demand-vs-load-factor"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "UPS는 왜 따로인가요?",
+          "answer": "입력 고조파와 충전 전류 때문에 단순 kW보다 커질 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-generator-fuel",
+      "slug": "generator-fuel",
+      "href": "/tools/facility/generator-fuel",
+      "categoryId": "cat-generator",
+      "domain": "facility",
+      "name": "발전기 연료 사용량",
+      "nameEn": "Generator fuel",
+      "metaTitle": "발전기 연료 계산기, 운전 kW·시간으로 L 추정",
+      "metaDescription": "부하 kW·운전시간·L/kWh 또는 제조사 L/h로 발전기 연료 사용량을 계산합니다. 부하율별 소비 곡선과 단순 추정의 차이, 저장량 검토 조건을 확인하세요.",
+      "description": "일반 추정(L/kWh)과 제조사 L/h 모드를 구분해 연료량을 계산합니다.",
+      "longDescription": "기종별 편차가 커서 추정 모드 결과를 계약 물량으로 쓰지 마세요.",
+      "formulaId": "formula-generator-fuel",
+      "tags": [
+        "연료",
+        "경유",
+        "발전기"
+      ],
+      "synonyms": [
+        "fuel consumption",
+        "발전기 연료",
+        "경유 소비"
+      ],
+      "relatedToolIds": [
+        "tool-generator-load",
+        "tool-generator-sizing"
+      ],
+      "relatedArticleIds": [
+        "art-generator-sizing"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "0.28 L/kWh가 모든 발전기에 맞나요?",
+          "answer": "수정 가능한 추정 원단위입니다. 기종·부하율별 제조사 연료 소비 곡선을 우선하세요."
+        },
+        {
+          "question": "부하가 절반이면 연료도 절반인가요?",
+          "answer": "고정 원단위 모드에서는 비례하지만 실제 경부하·무부하 소비는 비례하지 않을 수 있습니다."
+        },
+        {
+          "question": "제조사 L/h 모드는 부하에 따라 보간하나요?",
+          "answer": "입력 L/h에 시간만 곱합니다. 해당 부하율의 L/h를 사용자가 선정해야 하며 곡선 보간은 하지 않습니다."
+        },
+        {
+          "question": "계산량만큼 탱크를 마련하면 되나요?",
+          "answer": "유효 저장량·운전시간·보충 계획·사용 불가 잔량·현장 보관 조건을 별도로 검토해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-generator-start-vd",
+      "slug": "generator-start-vd",
+      "href": "/tools/facility/generator-start-vd",
+      "categoryId": "cat-generator",
+      "domain": "facility",
+      "name": "발전기 기동 전압강하",
+      "nameEn": "Generator motor starting VD",
+      "metaTitle": "발전기 기동 전압강하 계산기, 기동 kVA·Xpu",
+      "metaDescription": "발전기 정격 kVA·Xpu·모터 기동 kVA로 전압강하율을 근사합니다. 케이블 경로 전압강하와 구분하며 AVR·과도응답·기동방식의 상세 해석은 포함하지 않습니다.",
+      "description": "단순 리액턴스 모델로 모터 기동 시 발전기 전압강하율을 추정합니다.",
+      "longDescription": "AVR 응답을 무시합니다. 제조사 기동 곡선이 우선입니다.",
+      "formulaId": "formula-generator-start-vd",
+      "tags": [
+        "발전기",
+        "기동",
+        "전압강하"
+      ],
+      "synonyms": [
+        "generator voltage dip",
+        "기동 전압강하"
+      ],
+      "relatedToolIds": [
+        "tool-generator-sizing",
+        "tool-motor-starting"
+      ],
+      "relatedArticleIds": [
+        "art-generator-sizing"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "일반 전압강하 계산과 무엇이 다른가요?",
+          "answer": "이 도구는 발전기 내부 리액턴스와 기동 부하의 비를 봅니다. 케이블 길이·저항에 따른 경로 강하와 다릅니다."
+        },
+        {
+          "question": "모터 정격 kVA를 넣으면 되나요?",
+          "answer": "정상 운전 정격이 아니라 기동 순간의 피상전력이 필요합니다. 실제 기동방식과 제조사 자료로 확인하세요."
+        },
+        {
+          "question": "AVR과 소프트스타터 효과를 계산하나요?",
+          "answer": "시간에 따른 AVR·과도응답이나 방식별 기동 곡선은 계산하지 않습니다. 방식에 맞는 기동 kVA를 입력해야 합니다."
+        },
+        {
+          "question": "계산 결과가 허용치 이내면 기동 가능한가요?",
+          "answer": "가속 토크·시간·주파수 변동·제어전원 유지 등 추가 검토가 필요합니다. 허용치나 기동 성공을 판정하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-battery-capacity",
+      "slug": "battery-capacity",
+      "href": "/tools/facility/battery-capacity",
+      "categoryId": "cat-ups",
+      "domain": "facility",
+      "name": "배터리 용량(Ah) 산정",
+      "nameEn": "Battery Ah sizing",
+      "metaTitle": "배터리 Ah, 부하·DC V·시간·효율·DOD 수지",
+      "metaDescription": "부하 W·시간·효율·노화·DOD로 필요 Ah·kWh를 냅니다. 1200 W·48 V·2 h 예는 약 163.4 Ah·7.84 kWh. 방전곡선·런타임 보증 아님.",
+      "description": "부하, DC 전압, 시간, 효율·노화·DOD로 필요 Ah와 에너지를 계산합니다.",
+      "longDescription": "직렬 셀 수는 모듈 전압으로 참고합니다. 병렬 스트링은 모듈 Ah로 나누면 됩니다.",
+      "formulaId": "formula-battery-ah",
+      "tags": [
+        "배터리",
+        "Ah",
+        "백업"
+      ],
+      "synonyms": [
+        "battery sizing",
+        "축전지",
+        "Ah 계산"
+      ],
+      "relatedToolIds": [
+        "tool-ups-backup-time",
+        "tool-ups-capacity"
+      ],
+      "relatedArticleIds": [
+        "art-ups-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "15분은 어떻게 넣나요?",
+          "answer": "0.25 시간입니다. 2시간은 2입니다. 분 단위 칸은 없습니다."
+        },
+        {
+          "question": "계산된 Ah면 그 시간이 보장되나요?",
+          "answer": "아닙니다. 넣은 효율·노화·DOD로 나눈 에너지 수지입니다. 방전 전류에 따른 용량 감소는 없습니다."
+        },
+        {
+          "question": "DOD 0.5는 권장값인가요?",
+          "answer": "아닙니다. 저장 에너지 중 얼마를 쓰겠다는 입력입니다. 제조사 자료의 값을 넣으세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-equipment-load",
+      "slug": "equipment-load",
+      "href": "/tools/facility/equipment-load",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "설비 부하율·가동률",
+      "nameEn": "Equipment load factor",
+      "metaTitle": "설비 부하율·가동률 계산기, 평균 kW·운전시간",
+      "metaDescription": "명판 정격 대비 평균 kW의 설비 부하율과 기간 대비 운전시간의 가동률을 계산합니다. 수요율과 구분하고 실측 평균·운전기록의 기준을 맞춰 비교하세요.",
+      "description": "정격 대비 평균 전력과 운전시간 비율을 계산합니다.",
+      "longDescription": "향후 설비별 이력 저장을 염두에 둔 단순 지표입니다.",
+      "formulaId": "formula-equipment-load",
+      "tags": [
+        "부하율",
+        "가동률"
+      ],
+      "synonyms": [
+        "utilization",
+        "설비 가동률",
+        "부하율"
+      ],
+      "relatedToolIds": [
+        "tool-monthly-energy",
+        "tool-duty-cycle",
+        "tool-transformer-load"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-load",
+        "art-demand-vs-load-factor"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "부하율과 가동률은 같은가요?",
+          "answer": "이 도구의 설비 부하율은 평균 kW/정격 kW, 가동률은 운전시간/기간시간입니다. 전력 크기와 시간의 비율을 나누어 봅니다."
+        },
+        {
+          "question": "수요율도 계산하나요?",
+          "answer": "수요율은 최대수요전력/설비용량으로 구분합니다. 최대수요를 입력받지 않으므로 여기서는 계산하지 않습니다."
+        },
+        {
+          "question": "명판 축출력과 계측 입력 kW를 비교해도 되나요?",
+          "answer": "동일한 전력 기준으로 맞춰야 합니다. 모터 축출력과 전기 입력을 효율 검토 없이 직접 비교하면 해석이 왜곡됩니다."
+        },
+        {
+          "question": "평균값은 어떻게 준비하나요?",
+          "answer": "운전 중 평균인지 전체 기간 평균인지 기록하고 같은 정의로 비교하세요. 전력계 추세와 운전시간 기록을 함께 확인합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-energy-intensity",
+      "slug": "energy-intensity",
+      "href": "/tools/facility/energy-intensity",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "전력사용 원단위",
+      "nameEn": "Energy intensity",
+      "metaTitle": "전력 원단위, kWh÷면적·생산량으로 EMS 원단위",
+      "metaDescription": "검침 kWh와 활동량(면적·생산·인시 등)으로 원단위를 냅니다. 12000 kWh·3000 m²이면 4.00 kWh/m². 분모 정의가 같아야 전년 비교·법정 원단위 판정이 아닙니다.",
+      "description": "kWh를 면적·생산량 등 활동량으로 나눈 원단위를 계산합니다.",
+      "longDescription": "분모 정의가 같아야 전년 비교가 의미가 있습니다.",
+      "formulaId": "formula-energy-intensity",
+      "tags": [
+        "원단위",
+        "원단위",
+        "EMS"
+      ],
+      "synonyms": [
+        "energy intensity",
+        "원단위",
+        "전력원단위"
+      ],
+      "relatedToolIds": [
+        "tool-monthly-energy",
+        "tool-yoy-energy"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "한전·법정 원단위와 같나요?",
+          "answer": "아닙니다. 사용자가 넣은 분모로 kWh를 나눈 값입니다. 한전 EMS 원단위 정의·에너지이용합리화 기준 적합 판정이 아닙니다."
+        },
+        {
+          "question": "분모 단위는 어떻게 맞추나요?",
+          "answer": "활동량 단위는 결과의 단위 이름에만 반영됩니다. m²·천개·인시 등 정의를 문서에 남기고 비교할 때 같은 정의만 쓰세요."
+        },
+        {
+          "question": "전년 대비는 여기서 하나요?",
+          "answer": "원단위 추이는 kWh·분모를 각각 기록해 재계산하세요. 절대 kWh 증감은 yoy-energy 도구를 쓰세요."
+        },
+        {
+          "question": "kWh가 0이면?",
+          "answer": "분모가 양수면 원단위 0이 나옵니다. 가동이 없었는지 검침 기간·계량 경계를 확인하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-energy-cost",
+      "slug": "energy-cost",
+      "href": "/tools/facility/energy-cost",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "사용량 기반 단순 에너지 비용 추정",
+      "nameEn": "Usage-based energy cost estimate",
+      "metaTitle": "에너지 비용 계산기, kWh·사용자 단가로 추정",
+      "metaDescription": "검침 kWh와 사용자 단가로 비용을 추정하고 선택 입력한 kW 기본요금분을 더합니다. 계약종별·시간대·세금은 자동 반영하지 않으며 한전 실제 청구금액을 보증하지 않습니다.",
+      "description": "검침 kWh 또는 운전전력×시간으로 사용량 기반 비용을 추정합니다. 한전 청구 예측이 아닙니다.",
+      "longDescription": "한전 요금표·기본 단가를 내장하지 않습니다. 단가는 사용자가 넣습니다. 계약종별·시간대별 요금과 kWh 곱셈을 구분하세요.",
+      "formulaId": "formula-energy-cost",
+      "tags": [
+        "에너지 비용",
+        "단가"
+      ],
+      "synonyms": [
+        "electric bill",
+        "전기요금",
+        "요금 추정",
+        "operating cost",
+        "운전비"
+      ],
+      "relatedToolIds": [
+        "tool-monthly-energy",
+        "tool-retrofit-compare",
+        "tool-duty-cycle"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "kWh와 kW는 요금에서 어떻게 쓰이나요?",
+          "answer": "kWh는 사용 에너지로 전력량 단가와 곱합니다. 선택 입력 kW는 사용자 기본단가와 곱하며 실제 청구 수요 산정 규칙은 구현하지 않습니다."
+        },
+        {
+          "question": "기본요금도 포함하나요?",
+          "answer": "수요 kW와 원/kW를 직접 넣으면 단순 곱을 더합니다. 계약전력·요금적용전력 결정이나 계약종별 표를 자동 적용하지 않습니다."
+        },
+        {
+          "question": "시간대별·계절별 요금을 계산하나요?",
+          "answer": "단일 사용자 단가로 계산합니다. 시간대·계절 요금표와 연료비 조정·역률·세금 등은 자동 반영하지 않습니다."
+        },
+        {
+          "question": "결과가 실제 청구금액인가요?",
+          "answer": "사용량과 가정 단가에 따른 비교용 비용입니다. 실제 청구금액을 예측·보증하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-pm-interval",
+      "slug": "pm-interval",
+      "href": "/tools/facility/pm-interval",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "예방정비 주기",
+      "nameEn": "PM interval",
+      "metaTitle": "예방정비 주기, 누적 운전h·PM 주기로 잔여 시간",
+      "metaDescription": "제조사·사내 PM 주기(h)와 누적 운전시간으로 다음 정비까지 남은 시간을 냅니다. 2300 h·주기 500 h면 약 200 h. 법정 검사·달력 점검 대체가 아닙니다.",
+      "description": "누적 운전시간과 주기로 다음 정비까지 남은 시간을 계산합니다.",
+      "longDescription": "법정 검사 주기와 다를 수 있습니다. 설비 이력 저장은 이후 계정 기능에서 확장할 수 있습니다.",
+      "formulaId": "formula-pm",
+      "tags": [
+        "PM",
+        "정비",
+        "주기"
+      ],
+      "synonyms": [
+        "preventive maintenance",
+        "점검주기",
+        "정비주기"
+      ],
+      "relatedToolIds": [
+        "tool-equipment-load",
+        "tool-generator-load"
+      ],
+      "relatedArticleIds": [
+        "art-ups-vs-generator"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "법정 전기·소방 점검 주기와 같나요?",
+          "answer": "아닙니다. 운전시간 mod 주기로 잔여 h만 냅니다. 월력·법정 주기는 별도 일정입니다."
+        },
+        {
+          "question": "주기 도래는 어떻게 표시되나요?",
+          "answer": "누적이 주기의 정수 배면 다음까지 0 h·주기 도래로 표시합니다."
+        },
+        {
+          "question": "누적시간은 어디서 가져오나요?",
+          "answer": "HMI 런타임·운영일지·EMS 등 신뢰할 출처를 직접 넣습니다. 기동 횟수만 세는 값과 혼동하지 마세요."
+        },
+        {
+          "question": "설비 이력은 저장되나요?",
+          "answer": "하지 않습니다. 정비 후 리셋·이력은 사내 CMMS에 기록하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-yoy-energy",
+      "slug": "yoy-energy",
+      "href": "/tools/facility/yoy-energy",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "전년 동월 전력 비교",
+      "nameEn": "Year-over-year energy",
+      "metaTitle": "전년 동월 전력 비교, kWh·Peak 증감 %",
+      "metaDescription": "올해·전년 동월 kWh 차이와 전년 대비 %를 냅니다. 12000·10000 kWh면 +20%. 전년 0이면 % 정의 불가. 일수·생산 보정·한전 요금 아님.",
+      "description": "올해와 전년 같은 달의 kWh·최대수요를 비교합니다.",
+      "longDescription": "일수가 다르면 월간 비교 도구의 일수 보정을 함께 쓰세요.",
+      "formulaId": "formula-yoy",
+      "tags": [
+        "전년동월",
+        "비교",
+        "Peak"
+      ],
+      "synonyms": [
+        "year over year",
+        "전년 동월",
+        "최대수요",
+        "peak demand"
+      ],
+      "relatedToolIds": [
+        "tool-monthly-energy",
+        "tool-energy-intensity"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "전년 동월 kWh만 비교하나요?",
+          "answer": "네. 동일 달 검침 kWh 차이와 %를 냅니다. 월 일수가 다르면 monthly-energy 일수 보정을 검토하세요."
+        },
+        {
+          "question": "전년 사용량이 0이면?",
+          "answer": "%는 정의하지 않으며 해석에서 안내합니다. 절대 차이 kWh만 참고하세요."
+        },
+        {
+          "question": "Peak Demand는 요금 수요인가요?",
+          "answer": "아닙니다. 사용자가 넣은 최대수요 kW 차이만 표시합니다. 계약전력·요금적용전력을 결정하지 않습니다."
+        },
+        {
+          "question": "감소면 효율 개선인가요?",
+          "answer": "단순 증감입니다. 생산량·날씨·가동 변경과 원단위는 energy-intensity 등으로 따로 봅니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-load-schedule",
+      "slug": "load-schedule",
+      "href": "/tools/schedules/load",
+      "categoryId": "cat-schedule",
+      "domain": "electrical",
+      "name": "부하 스케줄 작성",
+      "nameEn": "Load schedule builder",
+      "pageHeading": "부하 스케줄 작성",
+      "metaTitle": "부하 스케줄 작성, 연결·수요 kW·kVA 집계",
+      "metaDescription": "행 단위 수용률·동시사용률로 연결·수요 부하를 집계합니다. 2×15 kW 모터 행 수요는 약 26.09 kW·46.63 A(380 V 3상). CSV·localStorage 저장. 케이블·차단기 자동 선정은 없습니다.",
+      "description": "부하를 행 단위로 더해 연결부하·수요·kVA·전류를 집계하고 CSV로 내보냅니다.",
+      "longDescription": "행 단위 연결과 수요, 분류·Panel 합계, 상불평형을 계산합니다. 케이블·차단기는 확정하지 않고 검토 계산기로 넘깁니다. 로그인 없이 이 브라우저에 저장됩니다.",
+      "formulaId": "formula-load-schedule",
+      "tags": [
+        "스케줄",
+        "부하표",
+        "CSV"
+      ],
+      "synonyms": [
+        "load schedule",
+        "부하목록",
+        "패널 부하",
+        "MCC"
+      ],
+      "relatedToolIds": [
+        "tool-panel-schedule",
+        "tool-transformer-load",
+        "tool-transformer-sizing",
+        "tool-generator-sizing",
+        "tool-field-compare",
+        "tool-phase-unbalance"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "자동 케이블·차단기 선정도 하나요?",
+          "answer": "하지 않습니다. 스케줄 합계만 제공하며 케이블·차단기 계산기는 별도입니다."
+        },
+        {
+          "question": "데이터는 어디에 저장되나요?",
+          "answer": "로그인 없이 이 브라우저의 저장소에 저장됩니다. 다른 PC와 동기화되지 않습니다."
+        },
+        {
+          "question": "수용률과 동시사용률의 차이는?",
+          "answer": "수용률은 부하 종류별 사용 비율, 동시사용률은 동시에 겹치는 정도입니다. 둘 다 0~1을 사용자가 넣습니다."
+        },
+        {
+          "question": "연결부하와 수요부하란?",
+          "answer": "연결부하는 수량×단위 kW, 수요부하는 연결부하/효율×수용률×동시사용률입니다. 수요 kVA는 kW/PF로 구합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-cable-schedule",
+      "slug": "cable-schedule",
+      "href": "/tools/schedules/cable",
+      "categoryId": "cat-schedule",
+      "domain": "electrical",
+      "name": "케이블 스케줄",
+      "nameEn": "Cable schedule",
+      "metaTitle": "케이블 스케줄, 태그·전류·CSV 목록",
+      "metaDescription": "케이블 태그·From-To·전류·규격 칸을 CSV로 관리합니다. Load에서 46.63 A 모터 회로 등을 넘겨 굵기·ΔV 검토만 handoff. 자동 선정 없음.",
+      "description": "케이블 태그·경로·규격 목록을 관리하고 CSV 내보내기/가져오기를 지원합니다.",
+      "longDescription": "자동 선정과 분리된 목록 도구입니다.",
+      "formulaId": "formula-cable-schedule",
+      "tags": [
+        "케이블 스케줄",
+        "CSV"
+      ],
+      "synonyms": [
+        "cable schedule",
+        "케이블 리스트",
+        "cable list"
+      ],
+      "relatedToolIds": [
+        "tool-cable-sizing",
+        "tool-load-schedule"
+      ],
+      "relatedArticleIds": [
+        "art-cable-sizing"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "케이블 굵기를 자동으로 정하나요?",
+          "answer": "하지 않습니다. 전류만 케이블·전압강하·차단기 계산기로 넘깁니다."
+        },
+        {
+          "question": "CSV 형식은?",
+          "answer": "첫 행 헤더 CSV입니다. tag·current·voltage 등 내보낸 파일을 다시 넣을 수 있습니다."
+        },
+        {
+          "question": "Load 스케줄과 연동되나요?",
+          "answer": "부하 스케줄에서 케이블 목록을 만들 수 있습니다. 두 목록은 따로 저장됩니다."
+        },
+        {
+          "question": "ΔV%는 누가 계산하나요?",
+          "answer": "이 목록은 메모 칸입니다. 전압강하 계산기에서 r·L로 검증하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-panel-schedule",
+      "slug": "panel-schedule",
+      "href": "/tools/schedules/panel",
+      "categoryId": "cat-schedule",
+      "domain": "electrical",
+      "name": "반·MCC 스케줄",
+      "nameEn": "Panel MCC schedule",
+      "metaTitle": "반·MCC 스케줄, R/S/T 전류·상 불평형",
+      "metaDescription": "회로별 R/S/T 전류로 상 불평형 %를 봅니다. R20·S20·T40 A면 약 50.0%. Load에서 회로 생성. KEC 한도·차단기 자동 선정 없음.",
+      "description": "회로별 R/S/T 부하를 모아 상 불평형률을 계산합니다.",
+      "longDescription": "L1/L2/L3 표기도 R/S/T와 같이 취급합니다.",
+      "formulaId": "formula-panel-schedule",
+      "tags": [
+        "분전반",
+        "MCC",
+        "불평형"
+      ],
+      "synonyms": [
+        "panel schedule",
+        "MCC schedule",
+        "상불평형",
+        "phase imbalance"
+      ],
+      "relatedToolIds": [
+        "tool-load-schedule",
+        "tool-breaker-current"
+      ],
+      "relatedArticleIds": [
+        "art-cable-sizing"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "RST 3상 회로는 어떻게 합산되나요?",
+          "answer": "RST는 R·S·T 각각에 동일 전류를 더합니다. 단상은 한 상에만 더합니다."
+        },
+        {
+          "question": "불평형 %가 IEC VUF인가요?",
+          "answer": "아닙니다. 상 전류 합의 평균편차 %입니다."
+        },
+        {
+          "question": "Load와 다른 점은?",
+          "answer": "Load는 kW 집계·수용률입니다. Panel은 회로 배치·불평형이 중심입니다."
+        },
+        {
+          "question": "차단기·케이블 칸은?",
+          "answer": "검토 메모입니다. 검토 계산기로 전류만 전달합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-load-flow",
+      "slug": "load-flow",
+      "href": "/tools/electrical/load-flow",
+      "categoryId": "cat-power-system",
+      "domain": "electrical",
+      "name": "방사형 조류 계산",
+      "nameEn": "Radial load flow",
+      "metaTitle": "방사형 조류 계산기, 모선 전압·전류·손실",
+      "metaDescription": "소스 하나인 방사형 계통의 kW·kvar·선로 R/X로 전압·전류·손실을 DistFlow 근사합니다. 실제 계통 해석과 차이가 있으며 보호협조·KEC 적합 판정은 제공하지 않습니다.",
+      "description": "버스 부하와 선로 R,X로 모선 전압과 손실을 근사합니다. 방사형만 지원합니다.",
+      "longDescription": "DistFlow 근사입니다. 루프·메쉬는 풀지 않습니다.",
+      "formulaId": "formula-load-flow",
+      "tags": [
+        "조류",
+        "load flow",
+        "배전"
+      ],
+      "synonyms": [
+        "load flow",
+        "power flow",
+        "조류계산",
+        "방사형"
+      ],
+      "relatedToolIds": [
+        "tool-voltage-drop",
+        "tool-short-circuit"
+      ],
+      "relatedArticleIds": [
+        "art-short-circuit"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "환상·메쉬 계통도 계산하나요?",
+          "answer": "소스 하나의 연결된 방사형 계통만 지원합니다. 루프·메쉬와 다중 전원은 지원하지 않습니다."
+        },
+        {
+          "question": "전압·전류는 무엇을 뜻하나요?",
+          "answer": "전압은 기준 전압 대비 모선 전압 비율, 전류는 하위 부하 P/Q 합과 송전단 전압으로 구한 선로 전류 근사입니다."
+        },
+        {
+          "question": "손실을 실제 3상 손실로 써도 되나요?",
+          "answer": "상별 저항 R과 반올림 전 선전류 I로 3I²R/1000 kW를 계산한 3상 전체 유효전력 손실 근사입니다. I²R은 한 상 도체의 손실입니다. 기본 50 kW/20 kvar 예제의 3상 손실은 1.607 kW입니다. 손실의 상위 부하 되먹임과 반복 수렴은 없으며, 전압 50% 하한은 물리적 해를 보장하지 않습니다."
+        },
+        {
+          "question": "KEC 적합이나 보호협조를 판정하나요?",
+          "answer": "전압·전류·손실 참고만 제공합니다. 단락전류·차단기 동작·보호협조·KEC 적합 판정은 별도 검토입니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-arc-flash",
+      "slug": "arc-flash",
+      "href": "/tools/advanced/arc-flash",
+      "categoryId": "cat-advanced",
+      "domain": "electrical",
+      "name": "아크플래시 점검 목록",
+      "nameEn": "Arc flash review checklist",
+      "pageHeading": "아크플래시 점검 목록",
+      "metaTitle": "아크플래시 점검 목록, IEEE 1584 계산기 아님",
+      "metaDescription": "아크플래시 검토 전 자료 체크리스트입니다. Incident Energy·ARC 경계·PPE 등급을 계산하지 않습니다. NFPA 70E·IEEE 1584 전문 평가가 필요합니다.",
+      "description": "점검 목록입니다. 입사에너지와 접근 한계는 계산하지 않습니다.",
+      "longDescription": "IEEE 1584 계산기가 아닙니다. 관련 표준은 IEEE 1584 / IEEE 1584.2 자료 수집 안내입니다. 임의의 Incident Energy를 내지 않습니다.",
+      "formulaId": "formula-arc-flash",
+      "tags": [
+        "아크플래시",
+        "IEEE 1584",
+        "PPE"
+      ],
+      "synonyms": [
+        "arc flash",
+        "incident energy",
+        "아크 플래시"
+      ],
+      "relatedToolIds": [
+        "tool-short-circuit"
+      ],
+      "relatedArticleIds": [
+        "art-short-circuit"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "Incident Energy(cal/cm²)가 나오나요?",
+          "answer": "나오지 않습니다. IEEE 1584 전체 모델·NFPA 70E PPE 등급 산출을 구현하지 않았습니다."
+        },
+        {
+          "question": "3상 단락 계산기와 같은가요?",
+          "answer": "다릅니다. 단락 계산기는 Ik″ 근사만 합니다. 1584 아크 전류·입사에너지 입력으로 쓰지 마세요."
+        },
+        {
+          "question": "PPE 등급을 고르나요?",
+          "answer": "아닙니다. 사업장 안전 절차와 전문 아크플래시 분석 후 정합니다."
+        },
+        {
+          "question": "IEEE 1584.2는 어디까지 보나요?",
+          "answer": "전극 구성·갭 등 수집 항목 안내만 합니다. 표준 계산기·준수 판정이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-lightning",
+      "slug": "lightning-risk",
+      "href": "/tools/advanced/lightning-risk",
+      "categoryId": "cat-advanced",
+      "domain": "electrical",
+      "name": "낙뢰보호 점검 목록",
+      "nameEn": "Lightning protection checklist",
+      "pageHeading": "낙뢰보호 점검 목록",
+      "metaTitle": "낙뢰보호 점검 목록, LPS·위험점수 계산기 아님",
+      "metaDescription": "IEC 62305 검토 전 체크리스트입니다. 위험지수·LPS 등급·roll sphere를 계산하지 않습니다. SPD는 spd-helper로 연계.",
+      "description": "점검 목록입니다. 위험점수와 LPS 등급은 계산하지 않습니다.",
+      "longDescription": "관련 표준: IEC 62305. 불완전한 위험 점수를 설계 판정처럼 제공하지 않습니다.",
+      "formulaId": "formula-lightning",
+      "tags": [
+        "낙뢰",
+        "LPS"
+      ],
+      "synonyms": [
+        "lightning",
+        "낙뢰 위험",
+        "피뢰"
+      ],
+      "relatedToolIds": [
+        "tool-spd-helper",
+        "tool-grounding-rod"
+      ],
+      "relatedArticleIds": [
+        "art-spd"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "위험 등급이나 LPS Level이 나오나요?",
+          "answer": "나오지 않습니다. 확인할 항목 목록만 제공합니다."
+        },
+        {
+          "question": "IEC 62305 전체 위험평가인가요?",
+          "answer": "아닙니다. 자료 수집·역할 안내입니다."
+        },
+        {
+          "question": "SPD는 여기서 선정하나요?",
+          "answer": "Type·Uc·위치 체크는 SPD 점검 도우미를 씁니다. In 자동 선정 없습니다."
+        },
+        {
+          "question": "접지저항 목표를 판정하나요?",
+          "answer": "하지 않습니다. 접지봉·토양 계산기는 근사만 제공합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-sld",
+      "slug": "sld",
+      "href": "/tools/advanced/sld",
+      "categoryId": "cat-schedule",
+      "domain": "electrical",
+      "name": "단선도 초안 (구조)",
+      "nameEn": "SLD data structure",
+      "metaTitle": "단선도 초안, SLD 노드·엣지·계산기 링크",
+      "metaDescription": "수전·변압기·모선·발전기를 노드·엣지로 localStorage 저장하고 각 노드를 Ampory 계산기 URL에 연결합니다. CAD·KEC 자동 검토·조류 계산 없음.",
+      "description": "유틸리티·변압기·발전기·모선 등을 노드·엣지로 저장할 수 있는 초안입니다. 캔버스는 후순위입니다.",
+      "longDescription": "각 장비를 기존 계산기 URL과 연결할 수 있게 데이터만 준비합니다.",
+      "formulaId": "formula-sld",
+      "tags": [
+        "SLD",
+        "단선도"
+      ],
+      "synonyms": [
+        "single line diagram",
+        "단선결선도",
+        "SLD"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-sizing",
+        "tool-cable-sizing",
+        "tool-motor-current"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-sizing"
+      ],
+      "complexity": "advanced",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "단선결선도를 자동으로 그리나요?",
+          "answer": "지원하지 않습니다. 설비와 연결 관계 목록, 관련 계산기 주소만 저장합니다. 캔버스에서 직접 편집하는 기능은 제공하지 않습니다."
+        },
+        {
+          "question": "KEC·IEC 심사를 하나요?",
+          "answer": "하지 않습니다. 보호협조·단락·케이블 선정은 각 전기 계산기에서 따로 합니다."
+        },
+        {
+          "question": "데이터는 어디에 있나요?",
+          "answer": "브라우저 저장소입니다. 백업·다른 PC 동기화는 없습니다."
+        },
+        {
+          "question": "엣지에 케이블 길이를 넣으면?",
+          "answer": "저장만 합니다. 전압강하·ΔV는 cable-sizing 등에서 계산하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-field-compare",
+      "slug": "field-compare",
+      "href": "/tools/facility/field-compare",
+      "categoryId": "cat-field-verify",
+      "domain": "facility",
+      "name": "설계값 vs 실측값",
+      "nameEn": "Design versus measured",
+      "pageHeading": "설계값 vs 실측값",
+      "metaTitle": "설계값 vs 실측 비교, 사용자 허용 공차",
+      "metaDescription": "설계값과 실측의 편차·%와 사용자가 넣은 ±공차 범위 안·밖을 봅니다. 100 대비 94·±5%면 94%·범위 밖. 시험 합격 판정이 아닙니다.",
+      "description": "설계값과 현장 실측의 편차·허용구간을 사용자가 넣은 공차로 비교합니다.",
+      "longDescription": "허용오차는 시방서나 제조사 값을 직접 넣습니다. Ampory가 공차를 정하거나 시험 합격을 판단하지 않습니다.",
+      "formulaId": "formula-field-compare",
+      "tags": [
+        "현장 측정",
+        "성능 검증",
+        "편차"
+      ],
+      "synonyms": [
+        "percent of design",
+        "실측 비교",
+        "허용오차",
+        "field verification"
+      ],
+      "relatedToolIds": [
+        "tool-phase-unbalance",
+        "tool-transformer-load",
+        "tool-sensor-calibration"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-load"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "몇 %면 합격인가요?",
+          "answer": "Ampory가 정하지 않습니다. 시방·제조사 공차를 상대% 또는 절대값으로 넣고 범위 안·밖만 봅니다."
+        },
+        {
+          "question": "범위 밖이면 불합격인가요?",
+          "answer": "산술 비교일 뿐입니다. 재측정·조건 확인·시험 성적서는 별도입니다."
+        },
+        {
+          "question": "절대 공차와 상대 공차 차이는?",
+          "answer": "상대는 설계값의 ±%, 절대는 ±같은 단위(예: ±7 A)입니다. 모드를 바꿔 입력합니다."
+        },
+        {
+          "question": "설계값 0이면?",
+          "answer": "% 편차를 정의하지 않습니다. 절대 편차와 허용 구간만 볼 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-phase-unbalance",
+      "slug": "phase-unbalance",
+      "href": "/tools/facility/phase-unbalance",
+      "categoryId": "cat-field-verify",
+      "domain": "facility",
+      "name": "3상 전압·전류 불평형",
+      "nameEn": "Line voltage average-deviation unbalance",
+      "metaTitle": "3상 불평형, 선간전압 평균편차·상전류 %",
+      "metaDescription": "Vab/Vbc/Vca 평균편차 전압 불평형%를 냅니다. 376·389·371 V면 약 2.73%. 상전류 선택 시 편차율 별도. IEC VUF·합격 한도 없음.",
+      "description": "선간전압 Vab/Vbc/Vca로 평균편차 방식 전압 불평형을 계산합니다. 위상각이 있으면 IEC 대칭분 VUF도 계산합니다.",
+      "longDescription": "기본은 선간 RMS 평균편차 방식입니다. IEC 대칭분 VUF는 상전압 크기와 위상각이 있을 때만 계산하며, RMS 세 값에 ±120°를 붙여 만들지 않습니다. 합격 한도는 없습니다.",
+      "formulaId": "formula-phase-unbalance",
+      "tags": [
+        "현장 측정",
+        "불평형",
+        "전력 모니터링"
+      ],
+      "synonyms": [
+        "voltage unbalance",
+        "전류 불평형",
+        "L1 L2 L3",
+        "phase imbalance"
+      ],
+      "relatedToolIds": [
+        "tool-transformer-load",
+        "tool-field-compare",
+        "tool-panel-schedule"
+      ],
+      "relatedArticleIds": [
+        "art-phase-unbalance-neutral",
+        "art-single-vs-three"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "2%면 문제인가요?",
+          "answer": "이 계산기는 문제 여부를 정하지 않습니다. 나온 %는 선간전압 평균편차이며, 적용 문서는 따로 봅니다."
+        },
+        {
+          "question": "이 %가 IEC 불평형률인가요?",
+          "answer": "아닙니다. 선간 RMS의 평균편차입니다. 대칭분 VUF는 위상까지 있어야 하고, 선간 세 값만으로 만들지 않습니다."
+        },
+        {
+          "question": "상전류 편차율이 중성선 전류인가요?",
+          "answer": "아닙니다. 평균 전류에서 가장 벗어난 비율입니다. 중성선 전류는 위상까지 합쳐야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-generator-load-test",
+      "slug": "generator-load-test",
+      "href": "/tools/facility/generator-load-test",
+      "categoryId": "cat-generator",
+      "domain": "facility",
+      "name": "발전기 로드테스트",
+      "nameEn": "Generator load test",
+      "metaTitle": "발전기 로드테스트, 380V·420A→kVA·kW 정리",
+      "metaDescription": "측정 선간전압·전류로 3상 kVA를 구합니다. 380V·420A·PF0.8이면 약 276.44 kVA·221.15 kW. PF 없으면 kVA만. 법정 시험 대체 아님.",
+      "description": "측정 선간전압·선전류로 실측 kVA를 정리합니다. PF를 넣으면 kW도 계산합니다.",
+      "longDescription": "용량 산정과 목적이 다릅니다. PF를 자동으로 가정하지 않습니다. 25~100%는 선택 예시 점이며 법정 단계가 아닙니다.",
+      "formulaId": "formula-generator-load-test",
+      "tags": [
+        "성능 검증",
+        "로드테스트",
+        "발전기"
+      ],
+      "synonyms": [
+        "load bank",
+        "발전기 시험",
+        "load test"
+      ],
+      "relatedToolIds": [
+        "tool-generator-sizing",
+        "tool-generator-load",
+        "tool-field-compare"
+      ],
+      "relatedArticleIds": [
+        "art-ups-vs-generator"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "25/50/75/100% 시험이 필수인가요?",
+          "answer": "아닙니다. 선택 입력 예시입니다. 법정 절차를 대체하지 않습니다."
+        },
+        {
+          "question": "역률을 모르면?",
+          "answer": "kVA·정격%만 표시하고 kW·kWh는 만들지 않습니다."
+        },
+        {
+          "question": "발전기 용량 계산기와 다른 점은?",
+          "answer": "용량 산정은 부하 합산·여유입니다. 여기는 현장 계측 정리입니다."
+        },
+        {
+          "question": "단상 발전기도 되나요?",
+          "answer": "phase를 단상으로 두면 I×V/1000 식으로 처리합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-duty-cycle",
+      "slug": "duty-cycle",
+      "href": "/tools/facility/duty-cycle",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "설비 가동률 (Runtime)",
+      "nameEn": "Equipment runtime ratio",
+      "metaTitle": "설비 가동률, ON 시간·기동횟수로 Runtime %",
+      "metaDescription": "관찰기간 대비 ON 시간으로 가동률을 냅니다. 24h 중 8h ON·12회 기동이면 약 33.3%·0.5회/h. IEC 모터 Duty Type 아님.",
+      "description": "관찰기간의 ON 시간과 기동횟수로 가동률, 시간당 기동, 평균 ON/OFF를 계산합니다.",
+      "longDescription": "IEC 60034 S1~S10 모터 Duty Type과 다른 운영시간 지표입니다. 기종별 허용 기동횟수는 명판을 확인하세요.",
+      "formulaId": "formula-duty-cycle",
+      "tags": [
+        "설비 운전",
+        "Runtime",
+        "Duty"
+      ],
+      "synonyms": [
+        "가동시간",
+        "기동횟수",
+        "starts per hour",
+        "사이클"
+      ],
+      "relatedToolIds": [
+        "tool-equipment-load",
+        "tool-pm-interval",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-load"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "IEC S4 Duty와 같나요?",
+          "answer": "아닙니다. 단순 ON/기간 비율과 기동 빈도만 냅니다."
+        },
+        {
+          "question": "운전시간과 정지시간의 합이 관찰기간과 다르면 어떻게 표시하나요?",
+          "answer": "정지시간을 직접 넣고 운전·정지 합계가 관찰기간과 다르면 운전·정지 합계 기준의 비율을 추가로 표시합니다."
+        },
+        {
+          "question": "부하율과 다른 점은?",
+          "answer": "가동률은 시간 비율, equipment-load는 kW/정격kW입니다."
+        },
+        {
+          "question": "어떤 설비에 쓰나요?",
+          "answer": "펌프·AHU·컴프레서 등 주기 운전 설비 운영 검토에 씁니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-sensor-calibration",
+      "slug": "sensor-calibration",
+      "href": "/tools/facility/sensor-calibration",
+      "categoryId": "cat-field-verify",
+      "domain": "facility",
+      "name": "센서·계측기 비교",
+      "nameEn": "Sensor comparison",
+      "metaTitle": "센서 교정 비교, Error·%Span·최대 절대오차",
+      "metaDescription": "표시값·기준값 여러 점에서 Error, Correction, % of Reading·Span을 냅니다. 0~100 스팬 5점 예에서 최대 절대오차 0.8. 공인교정·KOLAS 성적 대체 아님.",
+      "description": "표시값과 Reference의 Error, Correction, % of reading, % of span을 계산합니다.",
+      "longDescription": "0~100% 점을 넣을 수 있습니다. 교정 인증이나 국가교정 성적을 대체하지 않습니다.",
+      "formulaId": "formula-sensor-cal",
+      "tags": [
+        "계측기 / 센서",
+        "현장 측정"
+      ],
+      "synonyms": [
+        "sensor calibration",
+        "센서 교정",
+        "계측기 오차"
+      ],
+      "relatedToolIds": [
+        "tool-field-compare",
+        "tool-trend-analysis"
+      ],
+      "relatedArticleIds": [
+        "art-transformer-load"
+      ],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "교정 성적서를 대체하나요?",
+          "answer": "안 됩니다. 표시−기준 산술과 최대 절대오차 요약만 제공합니다."
+        },
+        {
+          "question": "합격 여부는 누가 정하나요?",
+          "answer": "사용자 허용오차·시방입니다. Ampory는 UAL/LAL 판정을 하지 않습니다."
+        },
+        {
+          "question": "기준값 0이면 % of Reading은?",
+          "answer": "정의하지 않습니다. % of Span으로 저점 드리프트를 봅니다."
+        },
+        {
+          "question": "몇 점까지 넣나요?",
+          "answer": "최대 5점( ind1~5 / ref1~5 ). 한 점 이상이면 계산합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-trend-analysis",
+      "slug": "trend-analysis",
+      "href": "/tools/facility/trend-analysis",
+      "categoryId": "cat-field-verify",
+      "domain": "facility",
+      "name": "Trend 기초 분석",
+      "nameEn": "Trend statistics",
+      "metaTitle": "Trend 기초 분석, CSV·평균·표준편차·변화율",
+      "metaDescription": "값·시각 CSV로 평균·min·max·표본표준편차·첫→끝 변화율을 냅니다. 10·12·14이면 평균 12·s=2·+40%. BAS 이상탐지·관리도 대체 아님.",
+      "description": "측정값 목록 또는 CSV로 평균·최대·표준편차·변화율을 봅니다.",
+      "longDescription": "BAS/BMS 대체가 아닙니다. 간단한 선 그래프와 기초 통계만 제공합니다.",
+      "formulaId": "formula-trend",
+      "tags": [
+        "전력 모니터링",
+        "Trend",
+        "CSV"
+      ],
+      "synonyms": [
+        "trend log",
+        "표준편차",
+        "trend analysis",
+        "계측 추이"
+      ],
+      "relatedToolIds": [
+        "tool-duty-cycle",
+        "tool-field-compare",
+        "tool-monthly-energy"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "BAS·이상탐지를 대체하나요?",
+          "answer": "아닙니다. 표본표준편차(n−1)와 첫→끝 % 변화 등 기초 통계만 냅니다."
+        },
+        {
+          "question": "CSV 형식은?",
+          "answer": "한 줄에 값만, 또는 시각,값. 헤더에 value·값이 있으면 스킵합니다."
+        },
+        {
+          "question": "시각 열이 있으면?",
+          "answer": "관찰기간(h)과 /h 평균 변화율(ROC)을 추가합니다."
+        },
+        {
+          "question": "첫 값이 0이면 변화율은?",
+          "answer": "정의하지 않습니다. 절대 최솟값·최댓값·표준편차만 참고하세요."
+        }
+      ]
+    },
+    {
+      "id": "tool-retrofit-compare",
+      "slug": "retrofit-compare",
+      "href": "/tools/facility/retrofit-compare",
+      "categoryId": "cat-facility-ops",
+      "domain": "facility",
+      "name": "개선 전후 에너지 비교",
+      "nameEn": "Baseline versus proposed energy",
+      "metaTitle": "개선 전후 에너지, 절감 kWh·Payback",
+      "metaDescription": "개선 전후 kW·연간 운전h로 절감 kWh를 냅니다. 18→11kW·4000h면 28000kWh. 투자비·단가 넣으면 Simple Payback. NPV·한전 요금 없음.",
+      "description": "기존·개선 전력과 운전시간으로 절감 kW·kWh와 Simple Payback을 계산합니다.",
+      "longDescription": "NPV/IRR은 없습니다. 단가는 사용자가 넣습니다. 한전 요금 계산기가 아닙니다.",
+      "formulaId": "formula-retrofit",
+      "tags": [
+        "에너지 분석",
+        "절감",
+        "Payback"
+      ],
+      "synonyms": [
+        "payback",
+        "개선 효과",
+        "operating cost comparison"
+      ],
+      "relatedToolIds": [
+        "tool-energy-cost",
+        "tool-monthly-energy",
+        "tool-duty-cycle"
+      ],
+      "relatedArticleIds": [
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-08-29",
+      "faqs": [
+        {
+          "question": "투자비를 모르면?",
+          "answer": "비우면 kW·kWh·% 절감만 표시하고 Payback은 숨깁니다."
+        },
+        {
+          "question": "한전 요금표를 쓰나요?",
+          "answer": "단일 사용자 단가만 곱합니다. 계약종별·시간대 요금 자동 없음."
+        },
+        {
+          "question": "NPV·IRR은?",
+          "answer": "구현하지 않습니다. Simple Payback만 투자비와 연간 비용 절감이 있을 때."
+        },
+        {
+          "question": "baseline이 0이면?",
+          "answer": "% 절감을 정의하지 않습니다. 절감 kW는 그대로 볼 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-data-center-pue",
+      "slug": "data-center-pue",
+      "href": "/tools/facility/data-center-pue",
+      "categoryId": "cat-data-center",
+      "domain": "facility",
+      "name": "데이터센터 PUE 계산기",
+      "nameEn": "Data Center PUE — Site Energy",
+      "pageHeading": "데이터센터 PUE 계산기",
+      "metaTitle": "데이터센터 PUE 계산기, 시설·IT 에너지 비율",
+      "description": "같은 기간의 시설·IT 에너지로 PUE와 비IT 에너지 비율을 계산합니다.",
+      "longDescription": "kWh·MWh 기반 PUE, 비IT 에너지와 IT 비율, IT 에너지가 일정한 목표 시나리오를 계산합니다. 계량 경계와 기간을 먼저 확인하세요.",
+      "metaDescription": "같은 측정 기간의 전체 시설·IT 에너지로 PUE와 비IT 에너지, IT 비율을 계산합니다. kWh·MWh 혼합 입력과 목표 PUE의 에너지 증가·절감 비교를 지원합니다.",
+      "formulaId": "formula-data-center-pue",
+      "tags": [
+        "데이터센터",
+        "PUE",
+        "에너지",
+        "IT 에너지 비율"
+      ],
+      "synonyms": [
+        "PUE 계산 공식",
+        "데이터센터 전력효율",
+        "power usage effectiveness"
+      ],
+      "relatedToolIds": [
+        "tool-server-rack-power",
+        "tool-energy-intensity",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-12-03",
+      "faqs": [
+        {
+          "question": "kWh와 MWh를 섞어서 입력할 수 있나요?",
+          "answer": "각 입력을 kWh로 변환한 뒤 계산합니다. 1 MWh는 1,000 kWh입니다. 순간 전력 kW는 입력 대상이 아닙니다."
+        },
+        {
+          "question": "PUE가 1이면 무엇을 뜻하나요?",
+          "answer": "입력한 시설 에너지와 IT 에너지가 같고 비IT 에너지가 0인 이상적인 수학적 경계입니다. 실제 계량 정확성이나 종합 환경효율을 증명하지 않습니다."
+        },
+        {
+          "question": "목표 PUE가 현재보다 크면 절감인가요?",
+          "answer": "같은 IT 에너지와 기간에서 목표 PUE가 더 크면 시설 에너지가 증가합니다. 이 도구는 절감 대신 증가량을 표시합니다."
+        },
+        {
+          "question": "ISO 표준 준수나 인증 결과인가요?",
+          "answer": "아닙니다. 공개 자료를 참고한 site-energy 비율 계산입니다. 유료 표준 전문의 측정·보고 요건과 계량 정확성은 별도 확인해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-server-rack-power",
+      "slug": "server-rack-power",
+      "href": "/tools/facility/server-rack-power",
+      "categoryId": "cat-data-center",
+      "domain": "facility",
+      "name": "서버랙 전력용량 계산기",
+      "nameEn": "Server Rack Power Calculator",
+      "pageHeading": "서버랙 전력용량 계산기",
+      "metaTitle": "서버랙 전력용량 계산기, kW·전류·A/B 전원",
+      "description": "장비별 W와 수량으로 랙 부하, 필요 용량과 A/B 장애 시 부하를 비교합니다.",
+      "longDescription": "서버랙 소비전력과 kVA, 단상·3상 전류를 계산합니다. 목표 부하율 또는 설계 여유율 하나를 선택하고 A/B 정상·장애 부하를 비교하세요.",
+      "metaDescription": "장비별 소비전력과 수량으로 서버랙 kW·kVA·전류 및 설계 필요 용량을 계산합니다. 목표 부하율·설계 여유율과 A/B 이중 전원의 정상·장애 부하를 구분합니다.",
+      "formulaId": "formula-server-rack-power",
+      "tags": [
+        "데이터센터",
+        "서버랙",
+        "A/B 이중 전원",
+        "전력용량"
+      ],
+      "synonyms": [
+        "서버랙 소비전력",
+        "서버랙 전력 계산",
+        "데이터센터 랙 전력",
+        "rack kW to amps"
+      ],
+      "relatedToolIds": [
+        "tool-data-center-pue",
+        "tool-ups-capacity",
+        "tool-single-phase-current",
+        "tool-three-phase-current",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-12-03",
+      "faqs": [
+        {
+          "question": "목표 부하율 80%와 여유율 20%는 같은가요?",
+          "answer": "다릅니다. 5 kW 부하에서 부하율 80%는 5/0.8=6.25 kW, 여유율 20%는 5×1.2=6 kW입니다. 두 모드는 함께 적용하지 않습니다."
+        },
+        {
+          "question": "A/B 전원 정격을 더하면 서버 소비전력이 되나요?",
+          "answer": "아닙니다. 실제 랙 부하는 한 번만 합산합니다. 정상 상태는 각 전원이 절반을 담당한다고 가정하며, 한쪽 장애 시 생존 전원이 전량을 담당하는 조건을 비교합니다."
+        },
+        {
+          "question": "모든 이중 PSU가 50:50으로 분담하나요?",
+          "answer": "이 계산의 가정입니다. 실제 분담과 전환은 이중 PSU, PDU 및 UPS 제조사 자료와 현장 조건으로 확인해야 합니다."
+        },
+        {
+          "question": "결과로 차단기나 PDU를 바로 고를 수 있나요?",
+          "answer": "이 도구는 부하 산술과 용량 추정만 제공합니다. 전선·차단기·PDU·UPS의 최종 선정에는 설치 조건, 불평형, 과도부하와 제조사 정격 검토가 필요합니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-tons-refrigeration-to-kw",
+      "slug": "tons-refrigeration-to-kw",
+      "href": "/tools/facility/tons-refrigeration-to-kw",
+      "categoryId": "cat-hvac",
+      "domain": "facility",
+      "name": "냉동톤 RT·kW 변환 계산기",
+      "nameEn": "Tons of Refrigeration to kW Calculator",
+      "pageHeading": "냉동톤 RT·kW 변환 계산기",
+      "metaTitle": "냉동톤 RT·kW 변환 계산기 ? ????????",
+      "description": "냉동톤 RT(TR), 열출력 kW·W, Btu_IT/h와 kcal_IT/h를 변환합니다. 냉동기의 전기 소비전력은 COP를 별도로 알아야 계산할 수 있습니다.",
+      "longDescription": "냉동톤 RT(TR), 열출력 kW·W, Btu_IT/h와 kcal_IT/h를 변환합니다. 냉동기의 전기 소비전력은 COP를 별도로 알아야 계산할 수 있습니다.",
+      "metaDescription": "냉동톤 RT(TR), 열출력 kW·W, Btu_IT/h와 kcal_IT/h를 변환합니다. 냉동기의 전기 소비전력은 COP를 별도로 알아야 계산할 수 있습니다. ?? ??? ??? ???? ?? ??? ?????.",
+      "formulaId": "formula-tons-refrigeration-to-kw",
+      "tags": [
+        "냉각",
+        "공조",
+        "냉동기"
+      ],
+      "synonyms": [
+        "Tons of Refrigeration to kW Calculator",
+        "HVAC",
+        "냉각 계산"
+      ],
+      "relatedToolIds": [
+        "tool-chiller-cop",
+        "tool-chilled-water-flow",
+        "tool-data-center-pue",
+        "tool-server-rack-power",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-12-04",
+      "faqs": [
+        {
+          "question": "RT와 TR은 다른 단위인가요?",
+          "answer": "이 도구에서는 refrigeration ton의 같은 단위 기호로 사용합니다. 1 RT = 12,000 Btu_IT/h입니다."
+        },
+        {
+          "question": "100 RT 냉동기는 전기를 351.7 kW 사용하나요?",
+          "answer": "351.7 kW는 열출력입니다. 전기 입력은 선택한 장비 또는 플랜트 경계의 COP로 나눠 계산합니다."
+        },
+        {
+          "question": "kcal는 어떤 정의인가요?",
+          "answer": "International Table calorie인 4.1868 J/cal을 사용합니다. 다른 calorie 정의와 결과가 다를 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-chiller-cop",
+      "slug": "chiller-cop",
+      "href": "/tools/facility/chiller-cop",
+      "categoryId": "cat-hvac",
+      "domain": "facility",
+      "name": "냉동기 COP 계산기",
+      "nameEn": "Chiller COP Calculator",
+      "pageHeading": "냉동기 COP 계산기",
+      "metaTitle": "냉동기 COP 계산기 ? ????????",
+      "description": "냉방 열출력·전기 입력·COP 중 두 값을 입력해 나머지를 계산합니다. 냉동기 단독과 펌프·냉각탑·보조기기를 포함하는 플랜트 경계를 구분합니다.",
+      "longDescription": "냉방 열출력·전기 입력·COP 중 두 값을 입력해 나머지를 계산합니다. 냉동기 단독과 펌프·냉각탑·보조기기를 포함하는 플랜트 경계를 구분합니다.",
+      "metaDescription": "냉방 열출력·전기 입력·COP 중 두 값을 입력해 나머지를 계산합니다. 냉동기 단독과 펌프·냉각탑·보조기기를 포함하는 플랜트 경계를 구분합니다. ?? ??? ??? ???? ?? ??? ?????.",
+      "formulaId": "formula-chiller-cop",
+      "tags": [
+        "냉각",
+        "공조",
+        "냉동기"
+      ],
+      "synonyms": [
+        "Chiller COP Calculator",
+        "HVAC",
+        "냉각 계산"
+      ],
+      "relatedToolIds": [
+        "tool-tons-refrigeration-to-kw",
+        "tool-chilled-water-flow",
+        "tool-data-center-pue",
+        "tool-server-rack-power",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-12-04",
+      "faqs": [
+        {
+          "question": "플랜트 COP와 냉동기 COP가 같나요?",
+          "answer": "전기 입력에 포함한 기기가 다르면 직접 비교할 수 없습니다. 플랜트 입력에는 해당 경계의 펌프·냉각탑·보조기기 전력을 포함해야 합니다."
+        },
+        {
+          "question": "COP가 0일 수 있나요?",
+          "answer": "이 정상 운전 비율 모델에서는 냉방 열출력, 전기 입력과 COP가 모두 0보다 커야 합니다."
+        },
+        {
+          "question": "kW/RT는 클수록 좋은가요?",
+          "answer": "동일 조건·경계에서 더 작은 전기 kW/RT는 같은 냉방 용량에 더 적은 전기 입력을 뜻합니다. 제품 인증 판정은 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "tool-chilled-water-flow",
+      "slug": "chilled-water-flow",
+      "href": "/tools/facility/chilled-water-flow",
+      "categoryId": "cat-hvac",
+      "domain": "facility",
+      "name": "냉각수 유량 계산기",
+      "nameEn": "Chilled Water Flow Calculator",
+      "pageHeading": "냉각수 유량 계산기",
+      "metaTitle": "냉각수 유량 계산기 ? ????????",
+      "description": "열부하·공급/환수 온도·밀도·비열로 체적유량과 질량유량을 구하거나 유량으로 열부하를 역산합니다. 냉수 회로와 응축기 냉각수 회로의 열부하는 각각 입력해야 합니다.",
+      "longDescription": "열부하·공급/환수 온도·밀도·비열로 체적유량과 질량유량을 구하거나 유량으로 열부하를 역산합니다. 냉수 회로와 응축기 냉각수 회로의 열부하는 각각 입력해야 합니다.",
+      "metaDescription": "열부하·공급/환수 온도·밀도·비열로 체적유량과 질량유량을 구하거나 유량으로 열부하를 역산합니다. 냉수 회로와 응축기 냉각수 회로의 열부하는 각각 입력해야 합니다. ?? ??? ??? ???? ?? ??? ?????.",
+      "formulaId": "formula-chilled-water-flow",
+      "tags": [
+        "냉각",
+        "공조",
+        "냉동기"
+      ],
+      "synonyms": [
+        "Chilled Water Flow Calculator",
+        "HVAC",
+        "냉각 계산"
+      ],
+      "relatedToolIds": [
+        "tool-tons-refrigeration-to-kw",
+        "tool-chiller-cop",
+        "tool-data-center-pue",
+        "tool-server-rack-power",
+        "tool-energy-cost"
+      ],
+      "relatedArticleIds": [],
+      "complexity": "intermediate",
+      "featured": false,
+      "recentlyAdded": true,
+      "status": "published",
+      "updatedAt": "2026-12-04",
+      "faqs": [
+        {
+          "question": "냉수와 응축기 냉각수의 열부하가 같나요?",
+          "answer": "아닙니다. 냉수는 증발기 냉방부하, 응축기 회로는 방열량입니다. 회로를 바꾸면 이전 열부하·유량을 지우므로 해당 회로 값을 다시 입력하세요."
+        },
+        {
+          "question": "공급/환수는 어디를 뜻하나요?",
+          "answer": "냉수: 냉동기에서 나가는 찬 공급수와 돌아오는 따뜻한 환수. 응축기: 냉각탑에서 응축기로 가는 찬 공급수와 냉각탑으로 돌아가는 따뜻한 환수입니다. 두 경우 모두 환수 온도가 공급보다 높아야 합니다."
+        },
+        {
+          "question": "글리콜 농도만 넣으면 되나요?",
+          "answer": "농도로 물성을 추정하지 않습니다. 제조사 자료의 밀도와 비열을 직접 입력해야 합니다."
+        },
+        {
+          "question": "GPM은 영국식인가요?",
+          "answer": "US gallon/min입니다. 1 US gallon = 3.785411784 L이며 Imperial gallon과 다릅니다."
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "lib/calculations/facility-extra.ts": "769d182a321057bc41dc0354bef6463999ff166190487e1641a144d64ced7c98",
+    "lib/calculations/schemas-extra.ts": "ccd25ae5d40691ec2a0d7af2bbb8ed633768f9a9253c999589f7810d59bbdfdf",
+    "lib/calculations/engines.ts": "03d436da1bf1100349195abaf0544e599e770aa32615ae6b1fd109d5528be7f6",
+    "lib/us/validated-calculators.ts": "eefdd7bea24dbae31bc580e472b39958f650940e41a376292df889baa4e3c18c",
+    "components/calculators/us/us-validated-calculator.tsx": "c53e7be18c620a85ee6a4a099b764f9c5c5991bbcd01b512147238ba8a704043",
+    "lib/data/tools-extra.ts": "69e69627190b78007521a00a3806c5be56191c3dedc115a92c48c108f78bb674",
+    "lib/us/group-b-tools.ts": "cdf584ebf9d768239267d3865bb97e9ddeeabbc1cb3aa8253197fb04250875e4",
+    "lib/seo.ts": "b669a7c39ab625ff7cf228b1b8dcc1331107ad50334d91428d1d12ec783daf7b",
+    "lib/seo-us.ts": "2f1e67bfc6771c0279e170aaa02bbd6db7ef55d085b3fbf54be1f77d32a5d711",
+    "lib/us/release-allowlist.json": "ecb41bffeca3e5eec0aa39b23a07feff47b78a47969d0e56dd7849cc635611da",
+    "proxy.ts": "95edb7902a4d5918ef7851816c56e51ac9a837726f2b27e147057d57914d3319",
+    "lib/calculations/engineering-data-center.ts": "2fab083bb91360eb4f9d84ac9ecf76929b186e2ad7a7ec61dcf698c570828403",
+    "components/calculators/data-center-page.tsx": "e543598544b59cadf1b69472ab0da565aeecff9a0e087f972fa73ab3bd7ff2fd",
+    "lib/calculations/engineering-hvac.ts": "50fa0e9f3c4a9a891bac664b2db5e7184ac658d0bd8c618680e644e8e7147d71",
+    "components/calculators/hvac-calculator.tsx": "501fb884fba953accd2d8cbe47eb178c05779bacce08114028c6f08c891ab327",
+    "components/calculators/hvac-page.tsx": "dadcf3566af186fa35ab161b15a35980cc4b1948227bc4c72978f7fd4ef189cd",
+    "lib/data/hvac-tools.ts": "9ee6d42d0b13262ef6b406416528275d9ef990d6a6a4131b0022dfe88ba3a163"
+  }
+}

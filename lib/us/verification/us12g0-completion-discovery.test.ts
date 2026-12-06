@@ -11,8 +11,8 @@ for(const [slug,domain] of [['data-center-pue','facility'],['solar-panel-calcula
  expect(record?.id).toBe(usFavoriteToolId(slug));expect(record?.categoryId).toBeTruthy();
  expect(usCalculatorPath(slug)).toBe(href);expect(usCalculatorDomain(slug)).toBe(domain);expect(buildUsToolPresentation(slug)?.href).toBe(href);
 });
-it('completion public catalog contains all50 allowed calculators and no Short Circuit',()=>{
+it('completion public catalog contains all59 allowed calculators and no Short Circuit',()=>{
  vi.stubEnv('AMPORY_US_LOCAL_MODE','public');vi.stubEnv('VERCEL','0');
- const catalog=buildUsHomeCatalog();expect(catalog.calculators).toHaveLength(50);expect(catalog.guides).toHaveLength(8);
+ const catalog=buildUsHomeCatalog();expect(catalog.calculators).toHaveLength(59);expect(catalog.guides).toHaveLength(8);
  expect(catalog.calculators.some(t=>t.slug==='short-circuit')).toBe(false);
 });

@@ -1,4 +1,9 @@
+import {VACUUM_FORMULAS} from './vacuum-pressure-tools';
+import {EV_FORMULAS} from './ev-charging-tools';
 import type { FormulaDefinition } from "@/lib/types";
+import { DATA_CENTER_FORMULAS } from "@/lib/data/data-center-tools";
+import { HVAC_FORMULAS } from './hvac-tools';
+import {STORAGE_FORMULAS} from './energy-storage-tools';
 import { extraFormulas } from "@/lib/calculations/formulas-extra";
 
 export const baseFormulas: FormulaDefinition[] = [
@@ -559,7 +564,7 @@ export const baseFormulas: FormulaDefinition[] = [
   },
 ];
 
-export const formulas: FormulaDefinition[] = [...baseFormulas, ...extraFormulas];
+export const formulas: FormulaDefinition[] = [...baseFormulas, ...extraFormulas, ...DATA_CENTER_FORMULAS, ...HVAC_FORMULAS, ...STORAGE_FORMULAS, ...EV_FORMULAS, ...VACUUM_FORMULAS];
 
 export function getFormulaById(id: string): FormulaDefinition | undefined {
   return formulas.find((formula) => formula.id === id);

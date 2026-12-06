@@ -1,0 +1,19 @@
+{
+  "phase": "8B",
+  "report": {
+    "file": "AMPORY-CALCULATOR-EXPANSION-PHASE8B-REPORT.md",
+    "sha256": "pending-after-write"
+  },
+  "files": [
+    { "file": "summary.json", "role": "canonical-summary" },
+    { "file": "staging-manifest.json", "role": "explicit-git-staging" },
+    { "file": "source-digest.json", "role": "post-policy-digest" },
+    { "file": "verification-log.json", "role": "commands-and-results" }
+  ],
+  "commit": {
+    "sha": "pending",
+    "parent": "a36e7afb4ede1ec39f4bbd883c281da196e99356",
+    "tree": "pending",
+    "fileCount": "pending"
+  }
+}

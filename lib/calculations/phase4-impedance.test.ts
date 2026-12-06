@@ -164,7 +164,7 @@ describe("Phase 4 — 발행·사이트맵", () => {
     const paths = sitemapEntries();
     expect(paths).toContain("/tools/electrical/cable-impedance");
     expect(paths).toContain("/tools/electrical/rlc-impedance");
-    expect(paths).toHaveLength(132);
+    expect(paths).toHaveLength(146);
   });
 
   it("RLC 기본 예제 전류", () => {

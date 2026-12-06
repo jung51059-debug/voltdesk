@@ -143,7 +143,7 @@ describe('US-5 deliverables', () => {
     expect(existsSync('artifacts/us5/browser-expectations.json')).toBe(true);
     if (existsSync('PHASE-US5-WORKED-EXAMPLE-QA.csv')) {
       const n = readFileSync('PHASE-US5-WORKED-EXAMPLE-QA.csv', 'utf8').trim().split('\n').length - 1;
-      expect(n).toBe(65);
+      expect(n).toBe(74);
     }
   });
 

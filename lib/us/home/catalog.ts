@@ -9,6 +9,7 @@ import { STORAGE_KEYS_US } from "@/lib/storage/region-keys";
 import type { UsHomeSearchItem } from "./search";
 import { US_DISCOVERY_ALIASES } from "./search";
 import { cache } from "react";
+import { usBuildMode } from '@/lib/us/release-gate';
 
 export type UsHomeCard = {
   id: string; slug: string; title: string; description: string; href: string;
@@ -52,7 +53,9 @@ export function isPublicUsHomePath(path: string) {
 
 export function buildUsHomeCatalog() {
   const categories = getHubCategories();
-  const publicRecords = US_SEARCH_INDEX.filter(item => isPublicUsHomePath(item.href));
+  // Private preview discovery only; never expands the production allowlist.
+  const preview = usBuildMode() === 'protected-preview';
+  const publicRecords = US_SEARCH_INDEX.filter(item => isPublicUsHomePath(item.href) || preview && ['server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','vacuum-pressure-converter'].some(slug=>item.href === '/us/tools/facility/'+slug));
   const guides: UsHomeCard[] = US_PUBLISHED_GUIDES.filter(guide => isPublicUsHomePath(`/us/references/${guide.slug}`)).map(guide => ({
     id: guide.contentId, slug: guide.slug, title: guide.title, description: guide.description,
     href: `/us/references/${guide.slug}`, category: "Technical guide", icon: "BookOpen", featured: false, guideHrefs: [],
@@ -87,7 +90,7 @@ export function buildUsHomeCatalog() {
   const browseCategories = categories.flatMap(category => {
     const members = calculators.filter(tool => tool.categoryId === category.id);
     const href = `/us/tools/categories/${category.slug}`;
-    return members.length && isPublicUsHomePath(href) ? [{
+    return members.length && (isPublicUsHomePath(href) || preview && ['cat-data-center','cat-hvac','cat-ev-charging'].includes(category.id)) ? [{
       id: category.id, title: category.nameEn, href, icon: category.icon, count: members.length,
       description: categorySummaries[category.slug] ?? members.slice(0, 3).map(tool => tool.title).join(" · "),
     }] : [];
@@ -96,10 +99,10 @@ export function buildUsHomeCatalog() {
   const searchItems: UsHomeSearchItem[] = publicRecords.filter(item => item.type !== "hub").map(item => ({
     id: item.id, title: titles.get(item.href) ?? item.title,
     description: item.href.endsWith('/motor-current') ? "Motor running-current estimate using power, voltage, power factor and efficiency; not an NEC table FLC lookup." : item.description, href: item.href,
-    kind: item.type === "guide" ? "Guide" : item.type === "workspace" ? "Workspace" : "Calculator", terms: item.keywords.filter(term => !heldSlugs.has(term)), aliases: [...item.aliases, ...(US_DISCOVERY_ALIASES[item.href.split('/').at(-1)!] ?? [])].filter(term => !heldSlugs.has(term)),
+    kind: item.type === "guide" ? "Guide" : item.type === "workspace" ? "Workspace" : "Calculator", publication: isPublicUsHomePath(item.href) ? 'approved' : 'pending', terms: item.keywords.filter(term => !heldSlugs.has(term)), aliases: [...item.aliases, ...(US_DISCOVERY_ALIASES[item.href.split('/').at(-1)!] ?? [])].filter(term => !heldSlugs.has(term)),
   }));
   return {
-    calculators, featured: select(featuredSlugs), categories: browseCategories, wires,
+    preview, calculators, featured: select(featuredSlugs), categories: browseCategories, wires,
     facility: select(["energy-cost", "monthly-energy", "generator-fuel"]), workspaces, guides, searchItems,
     storage: { region: "US" as const, keys: STORAGE_KEYS_US, eligibleIds: [...calculators, ...workspaces].map(item => item.id) },
     counts: { calculators: calculators.length, guides: guides.length, workspaces: workspaces.length, publicPages: publicPaths.size },

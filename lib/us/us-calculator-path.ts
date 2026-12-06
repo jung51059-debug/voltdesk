@@ -15,6 +15,7 @@ const FACILITY_GROUP_B = new Set(GROUP_B_TOOLS.filter((t) => t.domain === 'facil
 
 /** US routable calculator path (matches HTTP smoke / Playwright). */
 export function usCalculatorPath(slug: string): string {
+  if (['server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','vacuum-pressure-converter'].includes(slug)) return '/us/tools/facility/'+slug;
   const internal=internalCalculatorBySlug(slug);
   if(internal)return internal.href;
   if (slug === 'rlc-impedance') return '/us/tools/electrical/rlc-impedance';
@@ -23,6 +24,7 @@ export function usCalculatorPath(slug: string): string {
 }
 
 export function usCalculatorDomain(slug: string): 'electrical' | 'facility' {
+  if (['server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','vacuum-pressure-converter'].includes(slug)) return 'facility';
   const internal=internalCalculatorBySlug(slug);
   if(internal)return internal.href.includes('/facility/')?'facility':'electrical';
   if (FACILITY_GROUP_A.has(slug) || FACILITY_GROUP_B.has(slug)) return 'facility';

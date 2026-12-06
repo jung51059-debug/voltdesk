@@ -1,0 +1,798 @@
+{
+  "tools": [
+    {
+      "slug": "single-phase-current",
+      "href": "/tools/electrical/single-phase-current",
+      "status": "published"
+    },
+    {
+      "slug": "three-phase-current",
+      "href": "/tools/electrical/three-phase-current",
+      "status": "published"
+    },
+    {
+      "slug": "contract-power-current",
+      "href": "/tools/electrical/contract-power-current",
+      "status": "published"
+    },
+    {
+      "slug": "power-strip-capacity",
+      "href": "/tools/electrical/power-strip-capacity",
+      "status": "published"
+    },
+    {
+      "slug": "amp-to-kw",
+      "href": "/tools/electrical/amp-to-kw",
+      "status": "published"
+    },
+    {
+      "slug": "kw-kva-hp",
+      "href": "/tools/electrical/kw-kva-hp",
+      "status": "published"
+    },
+    {
+      "slug": "power-factor",
+      "href": "/tools/electrical/power-factor",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-load",
+      "href": "/tools/electrical/transformer-load",
+      "status": "published"
+    },
+    {
+      "slug": "voltage-drop",
+      "href": "/tools/electrical/voltage-drop",
+      "status": "published"
+    },
+    {
+      "slug": "path-voltage-drop",
+      "href": "/tools/electrical/path-voltage-drop",
+      "status": "published"
+    },
+    {
+      "slug": "cable-resistance",
+      "href": "/tools/electrical/cable-resistance",
+      "status": "published"
+    },
+    {
+      "slug": "breaker-current",
+      "href": "/tools/electrical/breaker-current",
+      "status": "published"
+    },
+    {
+      "slug": "ups-backup-time",
+      "href": "/tools/facility/ups-backup-time",
+      "status": "published"
+    },
+    {
+      "slug": "ups-capacity",
+      "href": "/tools/facility/ups-capacity",
+      "status": "published"
+    },
+    {
+      "slug": "generator-load",
+      "href": "/tools/facility/generator-load",
+      "status": "published"
+    },
+    {
+      "slug": "monthly-energy",
+      "href": "/tools/facility/monthly-energy",
+      "status": "published"
+    },
+    {
+      "slug": "cable-impedance",
+      "href": "/tools/electrical/cable-impedance",
+      "status": "published"
+    },
+    {
+      "slug": "rlc-impedance",
+      "href": "/tools/electrical/rlc-impedance",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-impedance",
+      "href": "/tools/electrical/transformer-impedance",
+      "status": "published"
+    },
+    {
+      "slug": "motor-current",
+      "href": "/tools/electrical/motor-current",
+      "status": "published"
+    },
+    {
+      "slug": "motor-slip",
+      "href": "/tools/electrical/motor-slip",
+      "status": "published"
+    },
+    {
+      "slug": "motor-starting",
+      "href": "/tools/electrical/motor-starting",
+      "status": "published"
+    },
+    {
+      "slug": "motor-start-vd",
+      "href": "/tools/electrical/motor-start-vd",
+      "status": "coming-soon"
+    },
+    {
+      "slug": "motor-acceleration",
+      "href": "/tools/electrical/motor-acceleration",
+      "status": "published"
+    },
+    {
+      "slug": "power-factor-correction",
+      "href": "/tools/electrical/power-factor-correction",
+      "status": "published"
+    },
+    {
+      "slug": "power-triangle",
+      "href": "/tools/electrical/power-triangle",
+      "status": "published"
+    },
+    {
+      "slug": "thd",
+      "href": "/tools/electrical/thd",
+      "status": "published"
+    },
+    {
+      "slug": "harmonic-filter",
+      "href": "/tools/electrical/harmonic-filter",
+      "status": "published"
+    },
+    {
+      "slug": "cable-sizing",
+      "href": "/tools/electrical/cable-sizing",
+      "status": "published"
+    },
+    {
+      "slug": "cable-parallel",
+      "href": "/tools/electrical/cable-parallel",
+      "status": "published"
+    },
+    {
+      "slug": "cable-ampacity",
+      "href": "/tools/electrical/cable-ampacity",
+      "status": "published"
+    },
+    {
+      "slug": "busbar",
+      "href": "/tools/electrical/busbar",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-sizing",
+      "href": "/tools/electrical/transformer-sizing",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-current",
+      "href": "/tools/electrical/transformer-current",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-parallel",
+      "href": "/tools/electrical/transformer-parallel",
+      "status": "published"
+    },
+    {
+      "slug": "transformer-loss",
+      "href": "/tools/electrical/transformer-loss",
+      "status": "published"
+    },
+    {
+      "slug": "short-circuit",
+      "href": "/tools/electrical/short-circuit",
+      "status": "published"
+    },
+    {
+      "slug": "ct-ratio",
+      "href": "/tools/electrical/ct-ratio",
+      "status": "published"
+    },
+    {
+      "slug": "pt-ratio",
+      "href": "/tools/electrical/pt-ratio",
+      "status": "published"
+    },
+    {
+      "slug": "vfd-sizing",
+      "href": "/tools/electrical/vfd-sizing",
+      "status": "published"
+    },
+    {
+      "slug": "soft-starter",
+      "href": "/tools/electrical/soft-starter",
+      "status": "published"
+    },
+    {
+      "slug": "protection-relay",
+      "href": "/tools/electrical/protection-relay",
+      "status": "published"
+    },
+    {
+      "slug": "lux",
+      "href": "/tools/electrical/lux",
+      "status": "published"
+    },
+    {
+      "slug": "lighting-density",
+      "href": "/tools/electrical/lighting-density",
+      "status": "published"
+    },
+    {
+      "slug": "solar-pv",
+      "href": "/tools/electrical/solar-pv",
+      "status": "published"
+    },
+    {
+      "slug": "grounding-rod",
+      "href": "/tools/electrical/grounding-rod",
+      "status": "published"
+    },
+    {
+      "slug": "soil-resistivity",
+      "href": "/tools/electrical/soil-resistivity",
+      "status": "published"
+    },
+    {
+      "slug": "earth-conductor",
+      "href": "/tools/electrical/earth-conductor",
+      "status": "published"
+    },
+    {
+      "slug": "spd-helper",
+      "href": "/tools/electrical/spd-helper",
+      "status": "published"
+    },
+    {
+      "slug": "generator-sizing",
+      "href": "/tools/facility/generator-sizing",
+      "status": "published"
+    },
+    {
+      "slug": "generator-fuel",
+      "href": "/tools/facility/generator-fuel",
+      "status": "published"
+    },
+    {
+      "slug": "generator-start-vd",
+      "href": "/tools/facility/generator-start-vd",
+      "status": "published"
+    },
+    {
+      "slug": "battery-capacity",
+      "href": "/tools/facility/battery-capacity",
+      "status": "published"
+    },
+    {
+      "slug": "equipment-load",
+      "href": "/tools/facility/equipment-load",
+      "status": "published"
+    },
+    {
+      "slug": "energy-intensity",
+      "href": "/tools/facility/energy-intensity",
+      "status": "published"
+    },
+    {
+      "slug": "energy-cost",
+      "href": "/tools/facility/energy-cost",
+      "status": "published"
+    },
+    {
+      "slug": "pm-interval",
+      "href": "/tools/facility/pm-interval",
+      "status": "published"
+    },
+    {
+      "slug": "yoy-energy",
+      "href": "/tools/facility/yoy-energy",
+      "status": "published"
+    },
+    {
+      "slug": "load-schedule",
+      "href": "/tools/schedules/load",
+      "status": "published"
+    },
+    {
+      "slug": "cable-schedule",
+      "href": "/tools/schedules/cable",
+      "status": "published"
+    },
+    {
+      "slug": "panel-schedule",
+      "href": "/tools/schedules/panel",
+      "status": "published"
+    },
+    {
+      "slug": "load-flow",
+      "href": "/tools/electrical/load-flow",
+      "status": "published"
+    },
+    {
+      "slug": "arc-flash",
+      "href": "/tools/advanced/arc-flash",
+      "status": "published"
+    },
+    {
+      "slug": "lightning-risk",
+      "href": "/tools/advanced/lightning-risk",
+      "status": "published"
+    },
+    {
+      "slug": "sld",
+      "href": "/tools/advanced/sld",
+      "status": "published"
+    },
+    {
+      "slug": "field-compare",
+      "href": "/tools/facility/field-compare",
+      "status": "published"
+    },
+    {
+      "slug": "phase-unbalance",
+      "href": "/tools/facility/phase-unbalance",
+      "status": "published"
+    },
+    {
+      "slug": "generator-load-test",
+      "href": "/tools/facility/generator-load-test",
+      "status": "published"
+    },
+    {
+      "slug": "duty-cycle",
+      "href": "/tools/facility/duty-cycle",
+      "status": "published"
+    },
+    {
+      "slug": "sensor-calibration",
+      "href": "/tools/facility/sensor-calibration",
+      "status": "published"
+    },
+    {
+      "slug": "trend-analysis",
+      "href": "/tools/facility/trend-analysis",
+      "status": "published"
+    },
+    {
+      "slug": "retrofit-compare",
+      "href": "/tools/facility/retrofit-compare",
+      "status": "published"
+    }
+  ],
+  "publicCalculators": [
+    {
+      "path": "/us/tools/electrical/single-phase-current",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/three-phase-current",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/amp-to-kw",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/kw-kva-hp",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/power-triangle",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor-correction",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-slip",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-acceleration",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-load",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-current",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-loss",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-impedance",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/rlc-impedance",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/ct-ratio",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/pt-ratio",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/busbar",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/lighting-density",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/field-compare",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/duty-cycle",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/trend-analysis",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/retrofit-compare",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/equipment-load",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/energy-intensity",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-current",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/motor-starting",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/transformer-sizing",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/ups-backup-time",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/ups-capacity",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/battery-capacity",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/generator-load",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/generator-fuel",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/monthly-energy",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/yoy-energy",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/pm-interval",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-impedance",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-resistance",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/voltage-drop",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/path-voltage-drop",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-parallel",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/ohms-law",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/wire-size-converter",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/contract-power-current",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-ampacity",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/conduit-fill-physical",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/data-center-pue",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    },
+    {
+      "path": "/us/tools/electrical/electrical-load-estimator",
+      "kind": "calculator",
+      "status": "READY_FOR_RELEASE",
+      "proposedIndex": true
+    }
+  ],
+  "held": [
+    {
+      "path": "/us/tools/electrical/thd",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/harmonic-filter",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/transformer-parallel",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/lux",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/solar-pv",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/soil-resistivity",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/soft-starter",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/facility/phase-unbalance",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/facility/generator-load-test",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/vfd-sizing",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/facility/generator-sizing",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/facility/generator-start-vd",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/grounding-rod",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/short-circuit",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/tools/electrical/protection-relay",
+      "kind": "calculator",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    }
+  ],
+  "workspaces": [
+    {
+      "path": "/us/workspaces/load-flow",
+      "kind": "workspace",
+      "status": "BLOCKED_TECHNICAL",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/workspaces/sld",
+      "kind": "workspace",
+      "status": "READY_NOINDEX",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/workspaces/load-schedule",
+      "kind": "workspace",
+      "status": "READY_NOINDEX",
+      "proposedIndex": false
+    },
+    {
+      "path": "/us/workspaces/cable-schedule",
+      "kind": "workspace",
+      "status": "READY_NOINDEX",
+      "proposedIndex": false
+    }
+  ],
+  "hashes": {
+    "lib/us/data-center-pue.ts": "24d60d7583bc9e36f04d239c3caf6c017e33870882088605fa18908d0b7b4245",
+    "app/us/tools/facility/data-center-pue/page.tsx": "17309d763ec1c41c1e7e3541545fffdc7f47b760b99660924c0f6062c7dd4841",
+    "lib/us/release-allowlist.json": "ecb41bffeca3e5eec0aa39b23a07feff47b78a47969d0e56dd7849cc635611da",
+    "lib/us/release-gate.ts": "db0190def0982c31cea1f79c445fc4694aa64cd37724c05890fce15a0d6e57f9",
+    "lib/us/release-environment.mjs": "2e24c9af3d66f868e64aad05639b14b95c8d67a2fd8c7ae26602daf818d45d17",
+    "components/ads/adsense-loader.tsx": "958bc83b16bc28f93741649b69d7ddfcd73a785ce582b129849b1a8381b51bbb",
+    "components/analytics/google-analytics.tsx": "a15c0f9944174c250d472eb2499e068d44768b0f7132669b71300d26fb473aba",
+    "proxy.ts": "95edb7902a4d5918ef7851816c56e51ac9a837726f2b27e147057d57914d3319",
+    "next.config.ts": "bec2c1fb73c44af49abbf5d3f6a41cf755d69ae431e8464163a1ff93124ea072",
+    "package.json": "5de3e30b290fd42b357362dd4c7251dcd8f0a2af7d088ce1b9d167cd4f773f3e",
+    "package-lock.json": "79aaf238fd5853174f45fd6a5c4c518c840c1d24a754909f9de7a61edf2483ad"
+  },
+  "usPueUiHash": "1f4deb9e1372254695b837db6b6f4137b4d3b810e22fdf943c0faf623fc2b20f"
+}

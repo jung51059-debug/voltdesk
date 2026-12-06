@@ -8,6 +8,7 @@ import { searchUsHome, type UsHomeSearchItem } from "@/lib/us/home/search";
 export function UsHomeSearch({ items }: { items: UsHomeSearchItem[] }) {
   const [query, setQuery] = useState("");
   const hits = searchUsHome(items, query);
+  const visibility = items.some(item => item.publication === 'pending') ? 'preview' : 'published';
   return (
     <section aria-label="Find a US tool" className="min-w-0">
       <form action="/us/search" className="space-y-3">
@@ -19,10 +20,10 @@ export function UsHomeSearch({ items }: { items: UsHomeSearchItem[] }) {
           </div>
           <button type="submit" className="min-h-14 rounded-2xl bg-primary px-6 text-base font-semibold text-white">Search tools</button>
         </div>
-        <p id="us-home-search-help" className="text-sm leading-6 text-muted">Search the published US calculators, guides, and planning workspaces. Press Escape to clear.</p>
+        <p id="us-home-search-help" className="text-sm leading-6 text-muted">Search the {visibility} US calculators, guides, and planning workspaces. Press Escape to clear.</p>
       </form>
       {query.trim() ? <div className="mt-4 rounded-2xl border border-border bg-card p-4">
-        <p role="status" className="text-sm text-muted">{hits.length ? `${hits.length} matching suggestions` : `No published tools match “${query.trim()}”. Try current, motor, or AWG.`}</p>
+        <p role="status" className="text-sm text-muted">{hits.length ? `${hits.length} matching suggestions` : `No ${visibility} tools match “${query.trim()}”. Try current, motor, or AWG.`}</p>
         {hits.length ? <ul className="mt-2 divide-y divide-border">{hits.map(hit => <li key={hit.id}><Link href={hit.href} className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg py-3 text-base font-medium text-primary"><span>{hit.title}</span><span className="text-sm font-normal text-muted">{hit.kind}</span></Link></li>)}</ul> : null}
         <Link href={`/us/search?q=${encodeURIComponent(query.trim())}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary">Open full search</Link>
       </div> : null}

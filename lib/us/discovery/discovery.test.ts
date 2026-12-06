@@ -21,7 +21,7 @@ describe("US discovery contract", () => {
   it("assigns public calculators exactly once and reconciles home category totals", () => {
     expect(home.calculators.every(tool => home.categories.some(category => category.id === tool.categoryId))).toBe(true);
     expect(home.categories.reduce((sum, category) => sum + category.count, 0)).toBe(home.calculators.length);
-    expect(home.calculators.length).toBe(50);
+    expect(home.calculators.length).toBe(59);
     expect(home.searchItems.length).toBeGreaterThanOrEqual(43);
   });
   it.each(discoveryQueries)("ranks %s for the corresponding public model %s", (query, slug) => {

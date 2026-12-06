@@ -16,6 +16,15 @@ export const US_ROUTABLE_SLUGS = [
   'solar-panel-calculator',
   'ev-charging-cost',
   'electrical-load-estimator',
+  'server-rack-power',
+  'tons-refrigeration-to-kw',
+  'chiller-cop',
+  'chilled-water-flow',
+  'battery-round-trip-efficiency',
+  'battery-c-rate',
+  'ev-charging-time',
+  'ev-charger-amperage',
+  'vacuum-pressure-converter',
 ] as const;
 
 export function usRoutableCount(): number {

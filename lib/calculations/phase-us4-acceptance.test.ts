@@ -10,15 +10,15 @@ import { getPublishedTools } from '@/lib/data/tools';
 
 describe('US-4 acceptance inventory', () => {
   it('KR baseline unchanged', () => {
-    expect(getPublishedTools()).toHaveLength(71);
-    expect(new Set(sitemapEntries()).size).toBe(132);
+    expect(getPublishedTools()).toHaveLength(82);
+    expect(new Set(sitemapEntries()).size).toBe(146);
   });
 
   it('US routable after US-4 pilots', () => {
     const baseline =
       30 + GROUP_B_TOOLS.length + US_CABLE_TOOLS.length + US_NEW_TOOLS.length + GROUP_C_TOOLS.length + 1;
     expect(baseline).toBe(61);
-    expect(US_ROUTABLE_SLUGS).toHaveLength(65);
+    expect(US_ROUTABLE_SLUGS).toHaveLength(74);
     expect(GROUP_A_SLUGS).toHaveLength(30);
   });
 });

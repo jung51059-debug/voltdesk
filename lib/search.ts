@@ -2,6 +2,7 @@ import { articles } from "@/lib/data/articles";
 import { categories } from "@/lib/data/categories";
 import { getPublishedTools } from "@/lib/data/tools";
 import type { SearchHit } from "@/lib/types";
+import { KR_ENGINEERING_SEARCH_ALIASES } from '@/lib/discovery/engineering-search';
 
 function normalize(text: string): string {
   return text
@@ -74,7 +75,8 @@ export function searchCatalog(query: string, limit = 20): SearchHit[] {
   const hits: SearchHit[] = [];
 
   for (const tool of getPublishedTools()) {
-    const parts = [tool.name, tool.nameEn, tool.description, ...tool.tags, ...tool.synonyms];
+    const extensionTerms = KR_ENGINEERING_SEARCH_ALIASES[tool.slug] ?? [];
+    const parts = [tool.name, tool.nameEn, tool.description, ...tool.tags, ...tool.synonyms, ...extensionTerms];
     const score = Math.max(0, ...needles.flatMap((needle) => parts.map((part) => scoreMatch(part, needle))));
     if (score > 0) {
       hits.push({

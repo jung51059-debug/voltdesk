@@ -1,4 +1,9 @@
+import {US_VACUUM_CONTENT} from './vacuum-pressure';
+import {US_EV_CONTENT} from './ev-charging';
 import { GROUP_A_SLUGS } from "@/lib/us/group-a-slugs";
+import { US_RACK_CONTENT } from './data-center';
+import { US_HVAC_CONTENT } from './hvac';
+import {US_STORAGE_CONTENT} from './energy-storage';
 import type { UsCalculatorContent } from "./types";
 import { GROUP_A_PART1 } from "./group-a-part1";
 import { GROUP_A_PART2 } from "./group-a-part2";
@@ -29,6 +34,11 @@ for (const example of GROUP_A_CLOSURE) {
 }
 
 export function getUsCalculatorContent(slug: string): UsCalculatorContent | undefined {
+  if(slug==='vacuum-pressure-converter')return US_VACUUM_CONTENT;
+  if(US_EV_CONTENT[slug])return US_EV_CONTENT[slug];
+  if(US_STORAGE_CONTENT[slug])return US_STORAGE_CONTENT[slug];
+  if (US_HVAC_CONTENT[slug]) return US_HVAC_CONTENT[slug];
+  if (slug === 'server-rack-power') return US_RACK_CONTENT;
   return reviewUs12d4PublicContent(slug, US_CONTENT[slug] ?? contentFromSpec(slug));
 }
 

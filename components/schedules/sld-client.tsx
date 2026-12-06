@@ -11,7 +11,7 @@ import { persist } from "@/lib/storage/persist";
 import { pushRecentTool } from "@/lib/storage/local";
 
 type Draft = { nodes: SldNode[]; edges: SldEdge[] };
-const store = persist<Draft>("voltdesk:sld-draft", {
+const initialDraft: Draft = {
   nodes: [
     { id: "N1", kind: "utility", name: "한전 인입", calculatorHref: SLD_KIND_LINKS.utility },
     { id: "N2", kind: "transformer", name: "TR-1", calculatorHref: SLD_KIND_LINKS.transformer },
@@ -21,15 +21,24 @@ const store = persist<Draft>("voltdesk:sld-draft", {
     { id: "E1", from: "N1", to: "N2", kind: "cable" },
     { id: "E2", from: "N2", to: "N3", kind: "bus" },
   ],
-});
+};
+const store = persist<Draft>("voltdesk:sld-draft", initialDraft);
 
 export function SldClient() {
-  const [draft, setDraft] = useState<Draft>(store.load());
+  const [draft, setDraft] = useState<Draft>(initialDraft);
+  const [loaded, setLoaded] = useState(false);
   const formula = getFormulaById("formula-sld");
   useEffect(() => {
+    const saved = store.load();
+    queueMicrotask(() => {
+      setDraft(saved);
+      setLoaded(true);
+    });
     pushRecentTool("tool-sld");
   }, []);
-  useEffect(() => store.save(draft), [draft]);
+  useEffect(() => {
+    if (loaded) store.save(draft);
+  }, [draft, loaded]);
 
   function addNode(kind: SldKind) {
     const id = `N${draft.nodes.length + 1}`;

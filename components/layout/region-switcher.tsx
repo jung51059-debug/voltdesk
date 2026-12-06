@@ -28,7 +28,7 @@ export function RegionSwitcher() {
       prefetch={false}
       className="inline-flex min-h-11 max-w-[9rem] items-center justify-center rounded-full border border-border bg-surface px-2.5 text-sm text-muted hover:text-ink sm:max-w-none sm:px-3"
       aria-label={
-        region === "KR" ? "Switch to United States site" : "Switch to South Korea site"
+        `${other}: ${label} — ${region === "KR" ? "Switch to United States site" : "Switch to South Korea site"}`
       }
     >
       <span className="truncate sm:hidden">{other}</span>

@@ -1,6 +1,5 @@
 import {UsGuidePanel} from './us-guide-panel';
 import {JsonLd} from '@/components/seo/json-ld';
-import {faqJsonLd} from '@/lib/seo';
 import {getUsCalculatorContent} from '@/lib/us/content/registry';
 import {buildUsToolPresentation} from '@/lib/us/tool-presentation';
 import {usCalculatorJsonLd} from '@/lib/us/seo-calculator';
@@ -19,6 +18,5 @@ export function UsExpansionEditorial({slug}:{slug:string}) {
    </details>)}
   </section>
   <JsonLd data={usCalculatorJsonLd(tool)}/>
-  <JsonLd data={faqJsonLd(content.faqs)}/>
  </section>;
 }

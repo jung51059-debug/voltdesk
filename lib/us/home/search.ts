@@ -7,11 +7,13 @@ export type UsHomeSearchItem = {
   kind: "Calculator" | "Guide" | "Workspace";
   terms: string[];
   aliases?: string[];
+  publication?: 'approved' | 'pending';
 };
 
 export function describeUsSearchCatalog(items: UsHomeSearchItem[]) {
   const count = (kind: UsHomeSearchItem['kind']) => items.filter(item => item.kind === kind).length;
-  return `Search ${count('Calculator')} published calculators, ${count('Guide')} guides, and ${count('Workspace')} workspaces.`;
+  const visibility = items.some(item => item.publication === 'pending') ? 'preview' : 'published';
+  return `Search ${count('Calculator')} ${visibility} calculators, ${count('Guide')} guides, and ${count('Workspace')} workspaces.`;
 }
 
 export const normalizeUsQuery = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");

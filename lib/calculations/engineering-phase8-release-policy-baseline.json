@@ -1,0 +1,99 @@
+{
+  "scenario": "B",
+  "approvedAt": "2026-12-06T06:48:00.000Z",
+  "parentHead": "a36e7afb4ede1ec39f4bbd883c281da196e99356",
+  "priorSourceDigest": "fe265807b3603cd59285f4bf73e7f4c1444b200c9f10bab3d5708374dcd16e8f",
+  "approvalScope": [
+    "formula-review VERIFIED for nine US calculators",
+    "release-allowlist +9 calculators +3 categories",
+    "hreflang +13 reciprocal pairs",
+    "local commit only; no push or deployment"
+  ],
+  "counts": {
+    "before": {
+      "usPublicCalculators": 50,
+      "usHreflangPairs": 40,
+      "krPublicCalculators": 82,
+      "usRoutable": 74,
+      "combinedPublicCalculators": 132,
+      "usSitemapPublic": 210,
+      "usIndexable": 64,
+      "usSearchFiltered": 81,
+      "usHomeSearch": 50
+    },
+    "after": {
+      "usPublicCalculators": 59,
+      "usHreflangPairs": 53,
+      "krPublicCalculators": 82,
+      "usRoutable": 74,
+      "combinedPublicCalculators": 141,
+      "usSitemapPublic": 222,
+      "usIndexable": 76,
+      "usSearchFiltered": 93,
+      "usHomeSearch": 70,
+      "krSitemap": 146,
+      "unifiedSitemap": 222
+    }
+  },
+  "historicalPublicCalculatorPaths": "engineering-data-center-baseline.json#publicCalculators",
+  "historicalHreflangPairs": 40,
+  "newCalculatorPaths": [
+    "/us/tools/facility/server-rack-power",
+    "/us/tools/facility/tons-refrigeration-to-kw",
+    "/us/tools/facility/chiller-cop",
+    "/us/tools/facility/chilled-water-flow",
+    "/us/tools/facility/battery-round-trip-efficiency",
+    "/us/tools/facility/battery-c-rate",
+    "/us/tools/facility/ev-charging-time",
+    "/us/tools/facility/ev-charger-amperage",
+    "/us/tools/facility/vacuum-pressure-converter"
+  ],
+  "newCategoryPaths": [
+    "/us/tools/categories/data-center",
+    "/us/tools/categories/hvac-cooling",
+    "/us/tools/categories/ev-charging"
+  ],
+  "newHreflangPairs": [
+    { "krPath": "/tools/facility/server-rack-power", "usPath": "/us/tools/facility/server-rack-power" },
+    { "krPath": "/tools/facility/tons-refrigeration-to-kw", "usPath": "/us/tools/facility/tons-refrigeration-to-kw" },
+    { "krPath": "/tools/facility/chiller-cop", "usPath": "/us/tools/facility/chiller-cop" },
+    { "krPath": "/tools/facility/chilled-water-flow", "usPath": "/us/tools/facility/chilled-water-flow" },
+    { "krPath": "/tools/facility/battery-round-trip-efficiency", "usPath": "/us/tools/facility/battery-round-trip-efficiency" },
+    { "krPath": "/tools/facility/battery-c-rate", "usPath": "/us/tools/facility/battery-c-rate" },
+    { "krPath": "/tools/facility/ev-charging-time", "usPath": "/us/tools/facility/ev-charging-time" },
+    { "krPath": "/tools/facility/ev-charger-amperage", "usPath": "/us/tools/facility/ev-charger-amperage" },
+    { "krPath": "/tools/facility/vacuum-pressure-converter", "usPath": "/us/tools/facility/vacuum-pressure-converter" },
+    { "krPath": "/tools/facility/ev-charging-cost", "usPath": "/us/tools/facility/ev-charging-cost" },
+    { "krPath": "/tools/categories/data-center", "usPath": "/us/tools/categories/data-center" },
+    { "krPath": "/tools/categories/hvac-cooling", "usPath": "/us/tools/categories/hvac-cooling" },
+    { "krPath": "/tools/categories/ev-charging", "usPath": "/us/tools/categories/ev-charging"
+    }
+  ],
+  "heldCalculatorPathsUnchanged": [
+    "/us/tools/electrical/thd",
+    "/us/tools/electrical/harmonic-filter",
+    "/us/tools/electrical/transformer-parallel",
+    "/us/tools/electrical/lux",
+    "/us/tools/electrical/solar-pv",
+    "/us/tools/electrical/soil-resistivity",
+    "/us/tools/electrical/soft-starter",
+    "/us/tools/facility/phase-unbalance",
+    "/us/tools/facility/generator-load-test",
+    "/us/tools/electrical/vfd-sizing",
+    "/us/tools/facility/generator-sizing",
+    "/us/tools/facility/generator-start-vd",
+    "/us/tools/electrical/grounding-rod",
+    "/us/tools/electrical/short-circuit",
+    "/us/tools/electrical/protection-relay"
+  ],
+  "workspacePolicyUnchanged": [
+    "/us/workspaces/load-flow",
+    "/us/workspaces/sld",
+    "/us/workspaces/load-schedule",
+    "/us/workspaces/cable-schedule"
+  ],
+  "pueHreflangPairRetained": {
+    "krPath": "/tools/facility/data-center-pue",
+    "usPath": "/us/tools/facility/data-center-pue"
+  }
+}

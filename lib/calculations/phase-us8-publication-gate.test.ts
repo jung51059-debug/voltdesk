@@ -8,7 +8,7 @@ import {US_PUBLISHED_GUIDES} from '@/lib/us/guides/published-guides';
 import {proxy} from '../../proxy';
 it('allowlist is exactly the reviewed technical surface, including PARTIAL SLD and excluding load flow',()=>{
  const ready=inventory.filter(r=>r.status.startsWith('READY_'));
- expect(ready).toHaveLength(92);expect(ready.filter(r=>r.proposedIndex)).toHaveLength(64);
+ expect(ready).toHaveLength(104);expect(ready.filter(r=>r.proposedIndex)).toHaveLength(76);
  expect(ready.filter(r=>r.kind==='calculator').map(r=>r.path.split('/').pop()).sort()).toEqual(US_FORMULA_REVIEWS.filter(r=>r.status==='VERIFIED').map(r=>r.slug).sort());
  expect(ready.filter(r=>r.kind==='guide').map(r=>r.path.split('/').pop()).sort()).toEqual(US_PUBLISHED_GUIDES.filter(r=>r.verificationStatus==='VERIFIED').map(r=>r.slug).sort());
  expect(ready.filter(r=>r.kind==='workspace').map(r=>r.path)).toEqual(['/us/workspaces/sld','/us/workspaces/load-schedule','/us/workspaces/cable-schedule']);
@@ -42,5 +42,5 @@ it('a protected preview artifact fails closed after an accidental production pro
  vi.stubEnv('AMPORY_US_BUILD_MODE','protected-preview');try{expect(usRuntimeMode({VERCEL:'1',VERCEL_ENV:'production'})).toBe('disabled');expect(usRuntimeMode({VERCEL:'1',VERCEL_ENV:'preview'})).toBe('disabled');expect(usRuntimeMode({VERCEL:'1',VERCEL_ENV:'preview',VERCEL_PROJECT_ID:'prj_yiJVIAEYHjzA3PALYFjtdfSRFW7a',AMPORY_US_PREVIEW_PROTECTED:'true'})).toBe('protected-preview');}finally{vi.unstubAllEnvs();}
 });
 it('public search filters technical and policy holds while preserving raw inventories',async()=>{
- vi.stubEnv('AMPORY_US_BUILD_MODE','public');vi.resetModules();try{const {US_SEARCH_INDEX}=await import('@/lib/us/search-index');expect(US_SEARCH_INDEX).toHaveLength(81);for(const row of US_SEARCH_INDEX)expect(usAccessDecision(row.href,'public').allowed).toBe(true);}finally{vi.unstubAllEnvs();vi.resetModules();}
+ vi.stubEnv('AMPORY_US_BUILD_MODE','public');vi.resetModules();try{const {US_SEARCH_INDEX}=await import('@/lib/us/search-index');expect(US_SEARCH_INDEX).toHaveLength(93);for(const row of US_SEARCH_INDEX)expect(usAccessDecision(row.href,'public').allowed).toBe(true);}finally{vi.unstubAllEnvs();vi.resetModules();}
 });

@@ -1,0 +1,359 @@
+{
+  "note": "Phase5 pre-implementation full logical tool fingerprints and immutable normalized source hashes. Independent numerical expectations are separate.",
+  "tools": [
+    {
+      "slug": "single-phase-current",
+      "sha256": "59a34e444dee54a0e9305cc18b4f810cff2c85d483ec08e82f6830449eff1d27"
+    },
+    {
+      "slug": "three-phase-current",
+      "sha256": "e62a533474b7f30cfc88934ec0c13517c47d6890a16955a4f9f20193220547f7"
+    },
+    {
+      "slug": "contract-power-current",
+      "sha256": "81d63e3bc9b5d786def54014ae7dcc47f19ebb5845afea3f2c75e8af1cf5b354"
+    },
+    {
+      "slug": "power-strip-capacity",
+      "sha256": "ade63b5d89165e69623aacd86de84009fc989fbb4a9c08ee0d50cbaa8a2f02b3"
+    },
+    {
+      "slug": "amp-to-kw",
+      "sha256": "8e3ec8450eeb2758df567f25e0bf034d21f491a7fa35469f308c05b134e7f1d4"
+    },
+    {
+      "slug": "kw-kva-hp",
+      "sha256": "7f21878bc932c6650fa228f34f56aba01b8805da8164374a6fa33540da0ab6a9"
+    },
+    {
+      "slug": "power-factor",
+      "sha256": "4a2444017cf802f04735651ea2ee16611a977406325824f111843665127ccad7"
+    },
+    {
+      "slug": "transformer-load",
+      "sha256": "7dd13a5aa8c5dfac83e8bbe9d544dcca097699eb508563140545d028f8553cc0"
+    },
+    {
+      "slug": "voltage-drop",
+      "sha256": "56419862a322322e563adfa90c2e0ae86b66b43147f4f54eba3d84aeb09bc4f0"
+    },
+    {
+      "slug": "path-voltage-drop",
+      "sha256": "d460f959e965b37da4c74b975c7ab92c102c67576698ef9ccb6449f751c55023"
+    },
+    {
+      "slug": "cable-resistance",
+      "sha256": "ca69e63c579b54e9e6d5a66fb6c24ba4e78095a00148bd58d285c34be55185f2"
+    },
+    {
+      "slug": "breaker-current",
+      "sha256": "6396ad20336765ded2dc0c8f3dc5ff4be9aa4f2d8c2e9229b9171c377d021faf"
+    },
+    {
+      "slug": "ups-backup-time",
+      "sha256": "7a1a7475ae4912e0415da5610a8907fa330bc98136c51e0abf27ec12fae489f1"
+    },
+    {
+      "slug": "ups-capacity",
+      "sha256": "610097340234fe8a290c2d0fcb67fc559ac51c38a889837d765ec509358b8036"
+    },
+    {
+      "slug": "generator-load",
+      "sha256": "bd772bb01a5b9097aedc64d5cacaf9152bd01786594221977bf4aa9c5815f2df"
+    },
+    {
+      "slug": "monthly-energy",
+      "sha256": "3f9d94fbad014955cba1ff15b7b6b79bcc7d3077751945d69e65499ab5750878"
+    },
+    {
+      "slug": "cable-impedance",
+      "sha256": "ba863a5281359d0ed58a7702646c9114ba44f7fc1226cd35bf81b6a660997a01"
+    },
+    {
+      "slug": "rlc-impedance",
+      "sha256": "56391e64b5024e6633ccd152f053337b3ea83459912287b9398f09765aeced0d"
+    },
+    {
+      "slug": "transformer-impedance",
+      "sha256": "7b14a1e7917d8c73ec6a3f504c0a19ad7848919ce89b688a2b1287fbf16d2037"
+    },
+    {
+      "slug": "motor-current",
+      "sha256": "cf37e3224cd329bee5c5c43e76fa5e01d806ee49934655ed08db7bb253e5b51b"
+    },
+    {
+      "slug": "motor-slip",
+      "sha256": "63bed4654c1082a20d2448acaedf2a00f2aa36855e74dcc955e2361a3ebec67b"
+    },
+    {
+      "slug": "motor-starting",
+      "sha256": "b0fe6dce63303d62d71f8a22df866323deb18edb45ff82d2abfe7e85a592d72e"
+    },
+    {
+      "slug": "motor-acceleration",
+      "sha256": "71c44242cdc2a1976cb0f52dded9cea4c9d10cc772ef4bbd66237931cdeeff00"
+    },
+    {
+      "slug": "power-factor-correction",
+      "sha256": "ffcc87dc8590da3a105c858eec45dcf1d0275aa597bc005639bdba35c4864470"
+    },
+    {
+      "slug": "power-triangle",
+      "sha256": "4fa1730818c69947e57209c68b252e479740aa291d12dc3ce5891aa9ae14e220"
+    },
+    {
+      "slug": "thd",
+      "sha256": "680c2abf451db4f5c62879ee89632635cf67a1c7c66bd1faf3a9394ef4aeebc6"
+    },
+    {
+      "slug": "harmonic-filter",
+      "sha256": "9355395ee64ef4b0b3398caa4bc546e04bd1d02bb9a8ae5c1afd0718ef1a8c97"
+    },
+    {
+      "slug": "cable-sizing",
+      "sha256": "f381175525bbdbd37d75486aa133066cc0eb5300791f87b8a163b1c6c9c3c61e"
+    },
+    {
+      "slug": "cable-parallel",
+      "sha256": "57b5d56dc8049860ea0e73a1951204a27293e480037f20fc6d56780506eb2d5e"
+    },
+    {
+      "slug": "cable-ampacity",
+      "sha256": "3dbea29a391f07c5661169f6c434cd389ec92443711084a277e11b9eb571f27b"
+    },
+    {
+      "slug": "busbar",
+      "sha256": "1ce694a0c1fefd0a38cce8d09c0f358824c22c33033dc6f10a37382c46dbc84e"
+    },
+    {
+      "slug": "transformer-sizing",
+      "sha256": "3ba2e5745d43b32fb5f91f36db5eeb293bf6558a5f887faf749c99d29f094f83"
+    },
+    {
+      "slug": "transformer-current",
+      "sha256": "2bfa056c44023f826de551afddb40534f3806daba6cf0ed454ea278b4ae0de43"
+    },
+    {
+      "slug": "transformer-parallel",
+      "sha256": "a524a522bedd7ea453c970148a3cfe508c7850db511259b20841551a2fe77ad3"
+    },
+    {
+      "slug": "transformer-loss",
+      "sha256": "df034ba7e734380d9516b104c606f78baa87bbaefa487ed2b71c270bfcd7cdd3"
+    },
+    {
+      "slug": "short-circuit",
+      "sha256": "f7b51df5206e6e69d8863ec64a4df47fc92affdfaf4f6939ea2ef551092e5155"
+    },
+    {
+      "slug": "ct-ratio",
+      "sha256": "bfe1d9069c1ffabf8161387bd3a8b573459f482ac74a140f9382581f0aa9bbcd"
+    },
+    {
+      "slug": "pt-ratio",
+      "sha256": "e3c2bbe3789bf52256f44841b78579ed936203cd5dddcd3cb1ad453b0b174804"
+    },
+    {
+      "slug": "vfd-sizing",
+      "sha256": "b6fc3308bc03638ab18d2880c6ea2f8ffdc4f485876dbae4d099da6ae7cf94db"
+    },
+    {
+      "slug": "soft-starter",
+      "sha256": "4fbad0652966cd542b5f6dea19ce64dcaac707cc0ae04bd82437d9462eb19a00"
+    },
+    {
+      "slug": "protection-relay",
+      "sha256": "4c2522feecfeaaea9eec22be0857f0748466548b7b83671ff19170b421b2b736"
+    },
+    {
+      "slug": "lux",
+      "sha256": "8f16def4c6038eeb176825fddaa502d08960d26a58a4790cc336baf05224e920"
+    },
+    {
+      "slug": "lighting-density",
+      "sha256": "e61540b30d6a72c96d580449d83e86d1f57eba380356750e08e2d24928feede5"
+    },
+    {
+      "slug": "solar-pv",
+      "sha256": "df753d349b80bc8ce0d87d05eff73576b8aa68c900217694f3e1777188803a27"
+    },
+    {
+      "slug": "grounding-rod",
+      "sha256": "c116fe4b0f0d4a7ee3b5525c6b5619b98a70f2cd194fdbd1a7af3f1ef38ff688"
+    },
+    {
+      "slug": "soil-resistivity",
+      "sha256": "2c8d38563464820fc8f0c764f9c6e846e49540ff28bbabd93e882059c635ca1a"
+    },
+    {
+      "slug": "earth-conductor",
+      "sha256": "db0696e13746dc789ec4ea84f3ffe0c6070fd64c75227e72df09229e1d9ab272"
+    },
+    {
+      "slug": "spd-helper",
+      "sha256": "51b22742b70579bd01fad81714b6a805782fc084fa49fe2520a690359b041c4b"
+    },
+    {
+      "slug": "generator-sizing",
+      "sha256": "468ee26aa5955a4269fa5e8e6acbab856a82a378a8442ee5955a54dffdef44b8"
+    },
+    {
+      "slug": "generator-fuel",
+      "sha256": "f45a463d6247d6a5d66fdef1fd6f23140bc9ae0634c2507ef7cf3de9a013c428"
+    },
+    {
+      "slug": "generator-start-vd",
+      "sha256": "1344f91df0ea19fcd648e0f98a555a6fffb0a78b631515d3157e57ff2dec8867"
+    },
+    {
+      "slug": "battery-capacity",
+      "sha256": "d42788e71756db26841c02ae5833bb10635a2a34abc39c939ebf08e6da4762b3"
+    },
+    {
+      "slug": "equipment-load",
+      "sha256": "ee5899167288cb6225eca847dd202ff7d9a2f16a56ade90d4f1711858db1731c"
+    },
+    {
+      "slug": "energy-intensity",
+      "sha256": "b8f3c43d3306a75e0d47dfcea5005fb77a458ddbd70ef4e350b1fcc9a28a72cc"
+    },
+    {
+      "slug": "energy-cost",
+      "sha256": "82d210c77580e6dbecdfda0afd4a64ead5a49bc77429acf88a8df20326b03bc9"
+    },
+    {
+      "slug": "pm-interval",
+      "sha256": "978553c9c3eba35f1ab3f46e99e1db6ef74118befb405d4149255f55140d902d"
+    },
+    {
+      "slug": "yoy-energy",
+      "sha256": "766b7d3092384ea4990253dfaf1aa85e214df263b23459c48207bb8061e5b6e2"
+    },
+    {
+      "slug": "load-schedule",
+      "sha256": "8c7b498c03c8c50343d7ef8f826aeb1b0cfe9cec31e3f093852ab66c77a6ce39"
+    },
+    {
+      "slug": "cable-schedule",
+      "sha256": "925a9424f55a70200390dba14cb4411c32cd6a6262abd7e3cde7b7da97794aa0"
+    },
+    {
+      "slug": "panel-schedule",
+      "sha256": "4e0dcd5582f56ec61449c9734d661fa3cf591b8f458d71a6ce491327f3aa5019"
+    },
+    {
+      "slug": "load-flow",
+      "sha256": "149420e6b2032fb64a18ff3d12931a50e7ff5bd85d30e63cc3df1ea7ab452ebc"
+    },
+    {
+      "slug": "arc-flash",
+      "sha256": "e14988cd690e12f4c15cc7066517747ec293e983fec7ea85c7ab5999663f9a7c"
+    },
+    {
+      "slug": "lightning-risk",
+      "sha256": "c0f4b769d4d3de020d30c57686193e57621e1a1821a31833c83ede38a098adcd"
+    },
+    {
+      "slug": "sld",
+      "sha256": "8f9d8fcdeb9b4c89ccfc691200bf1073ebe13f6a0ace0443aedc6d67c9758d3c"
+    },
+    {
+      "slug": "field-compare",
+      "sha256": "59c964e6545fd4b7e39142f64e66bcfb9ac3eb14d5c833ed6d2c036827edc765"
+    },
+    {
+      "slug": "phase-unbalance",
+      "sha256": "98f22850a02807265a4332d90cae90ed68421b76063502bf6ea22df317ddae57"
+    },
+    {
+      "slug": "generator-load-test",
+      "sha256": "5f46dc4e4b4a900b828690f90a502a3b55dad8201b1e38124fb95eed88e5fd31"
+    },
+    {
+      "slug": "duty-cycle",
+      "sha256": "009b869070a534c27d30288c9d0aed4c600913a172f5de836dec9cd13fd95e3b"
+    },
+    {
+      "slug": "sensor-calibration",
+      "sha256": "9d65c8991e92f117c9213670f09f7a365954922939d37dfa14d91b515091238c"
+    },
+    {
+      "slug": "trend-analysis",
+      "sha256": "02d543ebdab45998c6eb7a874bbfb2abebdc2ec143ee02934f8907d4ef7ca3f4"
+    },
+    {
+      "slug": "retrofit-compare",
+      "sha256": "74fb3485d7069193f8cc978c3132b75b16de7f72a6c1b35dd77a0050572cbf2b"
+    },
+    {
+      "slug": "data-center-pue",
+      "sha256": "8cfaaa2d67e28b9cdd99c032693e36259afba4c2f5faf5573ed88b49e027f085"
+    },
+    {
+      "slug": "server-rack-power",
+      "sha256": "38479987b90b0993954f2d3676c511a6baeb5b91a2e02ba4f2a35542591814a4"
+    },
+    {
+      "slug": "tons-refrigeration-to-kw",
+      "sha256": "83a7f4b50b85a540088be0e0d068ec1052f0aaa30291df1d288dca40bcf4e658"
+    },
+    {
+      "slug": "chiller-cop",
+      "sha256": "d88aad9504e7ef2b41e36162cf402e34eb4e048d4e84051042952b93ed78bdb7"
+    },
+    {
+      "slug": "chilled-water-flow",
+      "sha256": "1b029e7acd7072e47fc7efced6f2df059cb639c70cbdebc145ad143d34a39729"
+    },
+    {
+      "slug": "battery-round-trip-efficiency",
+      "sha256": "2d57021a5716d24dad9a40f2af43fb59b33b60bba0fd152af83b8ed897642a78"
+    },
+    {
+      "slug": "battery-c-rate",
+      "sha256": "bd48f0c7d11e622200614767f17f5383d4f8592ff9b6e51470ba994dfad79629"
+    },
+    {
+      "slug": "ev-charging-time",
+      "sha256": "82856a6b41332fe59bd9d90f71bdd967f3907d53dc2feee04748b54688a4f956"
+    },
+    {
+      "slug": "ev-charging-cost",
+      "sha256": "4819b7c7fe3594fccebebd8db3f3e01d3bf25edd0549435bfb75f2786da4a46e"
+    },
+    {
+      "slug": "ev-charger-amperage",
+      "sha256": "b89672e3895bf1081ba13d6a0173bd34b56928fa3ba1930ba2907b7bbb8041ab"
+    }
+  ],
+  "hashes": {
+    "lib/calculations/facility-extra.ts": "769d182a321057bc41dc0354bef6463999ff166190487e1641a144d64ced7c98",
+    "lib/calculations/schemas-extra.ts": "ccd25ae5d40691ec2a0d7af2bbb8ed633768f9a9253c999589f7810d59bbdfdf",
+    "lib/calculations/engines.ts": "03d436da1bf1100349195abaf0544e599e770aa32615ae6b1fd109d5528be7f6",
+    "lib/us/validated-calculators.ts": "eefdd7bea24dbae31bc580e472b39958f650940e41a376292df889baa4e3c18c",
+    "components/calculators/us/us-validated-calculator.tsx": "c53e7be18c620a85ee6a4a099b764f9c5c5991bbcd01b512147238ba8a704043",
+    "lib/data/tools-extra.ts": "69e69627190b78007521a00a3806c5be56191c3dedc115a92c48c108f78bb674",
+    "lib/us/group-b-tools.ts": "cdf584ebf9d768239267d3865bb97e9ddeeabbc1cb3aa8253197fb04250875e4",
+    "lib/seo.ts": "b669a7c39ab625ff7cf228b1b8dcc1331107ad50334d91428d1d12ec783daf7b",
+    "lib/seo-us.ts": "2f1e67bfc6771c0279e170aaa02bbd6db7ef55d085b3fbf54be1f77d32a5d711",
+    "lib/us/release-allowlist.json": "ecb41bffeca3e5eec0aa39b23a07feff47b78a47969d0e56dd7849cc635611da",
+    "proxy.ts": "95edb7902a4d5918ef7851816c56e51ac9a837726f2b27e147057d57914d3319",
+    "lib/calculations/engineering-data-center.ts": "2fab083bb91360eb4f9d84ac9ecf76929b186e2ad7a7ec61dcf698c570828403",
+    "components/calculators/data-center-page.tsx": "e543598544b59cadf1b69472ab0da565aeecff9a0e087f972fa73ab3bd7ff2fd",
+    "lib/calculations/engineering-hvac.ts": "50fa0e9f3c4a9a891bac664b2db5e7184ac658d0bd8c618680e644e8e7147d71",
+    "components/calculators/hvac-calculator.tsx": "501fb884fba953accd2d8cbe47eb178c05779bacce08114028c6f08c891ab327",
+    "components/calculators/hvac-page.tsx": "dadcf3566af186fa35ab161b15a35980cc4b1948227bc4c72978f7fd4ef189cd",
+    "lib/us/ev-charging-cost.ts": "9575615f594ce36e2c74ce8d4781b7bd024f101a3f018797d1f168eb158820da",
+    "components/calculators/us/us-f12-search-demand.tsx": "b6d8f83a869b92b30acefc204fbbe150fafbd38d6097c197446e9797d94b29d2",
+    "lib/calculations/engineering-ev-charging.ts": "e9d5d30ef7973e7085e246f04df5d730c83baef4bf24e7fc91ca610764f13b03",
+    "lib/data/ev-charging-tools.ts": "05d70b953fb66f367539082c65dd20db863b9d2770aea9561dfb81b3ee02427c",
+    "lib/data/hvac-tools.ts": "4676b862c4d2f1f111e99b34818b9077b4b3814ae635c2ac1b67976bdadcef43",
+    "components/calculators/ev-charging-calculator.tsx": "7bf8410c9acafa6b5a1556c7695b8e7075aa4ae98017631a4315bfc82e1a0612",
+    "components/calculators/ev-charging-page.tsx": "317a7514a5eede68b78834b104dd47cc8634db03c9a63736bcbc1dd136f8d5b5",
+    "components/calculators/ev-cost-modes.tsx": "244eb004edcf31f374e2143f6732f2a4cc5507fc48c0bc4bc3e0db392437cfac",
+    "components/calculators/energy-storage-calculator.tsx": "60b790b61dd0eec77724704f5492f43e4e065937f074e7957d85e42420f8eed9",
+    "components/calculators/energy-storage-page.tsx": "79710913ffc20f51ead9f7b6b53246a22cba1a036ea403a41b39f4117dc859ee",
+    "lib/us/release-gate.ts": "db0190def0982c31cea1f79c445fc4694aa64cd37724c05890fce15a0d6e57f9",
+    "lib/us/release-seo.ts": "7889ed3424dd47feb11c2a6df3da1d6e8535bd778a83cda9a6fba2bec3ebbf33"
+  }
+}

@@ -660,6 +660,78 @@
     "proposedIndex": true
   },
   {
+    "path": "/us/tools/facility/server-rack-power",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/tons-refrigeration-to-kw",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/chiller-cop",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/chilled-water-flow",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/battery-round-trip-efficiency",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/battery-c-rate",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/ev-charging-time",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/ev-charger-amperage",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/facility/vacuum-pressure-converter",
+    "kind": "calculator",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/categories/data-center",
+    "kind": "category",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/categories/hvac-cooling",
+    "kind": "category",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
+    "path": "/us/tools/categories/ev-charging",
+    "kind": "category",
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
+  },
+  {
     "path": "/us/references/how-many-solar-panels",
     "kind": "guide",
     "status": "READY_FOR_RELEASE",

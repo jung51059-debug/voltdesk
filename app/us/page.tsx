@@ -51,10 +51,10 @@ export default function UsHomePage() {
       <HomeSection id="us-featured-heading" title="Featured calculators" description="An editorial selection of practical starting points for current, power, motors, and transformers." href="/us/tools" linkLabel="View all calculators">
         <div className={cards}>{home.featured.map(item => <UsHomeCard key={item.id} item={item} />)}</div>
       </HomeSection>
-      <HomeSection id="us-categories-heading" title="Browse by category" description="Choose a topic with published calculators. Counts reflect the tools listed in each category." href="/us/tools/electrical" linkLabel="Explore electrical tools">
+      <HomeSection id="us-categories-heading" title="Browse by category" description={home.preview ? 'Choose a topic in this private preview. Counts include calculators awaiting publication review.' : 'Choose a topic with published calculators. Counts reflect the tools listed in each category.'} href="/us/tools/electrical" linkLabel="Explore electrical tools">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{home.categories.map(category => <Link key={category.id} href={category.href} className="min-w-0 rounded-2xl border border-border bg-card p-5 hover:border-border-strong">
           <span className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-info text-primary"><CategoryIcon name={category.icon} className="size-5" /></span><span className="text-lg font-semibold">{category.title}</span></span>
-          <p className="mt-3 text-sm font-medium text-primary">{category.count} published {category.count === 1 ? "calculator" : "calculators"}</p>
+          <p className="mt-3 text-sm font-medium text-primary">{category.count} {home.preview ? 'preview' : 'published'} {category.count === 1 ? "calculator" : "calculators"}</p>
           <p className="mt-2 text-base leading-7 text-muted">{category.description}</p>
         </Link>)}</div>
       </HomeSection>

@@ -1,0 +1,16 @@
+{
+  "vitest": { "command": "npx vitest run", "tests": 2062, "passed": 2062, "envNote": "AMPORY_US_BUILD_MODE must be unset for KR-only sitemap tests" },
+  "tsc": { "command": "npx tsc --noEmit", "exitCode": 0 },
+  "eslint": { "command": "npm run lint", "exitCode": 0 },
+  "build": { "command": "AMPORY_US_BUILD_MODE=public npm run build", "exitCode": 0, "cache": "removed .next and .next-webpack before retry" },
+  "cleanCheckout": {
+    "root": "C:/Users/ksal3/flutter-test/electric-phase2-safety-20261204/test",
+    "syncedPaths": 185,
+    "sampleTests": [
+      "lib/calculations/engineering-phase8-release-policy.test.ts",
+      "lib/calculations/phase-us5-deliverables.test.ts",
+      "lib/calculations/phase-us6-route-inventory.test.ts"
+    ],
+    "result": "PASS"
+  }
+}

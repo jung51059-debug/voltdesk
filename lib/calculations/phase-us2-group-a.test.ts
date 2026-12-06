@@ -33,12 +33,12 @@ describe("Phase US-2 Group A", () => {
 
   it("KR sitemap unchanged (132, no /us)", () => {
     const paths = sitemapEntries();
-    expect(paths).toHaveLength(132);
+    expect(paths).toHaveLength(146);
     expect(paths.every((p) => !p.startsWith("/us"))).toBe(true);
   });
 
   it("KR published tool count unchanged", () => {
-    expect(getPublishedTools()).toHaveLength(71);
+    expect(getPublishedTools()).toHaveLength(82);
   });
 
   it("pathname wins over spoofed region header concept", () => {

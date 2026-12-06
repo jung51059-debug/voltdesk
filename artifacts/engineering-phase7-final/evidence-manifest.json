@@ -1,0 +1,936 @@
+{
+  "phase": "Phase7",
+  "sealedAt": "2026-12-06T03:42:02.722Z",
+  "head": "a36e7afb4ede1ec39f4bbd883c281da196e99356",
+  "sourceDigest": "fe265807b3603cd59285f4bf73e7f4c1444b200c9f10bab3d5708374dcd16e8f",
+  "sourceFiles": 611,
+  "report": {
+    "file": "AMPORY-CALCULATOR-EXPANSION-PHASE7-REPORT.md",
+    "bytes": 30325,
+    "sha256": "284b8b0379d60dff391dd03459a88e6702880631533789109e8562562e028ea6"
+  },
+  "files": [
+    {
+      "file": "baseline-accessibility.json",
+      "bytes": 89908,
+      "sha256": "8ce3e29730822a202ecb267ced1fa135c610df14436d1ccdc4636f8f5d4533a8"
+    },
+    {
+      "file": "baseline-lighthouse-medians.json",
+      "bytes": 4005,
+      "sha256": "d8ff156604eb9abcfbbbd4f8b15e32f1c0a89761530a5e1f5fb5cf87811921d0"
+    },
+    {
+      "file": "baseline-lighthouse.json",
+      "bytes": 327330,
+      "sha256": "0a5e05a952a752ab5f76ff6f23d1158175437e3e662d76ea5612a13fe77d2b76"
+    },
+    {
+      "file": "baseline-profile-cleanup.json",
+      "bytes": 241,
+      "sha256": "d6c445c4f1f289d8c34a6754657d546fcc6334f176ee4d9c9bcdb8fa9ebce335"
+    },
+    {
+      "file": "baseline-test-summary.json",
+      "bytes": 157,
+      "sha256": "d2cc29fe411f956f55ae9a99123308e73ffd9f3a1fef8fdcf43096380348459c"
+    },
+    {
+      "file": "browser/browser-results.json",
+      "bytes": 9529,
+      "sha256": "bfa89a2c5433000f538990e946a3bf012ababa07e084591283dd947cea7f4079"
+    },
+    {
+      "file": "browser/phase1-regression-browser-results.json",
+      "bytes": 3794,
+      "sha256": "e27314653059cd703bd6dbfaad5300750dc8920c00e05f31b7025e2fdcb5f3b2"
+    },
+    {
+      "file": "browser/phase2-hvac-browser-results.json",
+      "bytes": 5731,
+      "sha256": "af59748f16bee72635a573cc217b9aac71a6afa7e5d134b89403859cb31f4d81"
+    },
+    {
+      "file": "browser/phase3-browser-results.json",
+      "bytes": 5803,
+      "sha256": "dd9acfc4cd5ce4cbbf4b7885749ca7ccdb4c1cd4ceccc1b4defe0f67d83a9493"
+    },
+    {
+      "file": "browser/phase4-browser-results.json",
+      "bytes": 8901,
+      "sha256": "2c1074eab65c01228f117598a4aba0b50a57c445676bc53a167ec2b77cdf1147"
+    },
+    {
+      "file": "browser/vacuum-browser-results.json",
+      "bytes": 3734,
+      "sha256": "c6504110d0ef236e975914ccef14d00ebd36e37c173ee6bab230244cc8c081f2"
+    },
+    {
+      "file": "category-audit-after.json",
+      "bytes": 66620,
+      "sha256": "ad6312abbf604e4b82f9368209e29cca9b5ce6fa3cb11eb74025b01330baf6f2"
+    },
+    {
+      "file": "discovery-ssr-results.json",
+      "bytes": 10682,
+      "sha256": "e38258ccdd57c350ae4ad3ccf70fc80fa100489de2adec7a066f5829dca2b98d"
+    },
+    {
+      "file": "final-accessibility.json",
+      "bytes": 36596,
+      "sha256": "aa9a010278b15a6b22c8dbfb50bbbe0ba14a23427633283e4b8f7bf6c93b9880"
+    },
+    {
+      "file": "final-build-resources.json",
+      "bytes": 8622,
+      "sha256": "f033bbbb8886ab16b6f59e542df155fb134d5303ec390976720af625b1bb19a7"
+    },
+    {
+      "file": "final-checks.json",
+      "bytes": 2310,
+      "sha256": "906519bbdba5971094df2f8dbb40492ba32a130304b9738a2ecb1f4620fb0afd"
+    },
+    {
+      "file": "final-layouts.json",
+      "bytes": 48087,
+      "sha256": "d7997d958ab0fb17f2f93e5054cfb22049ca28c3caf880b99f9415753195c0b2"
+    },
+    {
+      "file": "final-lighthouse-medians.json",
+      "bytes": 4063,
+      "sha256": "d8812a5036c1d8cbf8faeaa08c12704d25f783b1b08aa2fcd82ffa59175a626e"
+    },
+    {
+      "file": "final-lighthouse.json",
+      "bytes": 319467,
+      "sha256": "c903c8d4f465b875442a515d6da7c5e0d447a86cc649b1edafb4f1ac4ad23166"
+    },
+    {
+      "file": "final-profile-cleanup.json",
+      "bytes": 494,
+      "sha256": "e891ee3dfa9dcdc743bc0081a2f8a3945ac612da4cc383dd1f46faba6570335d"
+    },
+    {
+      "file": "final-run.json",
+      "bytes": 6725,
+      "sha256": "dcfcb845c2087549778bccaf2ebd1a4baeaaf92a5a25616cd90582158a630413"
+    },
+    {
+      "file": "final-tests.json",
+      "bytes": 616996,
+      "sha256": "148145a78585ff945399caa2327bbba4bbe516f57ed2d56e9180c4882661fcfa"
+    },
+    {
+      "file": "final-validation.json",
+      "bytes": 740,
+      "sha256": "778c74565f579315c7eba0d5ad3e8bae35821c0cee5ba727950ba80da4d4240b"
+    },
+    {
+      "file": "font-after.json",
+      "bytes": 555,
+      "sha256": "f1eac9096d0a7719d75e2b4147d63b5ebbedc6a27b2a1f2950fd5f0a146bac44"
+    },
+    {
+      "file": "font-before.json",
+      "bytes": 555,
+      "sha256": "f1eac9096d0a7719d75e2b4147d63b5ebbedc6a27b2a1f2950fd5f0a146bac44"
+    },
+    {
+      "file": "functional-results.json",
+      "bytes": 961439,
+      "sha256": "e7cf03b25cf64e52748bb6a06c2176028ed884d8c7f508ba35ef3b8cac0aa154"
+    },
+    {
+      "file": "git-diff-check.json",
+      "bytes": 7995,
+      "sha256": "591a41e24fe62047d7276975b22a8746ad7d8989d226ccb20095e8d2e0059c9b"
+    },
+    {
+      "file": "git-plan.json",
+      "bytes": 40460,
+      "sha256": "a212fefdb6ca68576d2cdb8c3eeaf1fe24f6ca06d7e16425ddec430231826180"
+    },
+    {
+      "file": "http-results.json",
+      "bytes": 94390,
+      "sha256": "69a55ebf8e3f8b21ce7a9e5deae048b1f837b93aa8289a475aa38240d2e4ded7"
+    },
+    {
+      "file": "lighthouse-evidence-normalization.json",
+      "bytes": 20493,
+      "sha256": "3d9f23ea255974bd00961432a4539999af90127f813e09c1d8cb033f5b9c2ec3"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_-1.json",
+      "bytes": 208585,
+      "sha256": "968300d687b23ad4367875433e0ab3d811393f04b1c39b144c81642c2d49eadc"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_-2.json",
+      "bytes": 208452,
+      "sha256": "7cf307e2775b5e00c19eb49368f69ea8266a243b572ee228c3cc692a327cfee3"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_-3.json",
+      "bytes": 208686,
+      "sha256": "f42fd5a1b04cc911d66a1fa4440f4a85082315487c05ba8970833814ce3645ae"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_chilled-water-flow-1.json",
+      "bytes": 195963,
+      "sha256": "69628ae54182de54870bd86796848264277a5657288c36acf7aec63679ce4d47"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_chilled-water-flow-2.json",
+      "bytes": 196632,
+      "sha256": "3356e8ee3cfe2e10f1dec25069ebb7382d0fad294848a283b3433df60e2aa986"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_chilled-water-flow-3.json",
+      "bytes": 196462,
+      "sha256": "d288aaaf3eabf2fed6ad475cf9af8a9c579841a57de0c1e54f9c69596f8aae7f"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ev-charger-amperage-1.json",
+      "bytes": 196229,
+      "sha256": "1cf17a49ceec3d60ff3a5b9aedf95fef3575b98c7027c2f18a92c900a83d49ba"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ev-charger-amperage-2.json",
+      "bytes": 196060,
+      "sha256": "d59445bd8083f42ad07837aef62526dca2cd17ebfb45768806b1cbe0bd5b5772"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ev-charger-amperage-3.json",
+      "bytes": 196251,
+      "sha256": "2b5fade7b41d766acd1f2a281a3dd0c8e915415fd5d1dcf97d74be1693378872"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_server-rack-power-1.json",
+      "bytes": 197294,
+      "sha256": "1458054fd484647b61e79b64c04dbab38fc49932015ae0942a78eeb514407fca"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_server-rack-power-2.json",
+      "bytes": 197180,
+      "sha256": "1343e25b2e601dc7f6b12698efdb3dfbb75158d183586fbb894bb68517a103ee"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_server-rack-power-3.json",
+      "bytes": 197116,
+      "sha256": "864bc16b4bbb53b3b4865f6bde6c52775dd28dc216c6d075cff08108fd143846"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ups-capacity-1.json",
+      "bytes": 213652,
+      "sha256": "a1db3cc8a06a131505ae4c054022aa03188bf87243675a05a01d75ccf0963bb0"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ups-capacity-2.json",
+      "bytes": 213571,
+      "sha256": "efcee0eeb67ff639b5140cce448c8e2c0284bbb57aca47450865b0561e4e7e74"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_ups-capacity-3.json",
+      "bytes": 213778,
+      "sha256": "59a62e666c3155c356eccec5d3d0f523c4c5fdc0aa27abb1875332ed3aff5a69"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_vacuum-pressure-converter-1.json",
+      "bytes": 197193,
+      "sha256": "0dbb98f42a8c271a7289098fead055d36f5b4bc58f3d35e23b0d12db5a91c35c"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_vacuum-pressure-converter-2.json",
+      "bytes": 196989,
+      "sha256": "324af47773fe4da698780a2fd808bce2b1ed06017dbf7349d39afabed43766d1"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools_facility_vacuum-pressure-converter-3.json",
+      "bytes": 196843,
+      "sha256": "d9beef08b87ca38b34f9bdb297055db3dbdcafad856f1f2cb6b24a3385260bab"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools-1.json",
+      "bytes": 223860,
+      "sha256": "f740077916fe48c6015df1ec1fd0981970eeea5b1950d63700b17abf7e783ed2"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools-2.json",
+      "bytes": 222312,
+      "sha256": "6c39283ff51504808f2d32594265e3de506103662cb3eaac1acd5c788f2aa8aa"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_tools-3.json",
+      "bytes": 223307,
+      "sha256": "ec01027e729ff5e438691647deb461c4d4124e7290bca4ed7f1935213263d535"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_data-center-pue-1.json",
+      "bytes": 189756,
+      "sha256": "daf4ae2bbbdc7277454c983e39da1c674e2c47c1328d9cf530daaba96cbe62a7"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_data-center-pue-2.json",
+      "bytes": 189952,
+      "sha256": "edcf553ad07c47710871170f502ad9257db1bf2b9f4bb3db3c28e50d57d8070e"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_data-center-pue-3.json",
+      "bytes": 190016,
+      "sha256": "184ba63ac0fa336c7b81989d085389be49981131599fe2ab5bae67751b1cce4d"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_ev-charging-cost-1.json",
+      "bytes": 186125,
+      "sha256": "b54d92ce25f41ad9a64d754c195ae2949c6ea44f1c53c151b49147e684fccc5f"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_ev-charging-cost-2.json",
+      "bytes": 186246,
+      "sha256": "34b320e01cc6c5500a3d532672bdd68061287655559026856b40fbd809a78ae4"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_ev-charging-cost-3.json",
+      "bytes": 186135,
+      "sha256": "dda4eff7c7b06551fca87a039af633f865cc2930c7b17ba7149e19bd22d2c0ea"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_server-rack-power-1.json",
+      "bytes": 185351,
+      "sha256": "daa74c029c8a51580df045da5523c2fca6fb73cd29778b841528ca0320a85d90"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_server-rack-power-2.json",
+      "bytes": 185279,
+      "sha256": "6596d1d8504c8ad9773e93695725130f471ae3a00d789d890ac7cd9f8831bfae"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_server-rack-power-3.json",
+      "bytes": 185406,
+      "sha256": "e329b3a90d096575f72e3f2d29c9f51f69869beae08b5352c5c727272f17accb"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_vacuum-pressure-converter-1.json",
+      "bytes": 185031,
+      "sha256": "acfda8848117e6e0f3cfe6b3838a0d9acf2fbd55d7eed59e05ebab46bf6e6d52"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_vacuum-pressure-converter-2.json",
+      "bytes": 184956,
+      "sha256": "f6497df67bed154a02e1be6b213013605c25283f50fe685c6e9852e3e517e196"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools_facility_vacuum-pressure-converter-3.json",
+      "bytes": 184882,
+      "sha256": "2b9cef453bd1ee7e0d2954dbfba9009306e818b79e7454cfd4a9b58a92e801ac"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools-1.json",
+      "bytes": 227479,
+      "sha256": "52e9b843b7bd2a8ce95fcfefda82c7798f4f0239056ffc534c589e459380ce51"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools-2.json",
+      "bytes": 227461,
+      "sha256": "00e17afc60a3bb4de03a88441d84c756dc6a49d6a412a47a4b8237066980ae9d"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us_tools-3.json",
+      "bytes": 227243,
+      "sha256": "7953336d1114fb0cc25531a1a5f1c1ffc293222b424db05b8a36f5fe967f223f"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us-1.json",
+      "bytes": 203243,
+      "sha256": "8d5f8c5371425498e87cd9c69438a7f9bf01f694c73a0c8a4b2f7cc341d4206c"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us-2.json",
+      "bytes": 203226,
+      "sha256": "1c9ff8e5a5f6748fd51b131bc7c704cac1c9695d977eeeead165a98e54270297"
+    },
+    {
+      "file": "lighthouse/baseline-lh-_us-3.json",
+      "bytes": 203263,
+      "sha256": "4649f9b0cf970fa856ee481ed4bad412557a7ce2331199011c6d41cde262715a"
+    },
+    {
+      "file": "lighthouse/final-lh-_-1.json",
+      "bytes": 207808,
+      "sha256": "8d3b407d22d14ca468e7581ddb9fff5faeb92fae6653a52ecc4e5187976fb86a"
+    },
+    {
+      "file": "lighthouse/final-lh-_-2.json",
+      "bytes": 208466,
+      "sha256": "337479c1f339fa1849b35c75f53b992440ddcaed8da4144d669d84bcca6f7d41"
+    },
+    {
+      "file": "lighthouse/final-lh-_-3.json",
+      "bytes": 206836,
+      "sha256": "f8682fd5ac7ccf15a8ac61ff035f5035071dd776ad14950e97538f81ed16950f"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_chilled-water-flow-1.json",
+      "bytes": 196285,
+      "sha256": "36e69fe12511a72aea117fd2393a8a4c0b86ec6c0c28fd23d4cc1a4e6da2432b"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_chilled-water-flow-2.json",
+      "bytes": 196051,
+      "sha256": "f83e918d15e632a4fadc7d25c6a2dc7927bbd93c67aa9cf00bcdfed4531c6c1a"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_chilled-water-flow-3.json",
+      "bytes": 196107,
+      "sha256": "58bea6f523404ee2634784266ce19ce4322eede9026f9e613095689d0e2355c6"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ev-charger-amperage-1.json",
+      "bytes": 195764,
+      "sha256": "e9f461d48b8777a5c487bfaff7868c6db9b3f1a6b74dce1d911bf0666d057d8b"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ev-charger-amperage-2.json",
+      "bytes": 196319,
+      "sha256": "79f1beb77c5d8f981e9b6ce8547387a518f60a66c33939412c454b7c4dcfe17f"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ev-charger-amperage-3.json",
+      "bytes": 196106,
+      "sha256": "4888266a1433ba65852d15ee7ed67460f7c04e6a8c9f398e77cea7b8b3a1504e"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_server-rack-power-1.json",
+      "bytes": 196284,
+      "sha256": "5e6fee2748010acb133907be9ef05e532b00c98882e2cce0775e55b257d15571"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_server-rack-power-2.json",
+      "bytes": 196157,
+      "sha256": "335a430bc895f51b80cca70bf4ad9ce63c5706ac9df060b081f99e1aee16058d"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_server-rack-power-3.json",
+      "bytes": 196315,
+      "sha256": "adf4b93b11a2a50a83d54114d1b524b0a9a9c6d0c6e747bf82b6a359ca329a3c"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ups-capacity-1.json",
+      "bytes": 213815,
+      "sha256": "9ea692126e7d1f34c53b870a2bea4569a52a9a01910fc388a1b99f05523ae193"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ups-capacity-2.json",
+      "bytes": 213621,
+      "sha256": "2c11a7cf75b17225fef82a8d4e9da62ab8d52d6386607aa57c83a18c5ccd8648"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_ups-capacity-3.json",
+      "bytes": 213806,
+      "sha256": "78d0b3d89cee206c7487f3fd1a90e5177f624f403b4334fa12828af6e57d6b8c"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_vacuum-pressure-converter-1.json",
+      "bytes": 197245,
+      "sha256": "e87126c716eb9da1809e05fade0aac2d669dbdca886117620158635a0ba563ee"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_vacuum-pressure-converter-2.json",
+      "bytes": 197322,
+      "sha256": "d06ca4e99ed66742ef06f0edc9fb9eb5b93405903fc0c657108975aa90d21e39"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools_facility_vacuum-pressure-converter-3.json",
+      "bytes": 197232,
+      "sha256": "efa4b585f08ce4d5b1fab3de869769d44c34404c168e8839c05e0e2d1972a537"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools-1.json",
+      "bytes": 223503,
+      "sha256": "740374a23eb008864eaf4303aaff01b1a754379863dad45f331cb36ace6c8e65"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools-2.json",
+      "bytes": 223253,
+      "sha256": "9d69208a855d005a6e83247218d761ba93a43bf68318140d1823c7cf195f016b"
+    },
+    {
+      "file": "lighthouse/final-lh-_tools-3.json",
+      "bytes": 223752,
+      "sha256": "5944b52743efdd3df0b3aaed1a149d75032b490880d6cf4c62e8b5dec32424c5"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_data-center-pue-1.json",
+      "bytes": 187823,
+      "sha256": "f1c5919fca2649ab90faf0b5941fcfb0b13e628b990a53c9435bd9e6e2de9a61"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_data-center-pue-2.json",
+      "bytes": 187563,
+      "sha256": "296a4e845ae555453f077639e0cb7535136a9a390d3330769284b62616fc6853"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_data-center-pue-3.json",
+      "bytes": 187382,
+      "sha256": "fe8446156fd8dde31dcbc7ed6e33ffb284c18de750cae5a4aaf603b85db15554"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_ev-charging-cost-1.json",
+      "bytes": 184172,
+      "sha256": "fb86676445eb77c706faa822c6e68ea6d760e74d581e55589ab46e0cc8e56f39"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_ev-charging-cost-2.json",
+      "bytes": 184113,
+      "sha256": "d5bbd11764dab9e1151bda094f41d0a571e205bf18616e68853704721f770a5a"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_ev-charging-cost-3.json",
+      "bytes": 183993,
+      "sha256": "82b41b36698549086f717c42aa8601e78cdb8f299549ab69bd62d3cff139630c"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_server-rack-power-1.json",
+      "bytes": 182648,
+      "sha256": "71f3250a48fbf5101dc3648ec2d126b43912c8a5c27f9a2f691f23d5071b7617"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_server-rack-power-2.json",
+      "bytes": 182663,
+      "sha256": "eaca08348793c4a9cf9723397091b81c81a41cb50ec412aaddefc9ee3c2cc1d0"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_server-rack-power-3.json",
+      "bytes": 182421,
+      "sha256": "99f09f0d7dcd3176048bb5a9c36749a1a46b7b00578f46875a02d3777b959ccc"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_vacuum-pressure-converter-1.json",
+      "bytes": 182674,
+      "sha256": "92747c8399c043c6e95aaf7968eb3921ed6c82b9f73ced1e39fada00524c9ae5"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_vacuum-pressure-converter-2.json",
+      "bytes": 182873,
+      "sha256": "73b1a38f6da0b1bd32b7f8637b696eaed78db6fed9d54e1d9094f039dd6e3937"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools_facility_vacuum-pressure-converter-3.json",
+      "bytes": 182722,
+      "sha256": "8d20604b04599e38bec91bdd426ab5ceaaf4e95fc1b7d0a3ac54a9bda68c417c"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools-1.json",
+      "bytes": 195465,
+      "sha256": "df1f036a391081c01275d99c935b735aebbb639aa41845b3cefcd6c9b685a3cc"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools-2.json",
+      "bytes": 195162,
+      "sha256": "77a48f09feed1fe0d0bd59f8cd0dc36b6860ad2c8f9a0d7f0e3f2859ead01145"
+    },
+    {
+      "file": "lighthouse/final-lh-_us_tools-3.json",
+      "bytes": 195348,
+      "sha256": "d212479d3276aca13778307ffc00818f07179350f28f5e6b6f4e7fc6f18bc1ae"
+    },
+    {
+      "file": "lighthouse/final-lh-_us-1.json",
+      "bytes": 187518,
+      "sha256": "88072fa26f6c2113be66ddc7a1293a38e425301c17648094841e847fb618ae0f"
+    },
+    {
+      "file": "lighthouse/final-lh-_us-2.json",
+      "bytes": 187595,
+      "sha256": "1ec7eec6d5ca74263b605d54127b445487a852627d27ce166954d3ebeb4c5b37"
+    },
+    {
+      "file": "lighthouse/final-lh-_us-3.json",
+      "bytes": 187740,
+      "sha256": "07dec4e8f2fb7a95b157851c98ada98e3c34c7f790b04554a5d8e0474e8f3200"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_server-rack-power-1.json",
+      "bytes": 196041,
+      "sha256": "bf7b5366fa0969cf3a2160945319b479392d45fbf8ba489757a0e31b8eed67c7"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_server-rack-power-2.json",
+      "bytes": 196041,
+      "sha256": "d29785cb39c06a26461bed19d06be77dab3dae52063353024e82eb6db5b586da"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_server-rack-power-3.json",
+      "bytes": 195966,
+      "sha256": "0bced8196b223c3eedc5cb279db174fc72489bc472f236a00f1334c083a96158"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_vacuum-pressure-converter-1.json",
+      "bytes": 196900,
+      "sha256": "b3f33f9ad172a92bc2a4cc6631d08906dccb72acc131d72273c93608c8d8f789"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_vacuum-pressure-converter-2.json",
+      "bytes": 197295,
+      "sha256": "0736cf24962c307cf1ad1d080a23a5c8cdf41c49c0c054b20b72242159e8dc5c"
+    },
+    {
+      "file": "lighthouse/regression-review-lh-_tools_facility_vacuum-pressure-converter-3.json",
+      "bytes": 197609,
+      "sha256": "0b81cabf5f4403d41e46de5b7528ba35a5ed2df25191f4ff4451d56cf7324d62"
+    },
+    {
+      "file": "navigation-after.json",
+      "bytes": 69943,
+      "sha256": "c2b9e37c798698074c6dc56f70499f9a3a5eb3d44fc88d525aa138bb53a40b85"
+    },
+    {
+      "file": "performance-comparison.json",
+      "bytes": 16852,
+      "sha256": "3e4aaf01db8d133101017cfeaa361600187ed7362377fbd46bdfb910d11b737e"
+    },
+    {
+      "file": "performance-review-server.json",
+      "bytes": 225,
+      "sha256": "9e708c5d974369b2854fcd384e10f50b4e0158a445beb23d86278683e831e77a"
+    },
+    {
+      "file": "privacy-static.json",
+      "bytes": 1929,
+      "sha256": "f8ee841b0f6b6faabfc8e17b55ebb4134a70c24d7128b4038b6fbf008ec7454d"
+    },
+    {
+      "file": "projection-A.json",
+      "bytes": 9443,
+      "sha256": "ae4b8ed7854bbea8f34504e07293a71057a0e4e8ae99ab95a678bf08f67ef95c"
+    },
+    {
+      "file": "projection-B.json",
+      "bytes": 9189,
+      "sha256": "245e7a8f2d644dfbd162ff7fbc749b582561a105fb7fcbbab5c878ca1fe2a182"
+    },
+    {
+      "file": "projection-current.json",
+      "bytes": 8583,
+      "sha256": "ffe4e0e0c5c86f25a6d632209827363a9045f9b950138672a7fc722f07a18c3c"
+    },
+    {
+      "file": "protection/backup-verification.json",
+      "bytes": 150,
+      "sha256": "7a1d58437d9334af46415c745a44d7a68355db54be9309a8bc9007b740276c11"
+    },
+    {
+      "file": "protection/export-tests.json",
+      "bytes": 1782,
+      "sha256": "c1c6d396cc430bd68269b33a94d5478cf9abb0e47521a2ce01ff91c6334028ff"
+    },
+    {
+      "file": "protection/export-verification.json",
+      "bytes": 1662,
+      "sha256": "59ab4c632772741f2c616ce8db0bdf2065a387c97200d9ea28760dd11cbe105a"
+    },
+    {
+      "file": "protection/final-source-backup-summary.json",
+      "bytes": 468,
+      "sha256": "044527242c88cefe6cf1c5beb99b1fb9227e15a841bc5f3250efcda6f8604637"
+    },
+    {
+      "file": "protection/original-comparison-final.json",
+      "bytes": 14942,
+      "sha256": "3f224d1e58223d1e7527feb17ff13240e0a5c5b4a6a90489c28bf8a0fcb44bd9"
+    },
+    {
+      "file": "protection/original-comparison-resume-final.json",
+      "bytes": 15330,
+      "sha256": "94f300f40da630582cc2ba0dbdcbc160f91a216dad6807ab55dd646c289f9a3a"
+    },
+    {
+      "file": "protection/original-protection-resume.json",
+      "bytes": 21539,
+      "sha256": "b37cdcf41f7bae6b00d714bc239aa495480e2e28da9f84646a66176bb86a98e9"
+    },
+    {
+      "file": "protection/original-protection.json",
+      "bytes": 21202,
+      "sha256": "c9166fa387dc8c2ec875baea6152a8bfa90a7f5abfbf4c6112cd9af69148298f"
+    },
+    {
+      "file": "protection/preflight.json",
+      "bytes": 485,
+      "sha256": "c854186f26fbef1adc86e22a0b4000cdc6a409ae3fe378c2515ca3c2b5c2c205"
+    },
+    {
+      "file": "protection/resume-final-check.json",
+      "bytes": 414,
+      "sha256": "2b5e536e521e153c584d8c4517b11692b00460d780960793b60aa7d06685a60e"
+    },
+    {
+      "file": "protection/source-parity-final.json",
+      "bytes": 142857,
+      "sha256": "713e78b6756fe0eec7095215d3713dae78c97b04d3802e582383df6681b5ba6d"
+    },
+    {
+      "file": "protection/source-parity-freeze.json",
+      "bytes": 142857,
+      "sha256": "713e78b6756fe0eec7095215d3713dae78c97b04d3802e582383df6681b5ba6d"
+    },
+    {
+      "file": "protection/watch-initial-lifecycle.jsonl",
+      "bytes": 60650,
+      "sha256": "768a68bb9c897fc362b0e21020d7f3ee292455e49add9e153b977b4adef60db2"
+    },
+    {
+      "file": "protection/watch-initial-status.json",
+      "bytes": 164,
+      "sha256": "810d19717ab0cf9eb05f668b78a71d240b678373a867c6d4914a01a1586a3cc6"
+    },
+    {
+      "file": "protection/watch-initial.jsonl",
+      "bytes": 60987,
+      "sha256": "2fa033eed3f759d2dac6ca2aa418b38744d969c1ba3c4ea54fb792d310e20548"
+    },
+    {
+      "file": "protection/watch-resume-lifecycle.jsonl",
+      "bytes": 1485,
+      "sha256": "df78c23145e62e85dcf7236a1954dcdd8a6222a5db04cb6200f33001b1d3d8ad"
+    },
+    {
+      "file": "protection/watch-resume-status.json",
+      "bytes": 169,
+      "sha256": "271279c6fc5ce08bb725fd06ac142f506ee1c1fe75197b8a03a5a655d3850022"
+    },
+    {
+      "file": "protection/watch-resume.jsonl",
+      "bytes": 1448,
+      "sha256": "374417ae9fbd6dd34c5494ef2bf3db6d3600484138aad5010ad4a3cbf0115767"
+    },
+    {
+      "file": "protection/watcher-summary.json",
+      "bytes": 1302,
+      "sha256": "3f36bbca9d3fe9c801ff2fe0866992de45fc09ae50f6fc9e72380c37b7df4aff"
+    },
+    {
+      "file": "protection/worker-evidence.json",
+      "bytes": 725,
+      "sha256": "e78adc61ae22ddb1747e9e67c3346a2ba6feabc72b47bee3e8e9116e5fabc03d"
+    },
+    {
+      "file": "protection/worker-results.json",
+      "bytes": 923,
+      "sha256": "78f0a07f957a4f22fc5f3713938f6e4a0b8254b768852ff19d7fa9c86e5b9959"
+    },
+    {
+      "file": "protection/write-path-audit.json",
+      "bytes": 50307,
+      "sha256": "ac0075b1fe6ef15f69a0756e4d1f9a078efe8766137eb53ee1538384519395a4"
+    },
+    {
+      "file": "qa/accessibility.mjs",
+      "bytes": 1647,
+      "sha256": "b2b149ab2115f0c3223c0995e1520a9c87ebb2ed868b304cc134f1411b418dbb"
+    },
+    {
+      "file": "qa/browser.mjs",
+      "bytes": 9752,
+      "sha256": "8d2d994a9d2de2db6e81b8ece448f30c79b85564cf02aed143352811db3cf5ad"
+    },
+    {
+      "file": "qa/catalog-audit.cjs",
+      "bytes": 6477,
+      "sha256": "29a4ecd24ae7a755aeb82d420bcdb4c424da5919402863186d4d464e3296bae3"
+    },
+    {
+      "file": "qa/custom-functional.mjs",
+      "bytes": 6575,
+      "sha256": "10d23a22da223ddec3b93737aeece042a2bc73793663d1673f04dade6b109cb5"
+    },
+    {
+      "file": "qa/discovery-ssr.test.tsx",
+      "bytes": 4312,
+      "sha256": "17fac1ec1945579a437a0bd8e81c9167908b59c2579baa5d83b8d57e63ce6f5a"
+    },
+    {
+      "file": "qa/final-run.cjs",
+      "bytes": 5248,
+      "sha256": "75e6c8474fdb8d4ea67e352742a34dbed71e912157a9acca7e28c7acdc9efb1b"
+    },
+    {
+      "file": "qa/final-summary.cjs",
+      "bytes": 6816,
+      "sha256": "191f6914ea2d7b5c5418b3edb20de8def457d8050dfd017aa8759839aefc8974"
+    },
+    {
+      "file": "qa/fixture-server.cjs",
+      "bytes": 2424,
+      "sha256": "2589d1bfa21a7487a8d8833cc72a6bf6e3544a247ade700d779574e227d468bf"
+    },
+    {
+      "file": "qa/functional.mjs",
+      "bytes": 9025,
+      "sha256": "25001ead9289f8c48ecab6805ca2194bc84a30e92edc126bce0692e64e15d774"
+    },
+    {
+      "file": "qa/http.mjs",
+      "bytes": 2919,
+      "sha256": "1e70079acb54489b3a4b4b67eeff673182272912bd3507fa18129c5ce88c3148"
+    },
+    {
+      "file": "qa/lighthouse.mjs",
+      "bytes": 4150,
+      "sha256": "edf15d5cab6ad82a4f729514961819ad5520934959bce758af5bab7bde3ced2d"
+    },
+    {
+      "file": "qa/performance-review.cjs",
+      "bytes": 1071,
+      "sha256": "068dfd2c0ffc623b13c41c6eb6bf40ecaecf347f756bef5aa4bec90852845b3c"
+    },
+    {
+      "file": "qa/phase1-regression.mjs",
+      "bytes": 7377,
+      "sha256": "50d8cabbc2b304fa681b2bfa661d73cba90fa9701a9b8479e1fb77ee77240f4a"
+    },
+    {
+      "file": "qa/phase2-regression.mjs",
+      "bytes": 6873,
+      "sha256": "251437270dd95b030e42c4c928f1d3c4cdb08a4b47888413ee245b5ff2464817"
+    },
+    {
+      "file": "qa/phase3-regression.mjs",
+      "bytes": 11204,
+      "sha256": "c5f56ee5dd1f8a019c7f956baeca51a300a38da4dd69498d3832524b5a3ce8b9"
+    },
+    {
+      "file": "qa/phase4-regression.mjs",
+      "bytes": 10369,
+      "sha256": "a9f6cfe4e2664c767b780b75460d3bc350373eeea78cea5b08f4a85b44f11bb9"
+    },
+    {
+      "file": "qa/projection.cjs",
+      "bytes": 4376,
+      "sha256": "4214a25845151390cb53593a1b0e6c7fad2c812ea99a207f37a6fc47ad35a630"
+    },
+    {
+      "file": "qa/readiness.cjs",
+      "bytes": 3755,
+      "sha256": "afe578235210c325c5c7e69783cf84e04939ff306d0e32a89da36ae8ee2a477e"
+    },
+    {
+      "file": "qa/seo-audit.mjs",
+      "bytes": 5438,
+      "sha256": "b61aa74833b51edb44945231413be56db9f0fddb102f5ea745110eccaa95c65b"
+    },
+    {
+      "file": "qa/ssr.config.mts",
+      "bytes": 188,
+      "sha256": "055c66dd28c61470226b87bb5132aac1aecb836ff24486cf38220f653a3bd51a"
+    },
+    {
+      "file": "qa/supplemental.mjs",
+      "bytes": 7196,
+      "sha256": "2467132667db98b3cbff347c9f922f9a40776d5217216c8295149dbf6f6badea"
+    },
+    {
+      "file": "qa/touch-only.mjs",
+      "bytes": 1192,
+      "sha256": "3bac3c71e833bcd57823b364e39e89bab6b18dd0d5e663079c74732cddab6015"
+    },
+    {
+      "file": "qa/vacuum-browser.mjs",
+      "bytes": 7960,
+      "sha256": "64fa9bb6d5bf562ba6a26b57d012239ca198ec2a3a9cef8862e4a5288eef9bf7"
+    },
+    {
+      "file": "regional-audit.json",
+      "bytes": 5367,
+      "sha256": "0d55d04a45756aa951f8384abba443e9c585c8b1ed2d70077d4183226405568a"
+    },
+    {
+      "file": "regression-review-lighthouse-medians.json",
+      "bytes": 644,
+      "sha256": "d495a3cddb9bddd50cf854f1319432e23e1a2f7abf491a38c10937f08a746aea"
+    },
+    {
+      "file": "regression-review-lighthouse.json",
+      "bytes": 63875,
+      "sha256": "f7807a21ae08de38fa1746e5d08ed03579e927b328e602eb37691c1f25e99d78"
+    },
+    {
+      "file": "screens/baseline-KR-vacuum-pressure-converter.png",
+      "bytes": 62685,
+      "sha256": "da0d0861a1eede03c0a2b96fa31fdba3b8d4e5b1eacdd3966f12d13257666e5f"
+    },
+    {
+      "file": "screens/baseline-US-server-rack-power.png",
+      "bytes": 48919,
+      "sha256": "91311dc6b6c18b6f04b224a7f1051454fd387ec97d62eaf104ee88706b8a0917"
+    },
+    {
+      "file": "screens/final-kr-vacuum-390.png",
+      "bytes": 35834,
+      "sha256": "7eb15be24e9f2b55043321a0c6273e1f9a6a0b0334780a2374bda16b306d4ec3"
+    },
+    {
+      "file": "screens/final-us-rack-1280.png",
+      "bytes": 86774,
+      "sha256": "87e1e422865c6f83625164392dffee85e12d1f20395f7dbfdef3a0cb227277e0"
+    },
+    {
+      "file": "search-audit-after.json",
+      "bytes": 18090,
+      "sha256": "ad40858630d6c1ae385f0017bf5c5b1f14fb94af232cec4b743121d44e92bc4c"
+    },
+    {
+      "file": "seo-audit-after.json",
+      "bytes": 405166,
+      "sha256": "50d4bef1e68e9c2fd41a6308e9f7667f397910fcfee3428883b083bf175bdd98"
+    },
+    {
+      "file": "server-cleanup.json",
+      "bytes": 428,
+      "sha256": "d228caa52fb08001c6e3a75d34131ff6178cb9e08dec309bf716797bbad3bd74"
+    },
+    {
+      "file": "source-changes.json",
+      "bytes": 15308,
+      "sha256": "4dae9835dda2caca4c090e4b227d860689c6472ba62d761468bb539597b79410"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 10063,
+      "sha256": "4387f6512efbf732881eb34a1cb7e5d4b7e2838090432708002719ba81611f15"
+    },
+    {
+      "file": "supplemental-browser-privacy.json",
+      "bytes": 2467,
+      "sha256": "d758e6f3d934c96edb6bf460dfed0f0cd8e179a12efe3a03011f9ac569e6f722"
+    },
+    {
+      "file": "touch-representatives.json",
+      "bytes": 771,
+      "sha256": "40ae045f37c8d22c44635846c6680c528a592fb1cb31480b0c2cb3ea5606a583"
+    },
+    {
+      "file": "touch-server-lifecycle.json",
+      "bytes": 274,
+      "sha256": "6dc8a015e966f5c9b40b636c4b7368697f3e0c4aff39c45ced455cf121a62e99"
+    },
+    {
+      "file": "us-formula-readiness.json",
+      "bytes": 59998,
+      "sha256": "42122c56bfc609f5321f9534b26e7f496dd0ef5ace64d766eed4f7423fae39b9"
+    }
+  ],
+  "totalEvidenceBytes": 20966680,
+  "watcherGapObserved": true,
+  "unresolvedPerformanceReview": [
+    "/tools/facility/vacuum-pressure-converter"
+  ],
+  "approvalState": {
+    "usPublicCalculators": 50,
+    "newUsFormulaPending": 9,
+    "approvedHreflangPairs": 40,
+    "actualPublicPolicyChanged": false
+  },
+  "scope": "One canonical evidence folder. Lighthouse screenshot image payloads omitted with original raw hashes; metric/audit data preserved. Report and evidence are distinct from the product source digest."
+}

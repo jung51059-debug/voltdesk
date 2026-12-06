@@ -25,7 +25,8 @@ export type UsToolPresentation = {
 export function buildUsToolPresentation(krSlug: string): UsToolPresentation | null {
   const tool = getToolBySlug(krSlug);
   const internal = internalCalculatorBySlug(krSlug);
-  if (!tool && internal) {
+  // Existing US-only identities/metadata remain stable when a KR twin is added.
+  if (internal) {
     const content = getUsCalculatorContent(krSlug);
     const descriptions: Record<string,string> = {
       'data-center-pue': 'Same-period site-energy PUE with explicit metering boundaries.',

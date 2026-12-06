@@ -14,8 +14,9 @@ import { UsGroupBPage } from '@/components/calculators/us/us-group-b-page';
 import { usPageMetadata } from '@/lib/seo-us';
 import { validationModel } from '@/lib/us/validated-calculators';
 import { UsValidatedCalculator } from '@/components/calculators/us/us-validated-calculator';
-
-const DEDICATED = new Set(["trend-analysis"]);
+import {BatteryCapacityModes} from '@/components/calculators/battery-capacity-modes';
+import {BatteryStorageSupplement} from '@/components/calculators/energy-storage-page';
+import { UsCalculatorSeo } from '@/components/seo/us-calculator-seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +34,6 @@ export async function generateStaticParams() {
   const { US_CALCULATOR_CATALOG } = await import("@/lib/us/calculator-catalog");
   const fromCatalog = US_CALCULATOR_CATALOG.filter((e) => isUsCalculatorPublished(e))
     .filter((e) => getToolBySlug(e.krSlug)?.domain === "facility")
-    .filter((e) => !DEDICATED.has(e.usSlug))
     .map((e) => ({ slug: e.usSlug }));
   const extra = GROUP_B_TOOLS.filter((t) => t.domain === "facility").map((t) => t.slug);
   const seen = new Set(fromCatalog.map((p) => p.slug));
@@ -42,7 +42,12 @@ export async function generateStaticParams() {
 
 export default async function UsFacilityToolPage({ params }: Props) {
   const { slug } = await params;
-  if (validationModel(slug)) return <UsValidatedCalculator key={slug} slug={slug} />;
+  if (validationModel(slug)) {
+    const calculator=<UsValidatedCalculator key={slug} slug={slug}/>;
+    if(slug==='battery-capacity'){const heading=validationModel(slug)!.title;return <><BatteryCapacityModes region="US" heading={heading}>{calculator}</BatteryCapacityModes><BatteryStorageSupplement region="US" heading={heading}/></>;}
+    const model = validationModel(slug)!;
+    return <><UsCalculatorSeo title={model.title} description={model.scope} path={`/us/tools/facility/${slug}`} domain="facility" showBreadcrumb />{calculator}</>;
+  }
   const groupB=GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='facility');
   if(groupB) return <UsGroupBPage spec={groupB}/>;
   const entry = getUsCalculatorByUsSlug(slug);

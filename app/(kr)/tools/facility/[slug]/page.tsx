@@ -6,6 +6,8 @@ import { getRelatedArticles } from "@/lib/data/articles";
 import { getFormulaById } from "@/lib/data/formulas";
 import { getPublishedTools, getRelatedTools, getToolBySlug, isFacilityWorkspaceTool } from "@/lib/data/tools";
 import { breadcrumbJsonLd, calculatorBreadcrumbItems, calculatorJsonLd, faqJsonLd, toolMetadata } from "@/lib/seo";
+import {BatteryCapacityModes} from '@/components/calculators/battery-capacity-modes';
+import {BatteryStorageSupplement} from '@/components/calculators/energy-storage-page';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,18 +30,14 @@ export default async function FacilityToolPage({ params }: Props) {
   if (!tool || !isFacilityWorkspaceTool(tool)) notFound();
   const formula = getFormulaById(tool.formulaId);
   if (!formula) notFound();
+  const calculator=<CalculatorWorkspace tool={tool} formula={formula} related={getRelatedTools(tool)} articles={getRelatedArticles(tool.relatedArticleIds)}/>;
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(calculatorBreadcrumbItems(tool))} />
       <JsonLd data={calculatorJsonLd(tool)} />
       <JsonLd data={faqJsonLd(tool.faqs)} />
-      <CalculatorWorkspace
-        tool={tool}
-        formula={formula}
-        related={getRelatedTools(tool)}
-        articles={getRelatedArticles(tool.relatedArticleIds)}
-      />
+      {slug==='battery-capacity'?<><BatteryCapacityModes region="KR" heading={tool.pageHeading??tool.name}>{calculator}</BatteryCapacityModes><BatteryStorageSupplement region="KR" heading={tool.pageHeading??tool.name}/></>:calculator}
     </>
   );
 }

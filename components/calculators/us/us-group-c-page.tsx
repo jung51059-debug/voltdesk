@@ -6,6 +6,7 @@ import { UsDevBanner } from '@/components/us/dev-banner';
 import { SITE } from '@/lib/types';
 import { FavoriteButton } from '@/components/ui/favorite-button';
 import { usFavoriteToolId } from '@/lib/us/favorite-id';
+import { faqJsonLd } from '@/lib/seo';
 
 export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
   const path = `/us/tools/electrical/${spec.slug}`;
@@ -88,6 +89,7 @@ export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
           operatingSystem: 'Any',
         }}
       />
+      <JsonLd data={faqJsonLd(faqs)} />
     </article>
   );
 }
