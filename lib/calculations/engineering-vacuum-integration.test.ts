@@ -18,7 +18,13 @@ import {regionalSwitchTargets} from '@/lib/region/switch-targets.server';
 import {formulaReviewFor} from '@/lib/us/sources/formula-review';
 import {getUsCalculatorContent} from '@/lib/us/content/registry';
 import allowlist from '@/lib/us/release-allowlist.json';
+import { join } from 'node:path';
 const slug='vacuum-pressure-converter',kr='/tools/facility/'+slug,us='/us'+kr;
+const PHASE4_GUIDE_PATHS = [
+  '/references/ups-redundancy-n-plus-one-2n',
+  '/references/absolute-gauge-vacuum-pressure-guide',
+  '/references/ess-battery-capacity-sizing-guide',
+] as const;
 const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
 afterEach(()=>vi.unstubAllEnvs());
 it('preserves all 81 old tool fields and code, with exact Phase6 editorial-link amendments',()=>{
@@ -38,7 +44,14 @@ it('registers 82/83 KR and 74 US with existing facility category and migration r
 });
 it('publishes US vacuum with VERIFIED formula review and reciprocal hreflang',()=>{
   expect(usAccessDecision(us,'public').allowed).toBe(true);expect(usAccessDecision(us,'disabled').allowed).toBe(false);expect(usAccessDecision(us,'protected-preview').allowed).toBe(true);expect(formulaReviewFor(slug)?.status).toBe('VERIFIED');
-  vi.stubEnv('AMPORY_US_BUILD_MODE','public');expect(sitemapEntries()).toHaveLength(222);expect(sitemapEntries()).toContain(kr);expect(sitemapEntries()).toContain(us);expect(hreflangLanguagesForKrPath(kr)).not.toBeNull();expect(buildUsHomeCatalog().searchItems.some(r=>r.href===us)).toBe(true);expect(getRegionalSwitchTarget(kr,'US')).toBe(us);
+  vi.stubEnv('AMPORY_US_BUILD_MODE','public');
+  const sitemap=sitemapEntries();
+  expect(sitemap).toHaveLength(225);
+  const phase8fSnapshot=JSON.parse(fs.readFileSync(join(process.cwd(),'artifacts/engineering-phase8f-final-operation/url-inventory.json'),'utf8')) as {sitemapAll:string[]};
+  const prior=new Set(phase8fSnapshot.sitemapAll);
+  const added=sitemap.filter((p)=>!prior.has(p));
+  expect(added.sort()).toEqual([...PHASE4_GUIDE_PATHS].sort());
+  expect(sitemap).toContain(kr);expect(sitemap).toContain(us);expect(hreflangLanguagesForKrPath(kr)).not.toBeNull();expect(buildUsHomeCatalog().searchItems.some(r=>r.href===us)).toBe(true);expect(getRegionalSwitchTarget(kr,'US')).toBe(us);
   vi.stubEnv('AMPORY_US_BUILD_MODE','protected-preview');expect(buildUsHomeCatalog().calculators.some(r=>r.href===us)).toBe(true);expect(getRegionalSwitchTarget(kr,'US')).toBe(us);expect(regionalSwitchTargets('KR')[kr]).toBe(us);expect(regionalSwitchTargets('US')[us]).toBe(kr);
 });
 it('provides unique intact KR metadata, English content and discoverable unit keywords',()=>{

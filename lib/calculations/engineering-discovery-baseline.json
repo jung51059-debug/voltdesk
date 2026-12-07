@@ -380,6 +380,16 @@
       "after": "7b23ede63b60c85decd7860062fa8f82426d2a45e8feb666e87b1407eeb29985",
       "scope": "Phase6 related navigation only; calculator form/engine unchanged"
     },
+    "lib/data/ev-charging-tools.ts": {
+      "before": "05d70b953fb66f367539082c65dd20db863b9d2770aea9561dfb81b3ee02427c",
+      "after": "3a8b143b57d1ce37e89057b1dbfdb4c31b441dafad60f293a9eefb4ea45697f8",
+      "scope": "Phase 3–4 KR technical guide links in facility tool records; calculation engine unchanged"
+    },
+    "lib/data/hvac-tools.ts": {
+      "before": "4676b862c4d2f1f111e99b34818b9077b4b3814ae635c2ac1b67976bdadcef43",
+      "after": "37e58e466d6896f68e26481aa2b1cba4e8dddc4a176d068493337bc73f662ecf",
+      "scope": "Phase 3–4 related guide metadata; calculation engine unchanged"
+    },
     "app/us/tools/facility/data-center-pue/page.tsx": {
       "before": "17309d763ec1c41c1e7e3541545fffdc7f47b760b99660924c0f6062c7dd4841",
       "after": "5ecbbde73e6dbd9a2ec9c47913033015bf658b8962c3696a1eac5b25960700f9",

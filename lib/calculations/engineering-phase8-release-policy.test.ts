@@ -75,7 +75,7 @@ it('matches public-mode discovery and sitemap counts for scenario B', () => {
   expect(describeUsSearchCatalog(catalog.searchItems)).toBe(
     'Search 59 published calculators, 8 guides, and 3 workspaces.',
   );
-  expect(sitemapEntries()).toHaveLength(222);
+  expect(sitemapEntries()).toHaveLength(225);
   expect(usSitemapIndexablePaths()).toHaveLength(76);
   for (const path of baseline.newCalculatorPaths) {
     expect(sitemapEntries()).toContain(path);
