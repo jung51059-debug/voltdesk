@@ -108,9 +108,9 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
     ],
     workedExample: {
       title: "100 A on 480 V three-phase, PF 0.88",
-      narrative: "P ≈ √3 × 480 × 100 × 0.88 ≈ 73.14 kW.",
+      narrative: "P ≈ √3 × 480 × 100 × 0.88 ≈ 73.16 kW.",
       expectedMetricLabel: "Real power",
-      expectedValueContains: "73.14",
+      expectedValueContains: "73.16",
     },
     understandingResults: "Reports real power in kW unless the mode targets another quantity—read active labels.",
     practicalApplications: "Clamp-meter walkdowns, UPS/generator loading spot checks, and classroom P = √3 V I cos φ drills.",
@@ -131,6 +131,7 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
       },
     ],
     references: withRefs(OPENSTAX_AC),
+    relatedCalculatorSlugs: ["power-factor", "electrical-load-estimator", "ohms-law", "single-phase-current"],
   },
   "kw-kva-hp": {
     overview: "Translates kW, kVA, and mechanical horsepower using engine conversion factors and optional efficiency.",
@@ -207,6 +208,7 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
       },
     ],
     references: withRefs(OPENSTAX_AC),
+    relatedCalculatorSlugs: ["amp-to-kw", "power-triangle", "kw-kva-hp", "energy-cost"],
   },
   "power-triangle": {
     overview: "Constructs kW–kvar–kVA relationships and phase angle for visualization and field checks.",

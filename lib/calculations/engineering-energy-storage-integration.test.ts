@@ -1,3 +1,4 @@
+import { approvedSeoTool, approvedSeoFileHash } from './seo-keyword-2c-expectations';
 import {it,expect,vi,afterEach} from 'vitest';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -23,12 +24,12 @@ afterEach(()=>vi.unstubAllEnvs());
 it('preserves all Phase 1/2 identities and immutable engines, existing battery models and SEO',()=>{
   // Phase 4A-1 explicitly restores only the damaged HVAC metadata. The original
   // snapshot stays intact; engineering-ev-metadata.test.ts verifies the exact diff.
-  for(const old of baseline.tools)expect(getToolBySlug(old.slug)).toMatchObject(['tons-refrigeration-to-kw','chiller-cop','chilled-water-flow'].includes(old.slug)?{...old,metaTitle:old.name+' — 공식·단위·예제',metaDescription:old.longDescription+' 입력 단위와 경계를 확인하고 계산 예제를 비교하세요.'}:old);
+  for(const old of baseline.tools){const hvac=['tons-refrigeration-to-kw','chiller-cop','chilled-water-flow'].includes(old.slug)?{...old,metaTitle:old.name+' — 공식·단위·예제',metaDescription:old.longDescription+' 입력 단위와 경계를 확인하고 계산 예제를 비교하세요.'}:old;expect(getToolBySlug(old.slug)).toMatchObject(approvedSeoTool(old.slug,hvac)!);}
   const phase8PolicyFiles=new Set(['lib/us/release-allowlist.json','lib/us/hreflang-pairs.json','lib/us/sources/formula-review.ts']);
   for(const [file,expected] of Object.entries(baseline.hashes))if(file!=='lib/data/hvac-tools.ts'&&!phase8PolicyFiles.has(file)){
     const amendment=discoveryBaseline.editorialChanges[file as keyof typeof discoveryBaseline.editorialChanges];
     if(amendment)expect(amendment.before,file+' original expectation').toBe(expected);
-    expect(createHash('sha256').update(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')).digest('hex'),file).toBe(amendment?.after??expected);
+    expect(createHash('sha256').update(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')).digest('hex'),file).toBe(approvedSeoFileHash(file,amendment?.after??expected));
   }
   const battery=getToolBySlug('battery-capacity')!;expect(battery.id).toBe('tool-battery-capacity');expect(battery.href).toBe('/tools/facility/battery-capacity');expect(toolMetadata(battery).alternates?.canonical).toBe(battery.href);expect(usFavoriteToolId('battery-capacity')).toBe('tool-battery-capacity');
   const kr=engines['battery-capacity'](formSchemas['battery-capacity'].defaults,6);expect(kr.ok).toBe(true);if(kr.ok){const expectedAh=5000*.25/(384*.92*.9*.8*.8);expect(Number(kr.metrics.find(m=>m.id==='ah')?.value)).toBeCloseTo(expectedAh,5);expect(kr.metrics.map(m=>m.id)).toEqual(['ah','e','t','series','parallel','total']);}

@@ -8,7 +8,11 @@ import { UsExpansionEditorial } from '@/components/calculators/us/us-expansion-e
 const tool = internalCalculatorBySlug('solar-panel-calculator')!;
 export async function generateMetadata(): Promise<Metadata> {
   const overview = getUsCalculatorContent('solar-panel-calculator')?.overview ?? 'Peak-sun-hours PV size and output estimator.';
-  return usPageMetadata({ title: tool.title, description: overview, path: tool.href });
+  return usPageMetadata({
+    title: 'Solar Panel Calculator — Peak Sun Hours & Output Estimate',
+    description: overview,
+    path: tool.href,
+  });
 }
 export default function SolarPanelCalculatorPage() {
   return <><SolarPanelCalculatorUs /><UsExpansionEditorial slug="solar-panel-calculator" /></>;

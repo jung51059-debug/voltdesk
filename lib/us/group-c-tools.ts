@@ -122,7 +122,7 @@ export const GROUP_C_TOOLS: GroupCTool[] = [
   },
   {
     slug: 'cable-ampacity',
-    title: 'User-Supplied Ampacity Check',
+    title: 'Wire Ampacity Calculator — User-Supplied Values',
     implType: 'TYPE2_USER_SUPPLIED',
     fields: [
       f('designCurrent', 'Continuous load current Ib', '92', 'A'),
@@ -134,9 +134,9 @@ export const GROUP_C_TOOLS: GroupCTool[] = [
     fixed: {},
     metrics: [m('izp', 'Corrected ampacity Iz′', 'A'), m('ratio', 'Ib / Iz′', '—')],
     formula: "Iz′ = Iz × kθ × k_group × k_other; review Ib ≤ Iz′",
-    overview: 'Multiply a user-supplied table ampacity and correction factors, then compare with your design current. The site does not ship NEC Table 310.16.',
+    overview: 'Calculate corrected wire ampacity from your tabulated current and temperature, bundling and other factors. Compare design current; no NEC table lookup or wire sizing.',
     limitations: 'You must obtain Iz and factors from the NEC edition adopted by your AHJ or manufacturer data.',
-    codeNotes: 'Type 2 only. NFPA NEC table text is not embedded (BLOCKED_LICENSE).',
+    codeNotes: 'Verify the NEC edition adopted by your jurisdiction and the scope of your source data. No NEC tables, automatic wire selection or compliance certification are provided.',
     application: 'Document a comparison after you look up an ampacity table yourself.',
     expected: 110 * 0.94 * 0.8,
     checkMetric: 'izp',

@@ -1,3 +1,4 @@
+import { approvedSeoTool, approvedSeoFileHash } from './seo-keyword-2c-expectations';
 import {it,expect,vi,afterEach} from 'vitest';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -20,13 +21,13 @@ import {calculateEvChargingCost,evChargingDefaults} from '@/lib/us/ev-charging-c
 import allowlist from '@/lib/us/release-allowlist.json';
 afterEach(()=>vi.unstubAllEnvs());
 it('preserves every old tool field except explicitly approved HVAC metadata and immutable engines/UIs',()=>{
-  for(const old of baseline.tools){const expected=['tons-refrigeration-to-kw','chiller-cop','chilled-water-flow'].includes(old.slug)?{...old,metaTitle:old.name+' — 공식·단위·예제',metaDescription:old.longDescription+' 입력 단위와 경계를 확인하고 계산 예제를 비교하세요.'}:old;expect(getToolBySlug(old.slug)).toMatchObject(expected);}
+  for(const old of baseline.tools){const hvac=['tons-refrigeration-to-kw','chiller-cop','chilled-water-flow'].includes(old.slug)?{...old,metaTitle:old.name+' — 공식·단위·예제',metaDescription:old.longDescription+' 입력 단위와 경계를 확인하고 계산 예제를 비교하세요.'}:old;expect(getToolBySlug(old.slug)).toMatchObject(approvedSeoTool(old.slug,hvac)!);}
   const phase8PolicyFiles=new Set(['lib/us/release-allowlist.json','lib/us/hreflang-pairs.json','lib/us/sources/formula-review.ts']);
   for(const [f,hash] of Object.entries(baseline.hashes)){
     if(phase8PolicyFiles.has(f))continue;
     const amendment=discoveryBaseline.editorialChanges[f as keyof typeof discoveryBaseline.editorialChanges];
     if(amendment)expect(amendment.before,f+' original expectation').toBe(hash);
-    expect(createHash('sha256').update(fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')).digest('hex'),f).toBe(amendment?.after??hash);
+    expect(createHash('sha256').update(fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')).digest('hex'),f).toBe(approvedSeoFileHash(f,amendment?.after??hash));
   }
 });
 it('preserves US legacy identity, defaults, monthly contract and API session fee behavior',()=>{

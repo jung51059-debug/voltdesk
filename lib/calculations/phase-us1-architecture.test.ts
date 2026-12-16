@@ -9,9 +9,9 @@ import { isUsNavPublic } from "@/lib/region/feature-flags";
 import { allContentMappings } from "@/lib/us/content-mapping";
 
 describe("Phase US-1 architecture", () => {
-  it("한국 sitemap은 132 URL이며 /us 경로를 포함하지 않는다", () => {
+  it("한국 sitemap은 승인된 가이드 포함 149 URL이며 /us 경로를 포함하지 않는다", () => {
     const paths = sitemapEntries();
-    expect(paths).toHaveLength(146);
+    expect(paths).toHaveLength(149);
     expect(paths.every((p) => !p.startsWith("/us"))).toBe(true);
     expect(new Set(paths).size).toBe(paths.length);
   });

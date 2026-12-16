@@ -1,0 +1,282 @@
+{
+  "scope": "Phase SEO-Keyword 2-B; reviewed editorial-only differences",
+  "records": [
+    {
+      "slug": "cable-ampacity",
+      "beforeHash": "3dbea29a391f07c5661169f6c434cd389ec92443711084a277e11b9eb571f27b",
+      "afterHash": "0d47b62df1dd2443d02662ee81660dc611f243536a8d20024d3465f2d6463ae8",
+      "changedFields": [
+        "pageHeading",
+        "metaTitle",
+        "metaDescription",
+        "relatedToolIds",
+        "faqs"
+      ],
+      "after": {
+        "id": "tool-cable-ampacity",
+        "slug": "cable-ampacity",
+        "href": "/tools/electrical/cable-ampacity",
+        "categoryId": "cat-cable",
+        "domain": "electrical",
+        "name": "케이블 허용전류 검토",
+        "nameEn": "Cable ampacity review",
+        "pageHeading": "전선 허용전류 계산기 — 표 Iz·보정계수 검토",
+        "metaTitle": "전선 허용전류 계산기, Ib 대비 Iz′·보정계수",
+        "metaDescription": "표에서 읽은 허용전류 Iz에 온도·집합·기타 보정을 곱해 설계전류 Ib와 비교합니다. 허용전류 표는 내장하지 않습니다. 예제 Iz′ 92.37 A·비 1.299는 입력값 비교입니다.",
+        "description": "KEC 232.5.2 체계로, 사용자가 넣은 표 허용전류에 보정계수를 곱해 설계전류와 비교합니다. 표는 내장하지 않습니다.",
+        "longDescription": "KEC 232.5.2 / KS C IEC 60364-5-52의 공사방법→허용전류→보정계수 흐름을 안내합니다. 표 수치는 내장하지 않습니다. Ib·VD 하한 역산은 케이블 굵기 검토 계산기입니다.",
+        "formulaId": "formula-cable-ampacity",
+        "tags": [
+          "허용전류",
+          "Iz",
+          "보정"
+        ],
+        "synonyms": [
+          "ampacity",
+          "허용전류",
+          "전류용량"
+        ],
+        "relatedToolIds": [
+          "tool-cable-sizing",
+          "tool-voltage-drop",
+          "tool-breaker-current",
+          "tool-cable-impedance"
+        ],
+        "relatedArticleIds": [
+          "art-cable-ampacity-conditions",
+          "art-cable-sizing"
+        ],
+        "complexity": "intermediate",
+        "featured": false,
+        "recentlyAdded": true,
+        "status": "published",
+        "updatedAt": "2026-08-29",
+        "faqs": [
+          {
+            "question": "설계전류 Ib와 허용전류 Iz는 무엇이 다른가요?",
+            "answer": "Ib는 그 회로에 흐르도록 잡은 운전 전류입니다. Iz는 포설·절연·도체·주위온도가 맞는 표의 한 칸으로, 사용자가 표에서 읽어 넣습니다. Iz′ = Iz×온도×집합×기타 보정입니다."
+          },
+          {
+            "question": "전선 굵기만 넣으면 허용전류가 나오나요?",
+            "answer": "나오지 않습니다. SQ mm²만으로 Iz를 만들지 않으며 허용전류 표 조회 기능도 없습니다. 전압강하 기준 단면은 전선 굵기 계산기에서 봅니다."
+          },
+          {
+            "question": "표 값이 없으면?",
+            "answer": "Iz와 보정계수를 비워 두지 말고 적용 표에서 찾으세요. 추측을 넣으면 그 추측이 Iz'로 나옵니다."
+          },
+          {
+            "question": "Ib/Iz'가 1보다 크면 부적합한가요?",
+            "answer": "넣은 숫자끼리의 비교입니다. 1.299처럼 1을 넘으면 그 입력에서는 설계전류가 보정값보다 큽니다. KEC 적합·전선 교체 확정은 아닙니다."
+          },
+          {
+            "question": "기타 보정을 비우면?",
+            "answer": "1을 곱합니다. 1은 보정을 넣지 않은 입력이며, 표의 계수가 1이라는 뜻은 아닙니다."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "breaker-current",
+      "beforeHash": "6396ad20336765ded2dc0c8f3dc5ff4be9aa4f2d8c2e9229b9171c377d021faf",
+      "afterHash": "ca7557f77ffadfae17071f6c05d2bfa84a59de5b97cdd822473c660c7e18bb7e",
+      "changedFields": [
+        "pageHeading",
+        "metaTitle",
+        "metaDescription",
+        "relatedToolIds",
+        "faqs"
+      ],
+      "after": {
+        "id": "tool-breaker-current",
+        "slug": "breaker-current",
+        "href": "/tools/electrical/breaker-current",
+        "categoryId": "cat-breaker",
+        "domain": "electrical",
+        "name": "차단기 정격 참고 계산기",
+        "nameEn": "Breaker rating reference calculator",
+        "pageHeading": "차단기 용량 계산기 — 정격전류·Icu 참고",
+        "metaTitle": "차단기 용량 계산기, Ib·여유율·In·Iz 참고",
+        "metaDescription": "부하전류와 임의 여유율로 참고 전류를 보고, 선택 입력으로 Ib·In·Iz·I₂·Icu를 나란히 봅니다. 차단기 자동 선정·KEC 협조 확정·단락 보호협조 검증은 하지 않습니다.",
+        "description": "부하전류 여유율과 선택 입력 시 Ib·In·Iz·I₂·Icu 숫자를 참고로 보여 줍니다. 차단용량 자동 선정이 아닙니다.",
+        "longDescription": "기본은 부하전류 × 임의 여유율입니다. KEC 적합 판정이 아닙니다. In·Iz를 넣으면 숫자만 나란히 표시합니다. I₂는 제조사 기술사양 또는 제품표준에서 확인한 값만 받으며, 없으면 I₂ 조건은 미검토입니다. 단락전류 kA와 Icu kA를 넣으면 두 입력만 비교하며, Ics·카테고리·보호협조·기기 선정을 확정하지 않습니다.",
+        "formulaId": "formula-breaker-ref",
+        "tags": [
+          "차단기",
+          "MCCB",
+          "정격전류",
+          "In",
+          "Icu"
+        ],
+        "synonyms": [
+          "MCCB",
+          "ELB",
+          "NFB",
+          "breaker",
+          "차단기 용량",
+          "차단용량",
+          "Icu",
+          "Ics"
+        ],
+        "relatedToolIds": [
+          "tool-short-circuit",
+          "tool-three-phase-current",
+          "tool-single-phase-current",
+          "tool-cable-sizing",
+          "tool-cable-ampacity"
+        ],
+        "relatedArticleIds": [
+          "art-fault-vs-icu",
+          "art-elb-30a-30ma",
+          "art-mccb-vs-elb",
+          "art-breaker-and-cable"
+        ],
+        "complexity": "intermediate",
+        "featured": false,
+        "recentlyAdded": true,
+        "status": "published",
+        "updatedAt": "2026-08-20",
+        "faqs": [
+          {
+            "question": "부하전류와 차단기 정격전류 In은 무엇이 다른가요?",
+            "answer": "부하전류 Ib는 회로 설계전류입니다. In은 차단기 프레임·트립 설정 정격으로, 사용자가 선택 입력에 넣을 때만 Ib/In/Iz 숫자 관계가 표시됩니다. 여유율×부하전류는 임의 참고값이며 In 후보가 아닙니다."
+          },
+          {
+            "question": "단상·3상 부하전류는 여기서 계산하나요?",
+            "answer": "아닙니다. 이 화면은 이미 구한 Ib A를 넣습니다. 전력·전압·역률로 전류를 구할 때는 단상·3상 전류 계산기를 먼저 씁니다."
+          },
+          {
+            "question": "계산 결과의 차단기를 그대로 선정해도 되나요?",
+            "answer": "아니요. 임의 여유율은 KEC 212.4.1 협조 조건이 아닙니다. 모터 기동전류, 트립 곡선, Iz′, 단락전류·Icu를 별도로 확인하세요."
+          },
+          {
+            "question": "Icu를 넣으면 차단용량이 합격인가요?",
+            "answer": "아닙니다. 넣은 단락전류 kA와 Icu kA를 같은 단위로 나란히 볼 뿐입니다. Ics, 직류 성분, 적용 카테고리, 설치 조건은 검토하지 않으며 자동 선정·적합 확정이 아닙니다."
+          },
+          {
+            "question": "단락전류는 어디서 구하나요?",
+            "answer": "3상 단락전류 계산기에서 예상 Ik″를 근사한 뒤, 그 kA를 이 화면의 단락전류 칸에 넣을 수 있습니다. 그 근사만으로 차단기를 정하지 않습니다."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "monthly-energy",
+      "beforeHash": "3f9d94fbad014955cba1ff15b7b6b79bcc7d3077751945d69e65499ab5750878",
+      "afterHash": "517259c4f20ffe0af9e49dc96cba5da0139d8e28f4771e023f26fd4287c87fa2",
+      "changedFields": [
+        "metaTitle",
+        "metaDescription",
+        "description",
+        "faqs",
+        "pageHeading"
+      ],
+      "after": {
+        "id": "tool-monthly-energy",
+        "slug": "monthly-energy",
+        "href": "/tools/facility/monthly-energy",
+        "categoryId": "cat-facility-ops",
+        "domain": "facility",
+        "name": "월간 전력사용량 비교",
+        "nameEn": "Monthly electricity consumption comparison",
+        "pageHeading": "월간 전력량 계산기 — 두 달 kWh 비교·30일 환산",
+        "metaTitle": "월간 전력량 계산기, 두 달 kWh·30일 환산",
+        "metaDescription": "기준·비교 달 검침 kWh 차이와 %를 계산합니다. 8,600→7,900 kWh면 −8.14%. 30일 환산과 선택 평균 단가만 지원하며, 가전 W×시간 산정·한전 청구 자동 계산은 하지 않습니다.",
+        "description": "두 달의 kWh, 최대수요, 선택 시 추정 요금 차이를 비교합니다.",
+        "longDescription": "기준 월과 비교 월의 전력량·최대수요를 비교하고, 선택적으로 일수 보정과 평균 단가를 적용합니다. 한전 요금 계산기가 아닙니다.",
+        "formulaId": "formula-monthly-energy",
+        "tags": [
+          "전력량",
+          "kWh",
+          "요금",
+          "비교",
+          "EMS"
+        ],
+        "synonyms": [
+          "전기사용량",
+          "월간 비교",
+          "전력소비",
+          "electricity consumption",
+          "에너지 비교",
+          "검침"
+        ],
+        "relatedToolIds": [
+          "tool-energy-cost",
+          "tool-retrofit-compare",
+          "tool-trend-analysis"
+        ],
+        "relatedArticleIds": [
+          "art-kw-vs-kva",
+          "art-power-factor-poor"
+        ],
+        "complexity": "basic",
+        "featured": true,
+        "recentlyAdded": false,
+        "status": "published",
+        "updatedAt": "2026-08-20",
+        "faqs": [
+          {
+            "question": "W·kW·kWh는 어떻게 다른가요?",
+            "answer": "W와 kW는 순간 소비전력이고, kWh는 기간 동안 쓴 전력량입니다. 이 계산기는 검침·EMS의 kWh를 넣습니다. 소비전력×시간으로 kWh를 만들 때는 전기요금 계산기의 운전 모드를 쓰세요."
+          },
+          {
+            "question": "전기요금 계산기와 무엇이 다른가요?",
+            "answer": "이 화면은 두 달의 사용량(kWh) 차이·% 중심입니다. 한 달 요금 추정·kW 요금은 에너지 비용 추정(energy-cost) 계산기가 담당합니다."
+          },
+          {
+            "question": "일수가 같으면 보정을 끄나요?",
+            "answer": "두 달 일수가 같으면 원시 검침 비교로 충분합니다. 31일과 28일처럼 다르면 30일 환산을 켜야 사용 강도를 비교합니다."
+          },
+          {
+            "question": "요금 차이가 청구서와 같나요?",
+            "answer": "같지 않습니다. 사용량 차이에 평균 단가만 곱합니다. 기본요금, 계절 차등, 역률 가감은 없습니다."
+          },
+          {
+            "question": "사용량이 줄면 결과가 음수인가요?",
+            "answer": "비교 월에서 기준 월을 빼므로, 비교 월이 더 적으면 사용량 차이와 변화율이 음수입니다."
+          }
+        ]
+      }
+    }
+  ],
+  "files": {
+    "lib/data/tools.ts": {
+      "after": "9b27d44f64fbc7715ff5e041ec48cb63a800f3b12fa5bb5e5c87a21334ee334e",
+      "before": "332ccdd534a1752f7b12a02e8606229f18eaf3187439e7fbae1719f4c6cdc982"
+    },
+    "lib/data/tools-extra.ts": {
+      "after": "155bb6db343bc5acb0a09566f09f29115a5fc68c3a35629a222230f1541ec84d",
+      "before": "fd22af2e81e0b83c4e30a803b1a4fb0f1f123492148ec861b1398b4f554c02bd"
+    },
+    "lib/data/calculator-guides.ts": {
+      "after": "e2dea662059b5a2581115b3b531f26726c9e394764005fb557389a70af053541",
+      "before": "2f68444baaf0a8adff84144fedfc4967dd9615102ed079def96244e7033914d9"
+    },
+    "lib/us/content/spec-to-content.ts": {
+      "after": "a6012ace98298d309eaf2885044185132be131c439ebe0efb439ad7cb5bec668",
+      "before": "3b845997bb3a1fb688c2655d0f8f2f473165bc57449ed35c8481b574447a794c"
+    },
+    "lib/us/seo-keyword-2b-content.ts": {
+      "after": "b48abad4e7623ba7dbe3c6a1f8e6979144da83f3ff459522472441db733204e1"
+    },
+    "components/calculators/us/us-new-tool-page.tsx": {
+      "after": "6d5905a6cbb35f04b74ae66d542c0071244270c466b51fdb5d41f2602b55abe2",
+      "before": "ec94abbd715c1240f676ca3837059efcbf0c5417deb727bb85a5b5c5ae79fd7d"
+    },
+    "components/seo/us-seo-2a-sections.tsx": {
+      "after": "1b213387eedf26c4cb64389151c54b33472a420cc9fe37c9b64ebb172d4161d3",
+      "before": "5b14d11789b1e1734ae57c8243a05089d4c7df2bdb9361dec9fa3cffbf86c4c2"
+    },
+    "app/us/tools/electrical/[slug]/page.tsx": {
+      "after": "45b573add229afd3cb3da0cca231091dcbd7c4074ff18ba1b1f63933d2e8e5f0",
+      "before": "b5317b8dd32b4094e4e880c87dffe0fd8002b74bf37a8d373cca70f8cd5d8af1"
+    },
+    "app/us/tools/electrical/solar-panel-calculator/page.tsx": {
+      "after": "f9431d719887e372a487f3a7be1982da8a7fa97b0e6b5d5d12de1238b031e01c",
+      "before": "e18b99164a4cb7fd6189d88d0093a75fdb01505a20077bd6052d5c7823411a37"
+    },
+    "app/us/tools/electrical/electrical-load-estimator/page.tsx": {
+      "after": "e487013517c019f336250e7660f2d79b857673f891a97f1ae7c6968f582f654c",
+      "before": "9039389ed2fc61b7919743698295398b42794b4f011327eae120490bbc51bacb"
+    }
+  }
+}

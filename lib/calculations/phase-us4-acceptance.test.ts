@@ -11,7 +11,7 @@ import { getPublishedTools } from '@/lib/data/tools';
 describe('US-4 acceptance inventory', () => {
   it('KR baseline unchanged', () => {
     expect(getPublishedTools()).toHaveLength(82);
-    expect(new Set(sitemapEntries()).size).toBe(146);
+    expect(new Set(sitemapEntries()).size).toBe(149);
   });
 
   it('US routable after US-4 pilots', () => {

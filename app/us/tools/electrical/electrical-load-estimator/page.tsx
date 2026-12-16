@@ -8,7 +8,11 @@ import { UsExpansionEditorial } from '@/components/calculators/us/us-expansion-e
 const tool = internalCalculatorBySlug('electrical-load-estimator')!;
 export async function generateMetadata(): Promise<Metadata> {
   const overview = getUsCalculatorContent('electrical-load-estimator')?.overview ?? 'Connected and demand load from equipment rows.';
-  return usPageMetadata({ title: tool.title, description: overview, path: tool.href });
+  return usPageMetadata({
+    title: 'Electrical Load Calculator — Connected & Demand kW',
+    description: overview,
+    path: tool.href,
+  });
 }
 export default function ElectricalLoadEstimatorPage() {
   return <><ElectricalLoadEstimatorUs /><UsExpansionEditorial slug="electrical-load-estimator" /></>;

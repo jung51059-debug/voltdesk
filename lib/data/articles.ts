@@ -312,7 +312,7 @@ export const baseArticles: ReferenceArticle[] = [
       "부하율(%) = (부하 kVA / 정격 kVA) × 100. 부하 kVA = 부하 kW / 역률.",
     formula: "LF = S_load / S_rated × 100",
     practicalExample:
-      "1500 kVA 변압기에 960 kW, 역률 0.8이면 부하 kVA = 1200 kVA, 부하율 = 80%입니다.",
+      "1500 kVA 변압기에 960 kW, 역률 0.8이면 부하 kVA = 1200 kVA, 부하율 = 80%입니다. 변압기 용량 산정 계산기와 달리 여기서는 이미 있는 정격 대비 운전 부하율만 봅니다.",
     limitations: [
       "고조파, 고온, 고도는 실효 용량을 줄입니다.",
       "최대수요와 순시 피크는 평균 전력과 다를 수 있습니다.",

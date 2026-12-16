@@ -1,0 +1,39 @@
+/**
+ * Phase SEO-Keyword 2-D — sitewide policy smoke (no product changes).
+ */
+import { describe, expect, it, vi } from 'vitest';
+import allowlist from './us/release-allowlist.json';
+import pairs from './us/hreflang-pairs.json';
+import phase2a from '@/docs/seo-research/2026-12-14/phase-2a/data-before.json';
+import { getPublishedTools } from './data/tools';
+import { sitemapEntries } from './seo';
+import { isUsPathSearchIndexable } from './us/release-seo';
+
+describe('Phase 2-D sitewide SEO policy', () => {
+  it('matches Phase 2-C public inventory gates', () => {
+    vi.stubEnv('AMPORY_US_BUILD_MODE', 'public');
+    expect(getPublishedTools()).toHaveLength(82);
+    expect(
+      allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE' && r.proposedIndex),
+    ).toHaveLength(59);
+    expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(15);
+    expect(pairs).toHaveLength(53);
+    const paths = sitemapEntries().sort();
+    expect(paths).toEqual(phase2a.sitemap);
+    expect(new Set(paths).size).toBe(225);
+    vi.unstubAllEnvs();
+  });
+
+  it('keeps KR-only disabled sitemap at 149 paths without US indexable URLs', () => {
+    vi.stubEnv('AMPORY_US_BUILD_MODE', 'disabled');
+    const paths = sitemapEntries();
+    expect(paths).toHaveLength(149);
+    expect(new Set(paths).size).toBe(149);
+    for (const row of allowlist) {
+      if (row.path.startsWith('/us/') && row.proposedIndex) {
+        expect(isUsPathSearchIndexable(row.path)).toBe(false);
+      }
+    }
+    vi.unstubAllEnvs();
+  });
+});

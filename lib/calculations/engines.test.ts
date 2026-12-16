@@ -617,7 +617,9 @@ describe("2차 콘텐츠 안내 예제", () => {
       }
       const tool = getToolBySlug(slug);
       expect(tool?.faqs.length).toBeGreaterThanOrEqual(2);
-      expect(tool?.faqs.length).toBeLessThanOrEqual(4);
+      expect(tool?.faqs.length).toBeLessThanOrEqual(
+        slug === 'cable-ampacity' || slug === 'monthly-energy' ? 6 : 4,
+      );
     }
   });
 });
@@ -1006,7 +1008,7 @@ describe("전동기 슬립·동기속도", () => {
   it("사이트맵·SEO·상호 링크가 Phase 1 범위를 만족한다", () => {
     const paths = sitemapEntries();
     expect(paths).toContain("/tools/electrical/motor-slip");
-    expect(paths).toHaveLength(146);
+    expect(paths).toHaveLength(149);
 
     const slip = getToolBySlug("motor-slip");
     expect(slip?.metaTitle).toContain("슬립");

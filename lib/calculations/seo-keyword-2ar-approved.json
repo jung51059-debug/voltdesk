@@ -1,0 +1,240 @@
+{
+  "scope": "Phase SEO-Keyword 2-A; reviewed editorial-only differences",
+  "records": [
+    {
+      "slug": "voltage-drop",
+      "beforeHash": "56419862a322322e563adfa90c2e0ae86b66b43147f4f54eba3d84aeb09bc4f0",
+      "afterHash": "225b51b626d110edfe12c068c6ceb6c8832c2d70a1989989348c7eb1e2917dd8",
+      "changedFields": [
+        "metaTitle",
+        "metaDescription",
+        "faqs"
+      ],
+      "after": {
+        "id": "tool-voltage-drop",
+        "slug": "voltage-drop",
+        "href": "/tools/electrical/voltage-drop",
+        "categoryId": "cat-cable",
+        "domain": "electrical",
+        "name": "전압강하 계산기",
+        "nameEn": "Voltage drop calculator",
+        "metaTitle": "전압강하 계산기, 단상·3상 한 구간 공식·R·X",
+        "metaDescription": "단상·3상 한 구간의 전압강하 V·%를 계산합니다. 편도 길이와 도체 저항을 사용하며 상세 모드에서는 R·X·역률을 반영합니다. 기본 예제는 8.06V·2.12%입니다.",
+        "description": "전류, 편도 길이, 도체 저항으로 단상·3상 한 구간 전압강하를 계산합니다.",
+        "longDescription": "기본 모드는 3상 √3·I·L·r/1000, 단상 2·I·L·r/1000 저항 근사입니다. 상세 모드는 R·X·역률·온도(이론 저항) 또는 제조사 Ω/km로 정현파 정상상태 ΔV·손실을 근사합니다. 인입~부하 여러 구간은 경로 전압강하 계산기입니다.",
+        "formulaId": "formula-voltage-drop",
+        "tags": [
+          "전압강하",
+          "케이블",
+          "VD",
+          "전선"
+        ],
+        "synonyms": [
+          "voltage drop",
+          "전압 강하",
+          "선로전압강하",
+          "케이블 전압강하",
+          "VD%"
+        ],
+        "relatedToolIds": [
+          "tool-three-phase-current",
+          "tool-single-phase-current",
+          "tool-cable-resistance",
+          "tool-path-voltage-drop",
+          "tool-cable-impedance"
+        ],
+        "relatedArticleIds": [
+          "art-voltage-drop",
+          "art-motor-start-dip",
+          "art-voltage-drop-guide",
+          "art-cable-sizing"
+        ],
+        "complexity": "intermediate",
+        "featured": true,
+        "recentlyAdded": false,
+        "status": "published",
+        "updatedAt": "2026-08-20",
+        "faqs": [
+          {
+            "question": "전압강하 공식과 기본·상세 모드는 어떻게 다른가요?",
+            "answer": "기본 모드는 ΔV = k·I·L·r/1000(k=2 단상, √3 3상)입니다. 상세 모드는 리액턴스·역률·온도(이론 저항) 또는 제조사 R·X로 정현파 정상상태 ΔV·손실을 근사합니다. 최종 설계 적합 판정이 아닙니다."
+          },
+          {
+            "question": "80A, 80m, 0.727Ω/km, 380V 3상은 얼마인가요?",
+            "answer": "기본 모드(저항만)는 8.06V·2.12%입니다. 상세 모드(r=0.727, x=0.08, PF0.8 지상, 100m)는 약 8.724V·2.296%·손실 1396W 근사입니다."
+          },
+          {
+            "question": "편도 길이와 왕복 길이 중 무엇을 입력하나요?",
+            "answer": "편도 길이를 입력합니다. 단상 계수 2에 왕복 도체가 반영되므로 길이를 두 배로 입력하지 않습니다. 3상은 평형부하와 선간전압을 기준으로 합니다. 여러 구간은 경로 전압강하 계산기에서 누적하세요."
+          },
+          {
+            "question": "전압강하 허용치는 얼마인가요?",
+            "answer": "기본 계산은 허용 %를 강제하지 않습니다. 수전 수용가면 KEC 232.3.9 검토를 켠 뒤 수전방식·부하종류를 넣을 수 있습니다. 계산 구간이 인입구→기기 전체 경로와 같을 때만 구간 ΔV%와 표 232.3-1 허용 참고값을 비교합니다. 구간만 계산한 경우에는 비교하지 않고, 경로 전압강하 계산기에서 누적합니다. 독립 자가발전기에는 해당하지 않습니다. 적합 판정이 아닙니다."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cable-sizing",
+      "beforeHash": "f381175525bbdbd37d75486aa133066cc0eb5300791f87b8a163b1c6c9c3c61e",
+      "afterHash": "3fdedd85886049c1a92dd179f8401c4f08892655e0720c14b4d0a7c06ae45a3a",
+      "changedFields": [
+        "pageHeading",
+        "metaTitle",
+        "metaDescription",
+        "faqs"
+      ],
+      "after": {
+        "id": "tool-cable-sizing",
+        "slug": "cable-sizing",
+        "href": "/tools/electrical/cable-sizing",
+        "categoryId": "cat-cable",
+        "domain": "electrical",
+        "name": "LV 케이블 굵기 검토",
+        "nameEn": "LV cable sizing review",
+        "pageHeading": "전선 굵기 계산기 — 전압강하 기준 단면 검토",
+        "metaTitle": "전선 굵기 계산기, 케이블 SQ·전압강하 검토",
+        "metaDescription": "부하전력·전압·역률·편도 길이로 전선 굵기의 전압강하 기준 단면 하한을 계산합니다. 예제 amin 17.11mm²는 선정 규격이 아니며 허용전류·포설·보호협조는 별도 검토합니다.",
+        "description": "설계전류와 전압강하 기준 최소 단면적을 계산합니다. 허용전류표는 내장하지 않습니다.",
+        "longDescription": "기본/상세 모드를 나눕니다. 결과가 KEC 적합·선정 굵기를 보증하지 않습니다. 표 Iz·보정은 케이블 허용전류 검토에서 사용자가 넣습니다.",
+        "formulaId": "formula-cable-sizing",
+        "tags": [
+          "케이블",
+          "전선",
+          "굵기",
+          "단면적"
+        ],
+        "synonyms": [
+          "cable sizing",
+          "전선 굵기",
+          "케이블 사이즈",
+          "wire",
+          "배선"
+        ],
+        "relatedToolIds": [
+          "tool-voltage-drop",
+          "tool-cable-ampacity",
+          "tool-cable-resistance",
+          "tool-cable-parallel",
+          "tool-breaker-current",
+          "tool-cable-impedance"
+        ],
+        "relatedArticleIds": [
+          "art-cable-ampacity-conditions",
+          "art-cable-sizing",
+          "art-voltage-drop",
+          "art-breaker-and-cable"
+        ],
+        "complexity": "intermediate",
+        "featured": true,
+        "recentlyAdded": true,
+        "status": "published",
+        "updatedAt": "2026-11-01",
+        "faqs": [
+          {
+            "question": "허용전류 계산기와 무엇이 다른가요?",
+            "answer": "이 화면은 Ib·전압강하로 단면 하한을 봅니다. 허용전류 검토는 표 Iz와 보정계수로 Ib/Iz'를 비교합니다. 표를 내장하지 않습니다."
+          },
+          {
+            "question": "결과가 곧 선정 굵기인가요?",
+            "answer": "아닙니다. 허용전류·단락내량·보호협조·포설 조건이 빠졌습니다. KEC 적합을 보증하지 않습니다."
+          },
+          {
+            "question": "포설방식을 고르면 보정이 되나요?",
+            "answer": "포설방식은 기록만 하며 보정계수는 직접 입력합니다. SQ는 단면적 mm²입니다. 구리·알루미늄 선택은 고정 저항률에만 반영하며 운전온도·리액턴스와 최종 선정은 별도 검토합니다."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "energy-cost",
+      "beforeHash": "82d210c77580e6dbecdfda0afd4a64ead5a49bc77429acf88a8df20326b03bc9",
+      "afterHash": "7597a301abb03cc3ed0ce00217cf97c5b38991fddb9f70f322f95c66ac23c804",
+      "changedFields": [
+        "metaTitle",
+        "metaDescription",
+        "faqs",
+        "pageHeading"
+      ],
+      "after": {
+        "id": "tool-energy-cost",
+        "slug": "energy-cost",
+        "href": "/tools/facility/energy-cost",
+        "categoryId": "cat-facility-ops",
+        "domain": "facility",
+        "name": "사용량 기반 단순 에너지 비용 추정",
+        "nameEn": "Usage-based energy cost estimate",
+        "pageHeading": "전기요금 계산기 — 사용량·입력 단가 기반 추정",
+        "metaTitle": "전기요금 계산기, kWh·사용자 단가로 비용 추정",
+        "metaDescription": "검침 kWh 또는 소비전력 kW·사용시간과 직접 입력한 단가로 전기요금을 추정합니다. 선택한 수요요금은 단순 합산하며 한전 누진요금·세금·기금은 자동 계산하지 않습니다.",
+        "description": "검침 kWh 또는 운전전력×시간으로 사용량 기반 비용을 추정합니다. 한전 청구 예측이 아닙니다.",
+        "longDescription": "한전 요금표·기본 단가를 내장하지 않습니다. 단가는 사용자가 넣습니다. 계약종별·시간대별 요금과 kWh 곱셈을 구분하세요.",
+        "formulaId": "formula-energy-cost",
+        "tags": [
+          "에너지 비용",
+          "단가"
+        ],
+        "synonyms": [
+          "electric bill",
+          "전기요금",
+          "요금 추정",
+          "operating cost",
+          "운전비"
+        ],
+        "relatedToolIds": [
+          "tool-monthly-energy",
+          "tool-retrofit-compare",
+          "tool-duty-cycle"
+        ],
+        "relatedArticleIds": [
+          "art-kw-vs-kva"
+        ],
+        "complexity": "basic",
+        "featured": false,
+        "recentlyAdded": true,
+        "status": "published",
+        "updatedAt": "2026-08-29",
+        "faqs": [
+          {
+            "question": "kWh와 kW는 요금에서 어떻게 쓰이나요?",
+            "answer": "kWh는 사용 에너지로 전력량 단가와 곱합니다. 선택 입력 kW는 사용자 기본단가와 곱하며 실제 청구 수요 산정 규칙은 구현하지 않습니다."
+          },
+          {
+            "question": "기본요금도 포함하나요?",
+            "answer": "수요 kW와 원/kW를 직접 넣으면 단순 곱을 더합니다. 계약전력·요금적용전력 결정이나 계약종별 표를 자동 적용하지 않습니다."
+          },
+          {
+            "question": "시간대별·계절별 요금을 계산하나요?",
+            "answer": "단일 사용자 단가로 계산합니다. 시간대·계절 요금표와 연료비 조정·역률·세금 등은 자동 반영하지 않습니다."
+          },
+          {
+            "question": "전기세 계산 결과가 한전 청구금액인가요?",
+            "answer": "사용량과 직접 입력한 단가에 따른 비교용 비용입니다. 주택용 누진구간·기본요금표·부가가치세·전력산업기반기금은 자동 계산하지 않습니다. 실제 청구금액을 예측·보증하지 않습니다."
+          }
+        ]
+      }
+    }
+  ],
+  "files": {
+    "lib/data/tools.ts": {
+      "before": "5ea573c7085ceb536f134f4e727e122f0014d564d7ff9bdd8c46bdca4e0cc98f",
+      "after": "332ccdd534a1752f7b12a02e8606229f18eaf3187439e7fbae1719f4c6cdc982"
+    },
+    "lib/data/tools-extra.ts": {
+      "before": "69e69627190b78007521a00a3806c5be56191c3dedc115a92c48c108f78bb674",
+      "after": "fd22af2e81e0b83c4e30a803b1a4fb0f1f123492148ec861b1398b4f554c02bd"
+    },
+    "lib/us/group-b-tools.ts": {
+      "before": "cdf584ebf9d768239267d3865bb97e9ddeeabbc1cb3aa8253197fb04250875e4",
+      "after": "a403be94e4101bfbe4c8fe93a4bee734b575f9f0ad29afa16907b337b5b60d06"
+    },
+    "lib/us/group-c-tools.ts": {
+      "before": "9d3852e993e9c809d1d31ca6710d4150530d809d7e8901a789ef72a24d097755",
+      "after": "450c4352bcb1dfbd9b24d2c83135a7aee18e8bedc6701afa1528afc43a4712b3"
+    },
+    "components/calculators/us/us-validated-calculator.tsx": {
+      "before": "c53e7be18c620a85ee6a4a099b764f9c5c5991bbcd01b512147238ba8a704043",
+      "after": "018b13e75e060f788cfb1a2c2a54652fafc6e3bbb53ac2cda2ab2826d040599c"
+    }
+  }
+}

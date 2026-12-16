@@ -31,7 +31,7 @@ for(const slug of ['solar-panel-calculator','ev-charging-cost','electrical-load-
  const body=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
  for(const label of ['Worked example','How to use','FAQ','References'])expect(body).toContain(label);
  for(const schema of ['FAQPage','SoftwareApplication'])expect(html).toContain(schema);
- expect(body.match(/<summary\b/g)).toHaveLength(2);
+ expect(body.match(/<summary\b/g)).toHaveLength(slug === 'ev-charging-cost' ? 2 : 3);
  const question=slug==='solar-panel-calculator'?'Performance ratio vs system loss?':slug==='ev-charging-cost'?'Why is grid energy higher than battery energy?':'Why not sum kVA with vectors?';
  expect(body).toContain(question);expect(body).not.toContain('Unpublished internal');
  if(slug==='electrical-load-estimator'){expect(body).toContain('two equipment lines');expect(body).not.toContain('Add rows with quantity');}

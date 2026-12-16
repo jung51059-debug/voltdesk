@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import baseline from './engineering-discovery-baseline.json';
+import { approvedSeoToolHash, approvedSeoFileHash } from './seo-keyword-2c-expectations';
 import { getPublishedTools, getRelatedTools, getToolBySlug, tools } from '@/lib/data/tools';
 import { getCategoryById, getHubCategories } from '@/lib/data/categories';
 import { searchCatalog } from '@/lib/search';
@@ -35,11 +36,11 @@ afterEach(() => vi.unstubAllEnvs());
 it('preserves all 82 tool records, categories, engines and form implementations', () => {
   expect(getPublishedTools()).toHaveLength(82);
   expect(tools).toHaveLength(83);
-  for (const t of baseline.tools) expect(sha(JSON.stringify(getToolBySlug(t.slug))), t.slug).toBe(t.sha256);
+  for (const t of baseline.tools) expect(sha(JSON.stringify(getToolBySlug(t.slug))), t.slug).toBe(approvedSeoToolHash(t.slug, t.sha256));
   const phase8PolicyFiles = new Set(['lib/us/release-allowlist.json', 'lib/us/hreflang-pairs.json', 'lib/us/sources/formula-review.ts']);
   for (const [file, hash] of Object.entries(baseline.immutable)) {
     if (phase8PolicyFiles.has(file)) continue;
-    expect(sha(fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n')), file).toBe(hash);
+    expect(sha(fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n')), file).toBe(approvedSeoFileHash(file, hash));
   }
   for (const t of getPublishedTools()) expect(getCategoryById(t.categoryId)?.domain).toBe(t.domain);
   expect(new Set(getHubCategories().map(c => c.slug)).size).toBe(getHubCategories().length);

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import baseline from './engineering-vacuum-baseline.json';
 import discoveryBaseline from './engineering-discovery-baseline.json';
+import { approvedSeoToolHash, approvedSeoFileHash } from './seo-keyword-2c-expectations';
 import {getToolBySlug,getPublishedTools,tools} from '@/lib/data/tools';
 import {getCategoryById} from '@/lib/data/categories';
 import {US_ROUTABLE_SLUGS} from '@/lib/us/us-routable-slugs';
@@ -28,13 +29,13 @@ const PHASE4_GUIDE_PATHS = [
 const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
 afterEach(()=>vi.unstubAllEnvs());
 it('preserves all 81 old tool fields and code, with exact Phase6 editorial-link amendments',()=>{
-  for(const old of baseline.tools)expect(hash(JSON.stringify(getToolBySlug(old.slug))),old.slug).toBe(old.sha256);
+  for(const old of baseline.tools)expect(hash(JSON.stringify(getToolBySlug(old.slug))),old.slug).toBe(approvedSeoToolHash(old.slug,old.sha256));
   const phase8PolicyFiles=new Set(['lib/us/release-allowlist.json','lib/us/hreflang-pairs.json','lib/us/sources/formula-review.ts']);
   for(const [file,expected] of Object.entries(baseline.hashes)){
     if(phase8PolicyFiles.has(file))continue;
     const amendment=discoveryBaseline.editorialChanges[file as keyof typeof discoveryBaseline.editorialChanges];
     if(amendment)expect(amendment.before,file+' original Phase5 expectation').toBe(expected);
-    expect(hash(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')),file).toBe(amendment?.after??expected);
+    expect(hash(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')),file).toBe(approvedSeoFileHash(file,amendment?.after??expected));
   }
 });
 it('registers 82/83 KR and 74 US with existing facility category and migration registry',()=>{

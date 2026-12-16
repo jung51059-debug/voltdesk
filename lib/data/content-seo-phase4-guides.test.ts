@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { articles, getArticleBySlug } from "@/lib/data/articles";
 import { getToolById } from "@/lib/data/tools";
 import { sitemapEntries } from "@/lib/seo";
@@ -12,6 +12,8 @@ const PHASE4_SLUGS = [
   "absolute-gauge-vacuum-pressure-guide",
   "ess-battery-capacity-sizing-guide",
 ] as const;
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe("phase 4 KR reference guides", () => {
   it("registers exactly three new public articles with unique slugs", () => {
@@ -34,6 +36,9 @@ describe("phase 4 KR reference guides", () => {
   });
 
   it("adds three paths to local sitemap entries", () => {
+    vi.stubEnv('AMPORY_US_BUILD_MODE','public');
+    vi.stubEnv('AMPORY_US_LOCAL_MODE','public');
+    vi.stubEnv('VERCEL','0');
     const paths = sitemapEntries();
     for (const slug of PHASE4_SLUGS) {
       expect(paths).toContain(`/references/${slug}`);

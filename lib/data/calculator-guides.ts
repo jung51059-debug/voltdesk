@@ -165,7 +165,8 @@ export const calculatorGuides: CalculatorGuide[] = [
       { href: "/tools/electrical/motor-current", label: "모터 정격전류", text: "축출력·명판 η로 FLC를 볼 때 연결합니다." },
       { href: "/tools/electrical/motor-starting", label: "모터 기동", text: "기동전류·전압강하를 1차 볼 때 이어서 씁니다." },
       { href: "/tools/electrical/cable-sizing", label: "케이블 굵기 검토", text: "운전 전류로 Iz·ΔV 후보를 좁힐 때 씁니다." },
-      { href: "/tools/electrical/breaker-current", label: "차단기 참고", text: "In·Icu는 사용자 입력 비교만 합니다." },
+      { href: "/tools/electrical/breaker-current", label: "차단기 용량 참고", text: "구한 Ib로 In·Icu 숫자 관계만 볼 때 연결합니다. 자동 선정이 아닙니다." },
+      { href: "/tools/electrical/power-factor", label: "역률 계산기", text: "kW와 kVA만 알 때 PF를 먼저 확인할 때 씁니다." },
     ],
   },
   {
@@ -585,9 +586,10 @@ export const calculatorGuides: CalculatorGuide[] = [
     ],
     topics: [
       {
-        title: "굵기 검토와 허용전류 검토",
+        title: "전선 굵기·케이블 SQ와 허용전류의 차이",
         paragraphs: [
-          "이 도구는 Ib와 전압강하 한도로 저항·단면 하한을 역산합니다. KEC 허용전류표를 복제하지 않으므로 결과가 곧 선정 굵기가 아닙니다.",
+          "SQ는 도체 단면적 mm²를 뜻하는 현장 표현입니다. 이 도구는 부하전류 Ib와 사용자 전압강하 한도로 단면 하한을 역산합니다. 허용전류 Iz는 재질·절연·포설 조건에서 허용되는 전류로 Ib와 구분합니다. 결과가 곧 선정 굵기는 아닙니다.",
+          "기본 식은 단상 Ib=P/(V·PF·η), 3상 Ib=P/(√3·V·PF·η), A최소=k·I회선·ρ·L/허용ΔV입니다. P는 W, V는 V, L은 편도 m, A는 mm²이며 k는 단상 2·3상 √3입니다. 구리·알루미늄 고정 저항률의 저항 근사이며 운전온도·리액턴스는 포함하지 않습니다.",
           "허용전류 계산기는 사용자가 넣은 표 Iz와 kθ·k그룹 등으로 Iz'를 만들어 Ib/Iz'를 봅니다. 포설·온도 보정 질문이 그쪽입니다.",
         ],
       },
@@ -920,9 +922,19 @@ export const calculatorGuides: CalculatorGuide[] = [
       },
     ],
     inputMeaning: [
-      { label: "부하전류", text: "연속으로 흐를 전류 참고입니다. 기동·돌입을 포함했는지 스스로 구분하세요." },
-      { label: "단락전류 kA · Icu kA", text: "선택입니다. 둘 다 넣으면 숫자만 비교합니다. 비우면 차단용량 비교를 하지 않습니다." },
+      { label: "부하전류 Ib", text: "회로 설계전류 A입니다. 단상·3상 전류 계산기에서 구한 값을 넣습니다. 기동·돌입 포함 여부는 사용자가 구분합니다." },
+      { label: "임의 여유율", text: "Ib×k 참고 전류입니다. KEC In 선정이나 NEC 125% 연속부하 규칙을 자동 적용하지 않습니다." },
+      { label: "In · Iz′ · I₂", text: "선택 입력입니다. 넣은 숫자 관계만 표시하며 차단기·전선 적합을 확정하지 않습니다." },
+      { label: "단락전류 kA · Icu kA", text: "선택입니다. 둘 다 넣으면 숫자만 비교합니다. 정격차단용량(Icu)과 설치 조건 검증은 하지 않습니다." },
     ],
+    walkthrough: {
+      title: "Ib 87 A, 여유율 1.25, In 100 A, Iz′ 95 A",
+      lines: [
+        "참고 전류 = 87 × 1.25 = 108.75 A (임의 여유, 정격 후보 아님).",
+        "In 100 A, Iz′ 95 A를 넣으면 Ib/In·Ib/Iz′ 비율만 표시합니다.",
+        "단락전류·Icu kA를 넣으면 두 입력을 같은 단위로 나란히 봅니다. 자동 선정·보호협조 판정이 아닙니다.",
+      ],
+    },
     interpretation: [
       "가까운 상위 정격이 나와도 그 차단기를 고르라는 뜻이 아닙니다. 전선 굵기, 단락 용량, 제조사 카탈로그가 남습니다.",
       "MCCB와 ELB(누전)는 역할이 다릅니다. 정격 전류만 같다고 같은 기기가 아닙니다.",
@@ -935,9 +947,19 @@ export const calculatorGuides: CalculatorGuide[] = [
     ],
     links: [
       {
+        href: "/tools/electrical/cable-ampacity",
+        label: "전선 허용전류 계산기",
+        text: "표 Iz와 보정으로 Iz′를 만든 뒤 Ib와 비교할 때 사용합니다.",
+      },
+      {
         href: "/tools/electrical/short-circuit",
         label: "3상 단락전류 계산기",
         text: "예상 Ik″를 근사한 뒤, 그 kA를 이 화면의 단락전류 칸에 넣을 수 있습니다.",
+      },
+      {
+        href: "/tools/electrical/cable-sizing",
+        label: "전선 굵기 계산기",
+        text: "전압강하 기준 단면 하한을 볼 때 사용합니다. 차단기 정격과는 별도 검토입니다.",
       },
       {
         href: "/references/fault-current-and-breaking-capacity",
@@ -1121,10 +1143,10 @@ export const calculatorGuides: CalculatorGuide[] = [
       "단락 시 전선의 열적 내량은 이 곱으로 나오지 않습니다.",
     ],
     links: [
-      { href: "/tools/electrical/cable-sizing", label: "케이블 사이즈 계산기", text: "부하와 전압강하로 필요한 단면적을 먼저 볼 때 사용합니다. 허용전류 표 대조는 이 페이지로 돌아옵니다." },
+      { href: "/tools/electrical/cable-sizing", label: "전선 굵기 계산기", text: "부하와 전압강하로 필요한 단면 하한을 먼저 볼 때 사용합니다. 허용전류 표 대조는 이 페이지로 돌아옵니다." },
       { href: "/tools/electrical/voltage-drop", label: "전압강하 계산기", text: "Iz'가 설계전류보다 커도 말단 전압이 별도입니다. 전류와 길이, Ω/km로 낙폭을 봅니다." },
+      { href: "/tools/electrical/breaker-current", label: "차단기 용량 참고 계산기", text: "Ib·In·Iz를 나란히 볼 때 사용합니다. 허용전류 검토와 보호협조는 각각 따로 봅니다." },
       { href: "/references/cable-ampacity-and-installation", label: "같은 굵기인데 허용전류가 다른 이유", text: "포설과 온도에 따라 표의 칸이 갈라지는 이유를 설명합니다. 계수 숫자는 그 글에도 없습니다." },
-      { href: "/references/cable-sizing-basics", label: "케이블 사이즈 검토의 기본", text: "허용전류만으로 굵기를 끝내지 않는 순서를 같이 봅니다." },
     ],
   },
   {
@@ -1193,6 +1215,12 @@ export const calculatorGuides: CalculatorGuide[] = [
         paragraphs: [
           "냉동 창고처럼 두 달의 검침 일수가 같으면 원시 kWh만 비교합니다. 생산동처럼 31일과 28일이 섞이면, 달력상 kWh가 아니라 30일로 맞춘 사용 강도를 봐야 합니다.",
           "단가를 넣는 생산동 예는 에너지 요금 추정만 더합니다. 창고 예는 단가를 비워 kWh 차이만 봅니다.",
+        ],
+      },
+      {
+        title: "가전 소비전력(kW)에서 kWh를 구하려면",
+        paragraphs: [
+          "이 화면은 이미 집계된 kWh 검침값을 비교합니다. 1 kW 장비를 하루 2 h, 30일 쓰면 60 kWh처럼 전력×시간으로 kWh를 만들 때는 전기요금 계산기 운전 모드를 쓰고, 그 결과 kWh를 여기 두 달 칸에 넣을 수 있습니다.",
         ],
       },
     ],

@@ -374,10 +374,10 @@ export const extraTools: CalculatorTool[] = [
     domain: "electrical",
     name: "LV 케이블 굵기 검토",
     nameEn: "LV cable sizing review",
-    pageHeading: "LV 케이블 굵기 검토",
-    metaTitle: "케이블 굵기 검토, 설계전류·전압강하",
+    pageHeading: "전선 굵기 계산기 — 전압강하 기준 단면 검토",
+    metaTitle: "전선 굵기 계산기, 케이블 SQ·전압강하 검토",
     metaDescription:
-      "부하로 Ib를 만들고 허용 전압강하로 단면 하한을 역산합니다. 45kW·380V·80m·3%면 Ib 80.44A, amin 17.11mm²입니다. 허용전류표는 내장하지 않습니다.",
+      "부하전력·전압·역률·편도 길이로 전선 굵기의 전압강하 기준 단면 하한을 계산합니다. 예제 amin 17.11mm²는 선정 규격이 아니며 허용전류·포설·보호협조는 별도 검토합니다.",
     description: "설계전류와 전압강하 기준 최소 단면적을 계산합니다. 허용전류표는 내장하지 않습니다.",
     longDescription:
       "기본/상세 모드를 나눕니다. 결과가 KEC 적합·선정 굵기를 보증하지 않습니다. 표 Iz·보정은 케이블 허용전류 검토에서 사용자가 넣습니다.",
@@ -398,7 +398,7 @@ export const extraTools: CalculatorTool[] = [
           "이 화면은 Ib·전압강하로 단면 하한을 봅니다. 허용전류 검토는 표 Iz와 보정계수로 Ib/Iz'를 비교합니다. 표를 내장하지 않습니다.",
       },
       { question: "결과가 곧 선정 굵기인가요?", answer: "아닙니다. 허용전류·단락내량·보호협조·포설 조건이 빠졌습니다. KEC 적합을 보증하지 않습니다." },
-      { question: "포설방식을 고르면 보정이 되나요?", answer: "기록만 합니다. 보정계수는 표 값을 직접 입력해야 합니다." },
+      { question: "포설방식을 고르면 보정이 되나요?", answer: "포설방식은 기록만 하며 보정계수는 직접 입력합니다. SQ는 단면적 mm²입니다. 구리·알루미늄 선택은 고정 저항률에만 반영하며 운전온도·리액턴스와 최종 선정은 별도 검토합니다." },
     ],
   }),
   tool({
@@ -448,16 +448,16 @@ export const extraTools: CalculatorTool[] = [
     domain: "electrical",
     name: "케이블 허용전류 검토",
     nameEn: "Cable ampacity review",
-    pageHeading: "케이블 허용전류 검토",
-    metaTitle: "케이블 허용전류 검토, 표 Iz·보정계수",
+    pageHeading: "전선 허용전류 계산기 — 표 Iz·보정계수 검토",
+    metaTitle: "전선 허용전류 계산기, Ib 대비 Iz′·보정계수",
     metaDescription:
-      "사용자가 넣은 표 허용전류 Iz에 보정계수를 곱해 Ib와 비교합니다. 표는 내장하지 않습니다. 부하·전압강하로 단면 하한을 볼 때는 케이블 굵기 검토를 쓰세요.",
+      "표에서 읽은 허용전류 Iz에 온도·집합·기타 보정을 곱해 설계전류 Ib와 비교합니다. 허용전류 표는 내장하지 않습니다. 예제 Iz′ 92.37 A·비 1.299는 입력값 비교입니다.",
     description: "KEC 232.5.2 체계로, 사용자가 넣은 표 허용전류에 보정계수를 곱해 설계전류와 비교합니다. 표는 내장하지 않습니다.",
     longDescription: "KEC 232.5.2 / KS C IEC 60364-5-52의 공사방법→허용전류→보정계수 흐름을 안내합니다. 표 수치는 내장하지 않습니다. Ib·VD 하한 역산은 케이블 굵기 검토 계산기입니다.",
     formulaId: "formula-cable-ampacity",
     tags: ["허용전류", "Iz", "보정"],
     synonyms: ["ampacity", "허용전류", "전류용량"],
-    relatedToolIds: ["tool-cable-sizing", "tool-breaker-current"],
+    relatedToolIds: ["tool-cable-sizing", "tool-voltage-drop", "tool-breaker-current"],
     relatedArticleIds: ["art-cable-ampacity-conditions", "art-cable-sizing"],
     complexity: "intermediate",
     featured: false,
@@ -465,8 +465,17 @@ export const extraTools: CalculatorTool[] = [
     status: "published",
     updatedAt: "2026-08-29",
     faqs: [
+      {
+        question: "설계전류 Ib와 허용전류 Iz는 무엇이 다른가요?",
+        answer:
+          "Ib는 그 회로에 흐르도록 잡은 운전 전류입니다. Iz는 포설·절연·도체·주위온도가 맞는 표의 한 칸으로, 사용자가 표에서 읽어 넣습니다. Iz′ = Iz×온도×집합×기타 보정입니다.",
+      },
+      {
+        question: "전선 굵기만 넣으면 허용전류가 나오나요?",
+        answer: "나오지 않습니다. SQ mm²만으로 Iz를 만들지 않으며 허용전류 표 조회 기능도 없습니다. 전압강하 기준 단면은 전선 굵기 계산기에서 봅니다.",
+      },
       { question: "표 값이 없으면?", answer: "Iz와 보정계수를 비워 두지 말고 적용 표에서 찾으세요. 추측을 넣으면 그 추측이 Iz'로 나옵니다." },
-      { question: "Ib/Iz'가 1보다 크면 부적합한가요?", answer: "넣은 숫자끼리의 비교입니다. 1.299처럼 1을 넘으면 그 입력에서는 설계전류가 보정값보다 큽니다. 표준 적합 판정은 아닙니다." },
+      { question: "Ib/Iz'가 1보다 크면 부적합한가요?", answer: "넣은 숫자끼리의 비교입니다. 1.299처럼 1을 넘으면 그 입력에서는 설계전류가 보정값보다 큽니다. KEC 적합·전선 교체 확정은 아닙니다." },
       { question: "기타 보정을 비우면?", answer: "1을 곱합니다. 1은 보정을 넣지 않은 입력이며, 표의 계수가 1이라는 뜻은 아닙니다." },
     ],
   }),
@@ -1100,17 +1109,17 @@ export const extraTools: CalculatorTool[] = [
     domain: "electrical",
     name: "접지도체 굵기 (단열식)",
     nameEn: "Earthing conductor adiabatic",
-    pageHeading: "접지도체 굵기 (단열식)",
-    metaTitle: "접지도체 굵기 계산기, 단열식 S=(I/k)√t",
+    pageHeading: "접지선 굵기 계산기 — 단열식 PE 단면",
+    metaTitle: "접지선 굵기 계산기, 고장전류·t·k·S",
     metaDescription:
-      "고장전류·차단시간과 사용자 k로 PE 단열식 단면을 봅니다. 5kA·0.5s·k143이면 24.72mm²입니다. 적용 기준·보호장치 조건을 확인하세요.",
+      "보호도체(PE) 단열식 S=(I/k)√t. 사용자 k·고장전류·차단시간 입력. 5kA·0.5s·k143→24.72mm². 접지저항 Ω·표 142.3-1 전체·k 자동 채움은 없습니다.",
     description: "KEC 142.3.2 단열식과 별도 보호도체의 설치조건 최소단면적을 분리해 검토합니다. k는 사용자가 넣습니다.",
     longDescription:
       "국내 적용 관련: KEC 142.3.2 보호도체 최소 단면적. 관련 표준: KS C IEC 60364-5-54. 단열식은 차단시간 5초 이하에만 적용합니다. 접지저항 Ω 추정은 접지봉 계산기를 쓰세요.",
     formulaId: "formula-earth-conductor",
     tags: ["접지도체", "PE", "굵기"],
     synonyms: ["earth conductor", "접지선 굵기", "PE선"],
-    relatedToolIds: ["tool-short-circuit", "tool-grounding-rod"],
+    relatedToolIds: ["tool-short-circuit", "tool-grounding-rod", "tool-cable-sizing"],
     relatedArticleIds: ["art-grounding"],
     complexity: "intermediate",
     featured: false,
@@ -1128,7 +1137,8 @@ export const extraTools: CalculatorTool[] = [
       },
       {
         question: "표 142.3-1로도 선정할 수 있나요?",
-        answer: "협회는 표(가) 또는 계산식(나)으로 산정하고 설치조건(다)에 적합해야 한다고 설명합니다. Ampory는 아직 표 전체를 내장하지 않습니다. 표 적용 기준은 실제 설치 선도체 단면적입니다.",
+        answer:
+          "협회는 표(가) 또는 계산식(나)으로 산정하고 설치조건(다)에 적합해야 한다고 설명합니다. Ampory는 아직 표 전체를 내장하지 않습니다. 접지봉·토양 저항률로 목표 Ω을 추정하는 계산과 PE 열적 단면은 별개이며, Ω 달성은 측정·시공으로 확인합니다.",
       },
     ],
   }),
@@ -1403,8 +1413,9 @@ export const extraTools: CalculatorTool[] = [
     domain: "facility",
     name: "사용량 기반 단순 에너지 비용 추정",
     nameEn: "Usage-based energy cost estimate",
-    metaTitle: "에너지 비용 계산기, kWh·사용자 단가로 추정",
-    metaDescription: "검침 kWh와 사용자 단가로 비용을 추정하고 선택 입력한 kW 기본요금분을 더합니다. 계약종별·시간대·세금은 자동 반영하지 않으며 한전 실제 청구금액을 보증하지 않습니다.",
+    pageHeading: "전기요금 계산기 — 사용량·입력 단가 기반 추정",
+    metaTitle: "전기요금 계산기, kWh·사용자 단가로 비용 추정",
+    metaDescription: "검침 kWh 또는 소비전력 kW·사용시간과 직접 입력한 단가로 전기요금을 추정합니다. 선택한 수요요금은 단순 합산하며 한전 누진요금·세금·기금은 자동 계산하지 않습니다.",
     description: "검침 kWh 또는 운전전력×시간으로 사용량 기반 비용을 추정합니다. 한전 청구 예측이 아닙니다.",
     longDescription: "한전 요금표·기본 단가를 내장하지 않습니다. 단가는 사용자가 넣습니다. 계약종별·시간대별 요금과 kWh 곱셈을 구분하세요.",
     formulaId: "formula-energy-cost",
@@ -1431,8 +1442,8 @@ export const extraTools: CalculatorTool[] = [
         "answer": "단일 사용자 단가로 계산합니다. 시간대·계절 요금표와 연료비 조정·역률·세금 등은 자동 반영하지 않습니다."
       },
       {
-        "question": "결과가 실제 청구금액인가요?",
-        "answer": "사용량과 가정 단가에 따른 비교용 비용입니다. 실제 청구금액을 예측·보증하지 않습니다."
+        "question": "전기세 계산 결과가 한전 청구금액인가요?",
+        "answer": "사용량과 직접 입력한 단가에 따른 비교용 비용입니다. 주택용 누진구간·기본요금표·부가가치세·전력산업기반기금은 자동 계산하지 않습니다. 실제 청구금액을 예측·보증하지 않습니다."
       }
     ],
   }),

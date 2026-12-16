@@ -46,7 +46,7 @@ export const INTERNAL_EV_CHARGING_GUIDE: UsGuideRecord = {
     {
       heading: 'Usable capacity and efficiency',
       paragraphs: [
-        'Enter usable battery kWh and SOC endpoints. Divide battery energy by charging efficiency to obtain grid energy. Multiply by your entered USD/kWh rate.',
+        'Enter usable battery kWh and SOC endpoints. Divide battery energy by charging efficiency to obtain grid energy. Multiply by your entered USD/kWh rate. Regional utility tariffs and public DCFC pricing are not looked up automatically.',
       ],
     },
   ],

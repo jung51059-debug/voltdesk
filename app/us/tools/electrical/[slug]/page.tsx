@@ -31,6 +31,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const newTool = US_NEW_TOOLS.find((tool) => tool.slug === slug);
   if (newTool) {
+    if (slug === 'wire-size-converter') {
+      const { usSeo2bContent } = await import('@/lib/us/seo-keyword-2b-content');
+      const seo = usSeo2bContent['wire-size-converter'];
+      return usPageMetadata({
+        title: seo.pageTitle ?? newTool.title,
+        description: seo.metaDescription,
+        path: `/us/tools/electrical/${slug}`,
+      });
+    }
+    if (slug === 'ohms-law') {
+      const { usSeo2cContent } = await import('@/lib/us/seo-keyword-2c-content');
+      const seo = usSeo2cContent['ohms-law'];
+      return usPageMetadata({
+        title: seo.pageTitle ?? newTool.title,
+        description: seo.metaDescription,
+        path: `/us/tools/electrical/${slug}`,
+      });
+    }
     return usPageMetadata({
       title: newTool.title,
       description: isUsProductionPublic()
@@ -40,9 +58,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
   const cable=US_CABLE_TOOLS.find(tool=>tool.slug===slug);
-  if(cable) return usPageMetadata({title:cable.title,description:`${cable.title} with US and SI units, nominal AWG geometry and explicit engineering assumptions.`,path:`/us/tools/electrical/${slug}`});
+  if(cable) return usPageMetadata({title:cable.title,description:slug === 'voltage-drop' ? 'Calculate single-phase or balanced three-phase voltage drop in volts and percent. Enter operating R/X, power factor and one-way length in feet or meters; compare supplied conductor candidates.' : `${cable.title} with US and SI units, nominal AWG geometry and explicit engineering assumptions.`,path:`/us/tools/electrical/${slug}`});
   const groupB = GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='electrical');
   if(groupB) return usPageMetadata({title:groupB.title,description:groupB.overview,path:`/us/tools/electrical/${slug}`});
+  const { usSeo2cContent } = await import('@/lib/us/seo-keyword-2c-content');
+  const seo2c = usSeo2cContent[slug];
+  if (seo2c && (slug === 'amp-to-kw' || slug === 'power-factor')) {
+    return usPageMetadata({ title: seo2c.pageTitle!, description: seo2c.metaDescription, path: `/us/tools/electrical/${slug}` });
+  }
   const groupC = GROUP_C_TOOLS.find(tool=>tool.slug===slug);
   if(groupC) return usPageMetadata({title:groupC.title,description:groupC.overview,path:`/us/tools/electrical/${slug}`});
   if(slug==='conduit-fill-physical') return usPageMetadata({title:'Conduit Fill (Physical Areas)',description:'User-supplied raceway and conductor areas only — not NEC table lookup.',path:`/us/tools/electrical/${slug}`});
@@ -74,7 +97,7 @@ export async function generateStaticParams() {
 export default async function UsElectricalToolPage({ params }: Props) {
   const { slug } = await params;
   const validated = validationModel(slug);
-  if (validated) return <><UsCalculatorSeo title={validated.title} description={validated.scope} path={`/us/tools/electrical/${slug}`} domain="electrical" showBreadcrumb /><UsValidatedCalculator key={slug} slug={slug} /></>;
+  if (validated) return <><UsCalculatorSeo title={slug === 'voltage-drop' ? 'Voltage Drop Calculator — Balanced AC Circuit' : validated.title} description={validated.scope} path={`/us/tools/electrical/${slug}`} domain="electrical" showBreadcrumb /><UsValidatedCalculator key={slug} slug={slug} /></>;
   if (NEW_TOOL_SLUGS.has(slug)) return <UsNewToolPage slug={slug} />;
   if (slug === 'conduit-fill-physical') return <><UsCalculatorSeo title="Conduit Fill — Physical Areas" description="User-supplied raceway and insulated conductor areas; no NEC table lookup." path="/us/tools/electrical/conduit-fill-physical" domain="electrical" /><UsConduitFillPage /></>;
   if(US_CABLE_TOOLS.some(tool=>tool.slug===slug)) return <UsCablePage slug={slug}/>;

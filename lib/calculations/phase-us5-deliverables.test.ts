@@ -99,8 +99,8 @@ describe('US-5 deliverables', () => {
 
   it('writes KR disposition appendix to CONTENT-INVENTORY', () => {
     const disp = buildKoDispositionRows();
-    expect(disp).toHaveLength(34);
-    const extra = ['', '# KR article disposition (34)', 'kr_slug,kr_title,us_disposition,us_target,source_status,follow_up'];
+    expect(disp).toHaveLength(37);
+    const extra = ['', '# KR article disposition (37)', 'kr_slug,kr_title,us_disposition,us_target,source_status,follow_up'];
     for (const row of disp) {
       extra.push([row.krSlug, row.krTitle, row.usDisposition, row.usTargetSlug, row.sourceStatus, row.followUpPhase].join(','));
     }

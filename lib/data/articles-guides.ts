@@ -346,7 +346,7 @@ export const guideArticles: ReferenceArticle[] = [
     "R=ρ/(2πL)ln(4L/d),  ρ=2πaR,  S=(I/k)√t",
     "ρ=100 Ω·m, L=2.4 m 봉의 근사 R을 구한 뒤, 반드시 시공 후 측정과 비교합니다.",
     [
-      { heading: "한눈에 보기", paragraphs: ["접지저항 근사와 보호도체 단열식은 목적이 다릅니다. 표 142.3-1과 k 수치표는 Ampory에 내장하지 않습니다.", "k는 사용자가 표준 표에서 넣습니다. t > 5 s이면 단열식 결과를 숨깁니다."] },
+      { heading: "한눈에 보기", paragraphs: ["접지저항 근사와 보호도체 단열식은 목적이 다릅니다. 표 142.3-1과 k 수치표는 Ampory에 내장하지 않습니다.", "k는 사용자가 표준 표에서 넣습니다. t > 5 s이면 단열식 결과를 숨깁니다.", "고장전류·t·k로 PE 단면을 볼 때는 접지도체 굵기 계산기(/tools/electrical/earth-conductor)를 쓰고, 접지봉 Ω 근사는 접지봉 계산기를 씁니다."] },
       { heading: "개념", paragraphs: ["국내 시공·측정 기준과 IEEE 80 그리드, IEC 접지극 모델은 목적과 입력이 다릅니다. Ampory는 인증 설계 소프트웨어가 아닙니다."] },
       { heading: "핵심 공식", paragraphs: ["봉 R ≈ ρ/(2πL) ln(4L/d). Wenner ρ = 2πaR. 보호도체 S = (I/k)√t (t ≤ 5 s).", "접지봉·대지저항률·접지도체 계산기와 같은 식입니다."] },
       { heading: "입력값 의미", paragraphs: ["직경은 m 단위입니다. 14 mm는 0.014 m. k는 KS C IEC 60364-5-54 관련 표에서 고릅니다."] },

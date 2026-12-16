@@ -42,7 +42,7 @@ export const US_PUBLISHED_GUIDES: UsGuideRecord[] = [
         heading: 'Worked relationship',
         paragraphs: [
           'PF = kW / kVA, so kVA = kW / PF. Example: 100 kW at PF 0.8 ⇒ 125 kVA. Inverting: 125 kVA × 0.8 = 100 kW.',
-          'Use the kW↔kVA calculators with the same power factor you measured on site.',
+          'Use the kW↔kVA calculators with the same power factor you measured on site. For line current at a stated voltage, pair with the Amps to kW calculator.',
         ],
       },
     ],
@@ -66,7 +66,7 @@ export const US_PUBLISHED_GUIDES: UsGuideRecord[] = [
         sourceId: 'nist-sp811-2024',
       },
     ],
-    relatedCalculatorSlugs: ['kw-kva-hp', 'power-factor', 'transformer-load'],
+    relatedCalculatorSlugs: ['kw-kva-hp', 'power-factor', 'transformer-load', 'amp-to-kw'],
     relatedGuideSlugs: ['single-phase-vs-three-phase'],
     sourceIds: ['openstax-up2-ac', 'nist-sp811-2024'],
     verificationStatus: 'VERIFIED',

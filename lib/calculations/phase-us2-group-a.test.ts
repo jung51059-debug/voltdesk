@@ -31,9 +31,9 @@ describe("Phase US-2 Group A", () => {
     }
   });
 
-  it("KR sitemap unchanged (132, no /us)", () => {
+  it("KR sitemap unchanged (149, no /us)", () => {
     const paths = sitemapEntries();
-    expect(paths).toHaveLength(146);
+    expect(paths).toHaveLength(149);
     expect(paths.every((p) => !p.startsWith("/us"))).toBe(true);
   });
 

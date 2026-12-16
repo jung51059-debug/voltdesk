@@ -65,10 +65,10 @@ export const baseTools: CalculatorTool[] = [
     domain: "electrical",
     name: "3상 부하전류 계산기",
     nameEn: "Three-phase load current calculator",
-    pageHeading: "3상 전류 계산기 - 380V kW를 A로 계산",
-    metaTitle: "3상 전류 계산기, 380V kW를 A로 계산",
+    pageHeading: "3상 전류 계산기 — 평형 부하 선전류",
+    metaTitle: "3상 전류 계산기, 선간전압·kW·역률·A",
     metaDescription:
-      "전압, 부하전력, 역률을 입력해 3상 선전류를 계산합니다. 380V 30kW·역률 0.9·효율 1은 약 50.64A이며, 공식과 확인할 사항을 함께 제공합니다.",
+      "평형 3상: I=P/(√3×선간전압×PF×η). 전기 입력 kW면 η=1, 축출력이면 명판 효율로 나눕니다. 380V·30kW·PF0.9·η1→50.64A. 불평형·고조파는 미모델.",
     description: "선간전압, 유효전력, 역률로 3상 선전류를 계산합니다.",
     longDescription:
       "380V, 30kW, 역률 0.9, 효율 1이면 선전류는 약 50.64A입니다. 계산된 전류만으로 차단기나 전선 굵기를 정하지 않습니다.",
@@ -88,6 +88,7 @@ export const baseTools: CalculatorTool[] = [
       "tool-voltage-drop",
       "tool-transformer-load",
       "tool-single-phase-current",
+      "tool-breaker-current",
     ],
     relatedArticleIds: ["art-motor-kw-input", "art-kw-vs-kva", "art-single-vs-three", "art-phase-unbalance-neutral", "art-breaker-and-cable"],
     complexity: "basic",
@@ -119,6 +120,11 @@ export const baseTools: CalculatorTool[] = [
         question: "380V와 400V 중 무엇을 넣나요?",
         answer:
           "실제 사용 선간전압을 넣습니다. 한국 저압 동력은 380V가 흔하고, IEC 공칭은 400V인 경우가 있습니다.",
+      },
+      {
+        question: "선전류와 상전류·상전압은 어떻게 다른가요?",
+        answer:
+          "이 식의 V는 선간전압(VL-L)이고 결과 I는 선전류입니다. 평형 Y결선에서 상전압은 VL-L/√3이지만, 입력 칸에는 선간전압을 넣습니다. 상전류만 따로 구하는 모드는 없습니다.",
       },
     ],
   },
@@ -456,10 +462,10 @@ export const baseTools: CalculatorTool[] = [
     domain: "electrical",
     name: "변압기 용량·부하율 계산기",
     nameEn: "Transformer capacity and load ratio calculator",
-    pageHeading: "변압기 부하율 계산기",
-    metaTitle: "변압기 부하율 계산기, 운전 kVA÷정격",
+    pageHeading: "변압기 부하율 계산기 — 운전 kVA÷정격",
+    metaTitle: "변압기 부하율 계산기, kVA 부하율·역률",
     metaDescription:
-      "이미 있는 변압기 정격 대비 운전 부하율을 계산합니다. 500kVA에 300kW·역률 0.8이면 75%입니다. 필요 용량 산정은 변압기 용량 산정 계산기를 쓰세요.",
+      "정격 kVA 대비 운전 부하율(%)만 봅니다. 500kVA·300kW·PF0.8→75%. 신규 TR kVA 산정·과부하 허용시간·온도 상승은 자동 검토하지 않습니다.",
     description: "정격 kVA와 부하(kW 또는 kVA)로 변압기 부하율을 계산합니다.",
     longDescription:
       "부하가 kW이면 역률로 kVA를 만든 다음 정격으로 나눕니다. 500kVA, 300kW, 역률 0.8은 375kVA, 부하율 75%입니다. 전압·전류 측정도 가능하고, 온도·고조파 보정은 하지 않습니다. 수요에서 필요 kVA를 만드는 것은 변압기 용량 산정입니다.",
@@ -497,6 +503,11 @@ export const baseTools: CalculatorTool[] = [
         answer:
           "이 계산이 정하지 않습니다. 부하 특성, 피크부하, 운전조건, 설비 구성과 적용 기준을 함께 봐야 합니다.",
       },
+      {
+        question: "변압기 용량을 새로 정하는 기능인가요?",
+        answer:
+          "아닙니다. 이미 있는 정격 kVA와 운전 kW/kVA로 부하율만 계산합니다. 필요 kVA 산정은 변압기 용량 산정 계산기입니다.",
+      },
     ],
   },
   {
@@ -507,9 +518,9 @@ export const baseTools: CalculatorTool[] = [
     domain: "electrical",
     name: "전압강하 계산기",
     nameEn: "Voltage drop calculator",
-    metaTitle: "전압강하 계산기, 한 구간 전선·거리 ΔV",
+    metaTitle: "전압강하 계산기, 단상·3상 한 구간 공식·R·X",
     metaDescription:
-      "한 케이블 구간의 전류·거리·도체 저항으로 단상·3상 전압강하를 계산합니다. 80A·80m·0.727Ω/km·380V면 8.06V(2.12%)입니다. 여러 구간 합산은 경로 전압강하를 쓰세요.",
+      "단상·3상 한 구간의 전압강하 V·%를 계산합니다. 편도 길이와 도체 저항을 사용하며 상세 모드에서는 R·X·역률을 반영합니다. 기본 예제는 8.06V·2.12%입니다.",
     description: "전류, 편도 길이, 도체 저항으로 단상·3상 한 구간 전압강하를 계산합니다.",
     longDescription:
       "기본 모드는 3상 √3·I·L·r/1000, 단상 2·I·L·r/1000 저항 근사입니다. 상세 모드는 R·X·역률·온도(이론 저항) 또는 제조사 Ω/km로 정현파 정상상태 ΔV·손실을 근사합니다. 인입~부하 여러 구간은 경로 전압강하 계산기입니다.",
@@ -530,7 +541,7 @@ export const baseTools: CalculatorTool[] = [
     updatedAt: "2026-08-20",
     faqs: [
       {
-        question: "이 계산기는 어떤 식을 쓰나요?",
+        question: "전압강하 공식과 기본·상세 모드는 어떻게 다른가요?",
         answer:
           "기본 모드는 ΔV = k·I·L·r/1000(k=2 단상, √3 3상)입니다. 상세 모드는 리액턴스·역률·온도(이론 저항) 또는 제조사 R·X로 정현파 정상상태 ΔV·손실을 근사합니다. 최종 설계 적합 판정이 아닙니다.",
       },
@@ -540,8 +551,8 @@ export const baseTools: CalculatorTool[] = [
           "기본 모드(저항만)는 8.06V·2.12%입니다. 상세 모드(r=0.727, x=0.08, PF0.8 지상, 100m)는 약 8.724V·2.296%·손실 1396W 근사입니다.",
       },
       {
-        question: "한 구간 결과로 인입부터 기기까지 판단해도 되나요?",
-        answer: "구간 전압강하입니다. 인입구부터 기기까지는 경로 전압강하 계산기에서 구간을 더해 봅니다.",
+        question: "편도 길이와 왕복 길이 중 무엇을 입력하나요?",
+        answer: "편도 길이를 입력합니다. 단상 계수 2에 왕복 도체가 반영되므로 길이를 두 배로 입력하지 않습니다. 3상은 평형부하와 선간전압을 기준으로 합니다. 여러 구간은 경로 전압강하 계산기에서 누적하세요.",
       },
       {
         question: "전압강하 허용치는 얼마인가요?",
@@ -654,10 +665,10 @@ export const baseTools: CalculatorTool[] = [
     domain: "electrical",
     name: "차단기 정격 참고 계산기",
     nameEn: "Breaker rating reference calculator",
-    pageHeading: "차단기 정격 참고 계산기",
-    metaTitle: "차단기 정격 참고 계산기, Icu 비교는 입력값만",
+    pageHeading: "차단기 용량 계산기 — 정격전류·Icu 참고",
+    metaTitle: "차단기 용량 계산기, Ib·여유율·In·Iz 참고",
     metaDescription:
-      "부하전류 여유율과 Ib·In·Iz 숫자 관계를 참고로 봅니다. 차단기 차단용량을 자동 선정하거나 안전 적합을 확정하지 않습니다. Icu와 단락전류는 사용자가 넣은 값만 나란히 비교합니다.",
+      "부하전류와 임의 여유율로 참고 전류를 보고, 선택 입력으로 Ib·In·Iz·I₂·Icu를 나란히 봅니다. 차단기 자동 선정·KEC 협조 확정·단락 보호협조 검증은 하지 않습니다.",
     description:
       "부하전류 여유율과 선택 입력 시 Ib·In·Iz·I₂·Icu 숫자를 참고로 보여 줍니다. 차단용량 자동 선정이 아닙니다.",
     longDescription:
@@ -670,6 +681,7 @@ export const baseTools: CalculatorTool[] = [
       "tool-three-phase-current",
       "tool-single-phase-current",
       "tool-cable-sizing",
+      "tool-cable-ampacity",
     ],
     relatedArticleIds: ["art-fault-vs-icu", "art-elb-30a-30ma", "art-mccb-vs-elb", "art-breaker-and-cable"],
     complexity: "intermediate",
@@ -679,9 +691,19 @@ export const baseTools: CalculatorTool[] = [
     updatedAt: "2026-08-20",
     faqs: [
       {
+        question: "부하전류와 차단기 정격전류 In은 무엇이 다른가요?",
+        answer:
+          "부하전류 Ib는 회로 설계전류입니다. In은 차단기 프레임·트립 설정 정격으로, 사용자가 선택 입력에 넣을 때만 Ib/In/Iz 숫자 관계가 표시됩니다. 여유율×부하전류는 임의 참고값이며 In 후보가 아닙니다.",
+      },
+      {
+        question: "단상·3상 부하전류는 여기서 계산하나요?",
+        answer:
+          "아닙니다. 이 화면은 이미 구한 Ib A를 넣습니다. 전력·전압·역률로 전류를 구할 때는 단상·3상 전류 계산기를 먼저 씁니다.",
+      },
+      {
         question: "계산 결과의 차단기를 그대로 선정해도 되나요?",
         answer:
-          "아니요. 임의 여유율은 KEC 212.4.1 협조 조건이 아닙니다. 단락전류, 선택차단, Iz, 제조사 특성곡선을 확인하세요.",
+          "아니요. 임의 여유율은 KEC 212.4.1 협조 조건이 아닙니다. 모터 기동전류, 트립 곡선, Iz′, 단락전류·Icu를 별도로 확인하세요.",
       },
       {
         question: "Icu를 넣으면 차단용량이 합격인가요?",
@@ -750,9 +772,10 @@ export const baseTools: CalculatorTool[] = [
     domain: "facility",
     name: "UPS 용량 계산기",
     nameEn: "UPS capacity calculator",
-    metaTitle: "UPS 용량 계산기, 부하 kW·역률·여유로 kVA",
+    pageHeading: "UPS 용량 계산기 — 부하 kW·PF·여유 kVA",
+    metaTitle: "UPS 용량 계산기, 부하 kW·역률·여유 kVA",
     metaDescription:
-      "40kW·PF0.8·여유25%·UPS PF0.9면 62.5kVA입니다. N+1·고조파는 사용자가 더하고 백업 분은 UPS 백업시간 계산기입니다.",
+      "부하 kW·역률·여유율·UPS 출력 PF로 필요 kVA를 추정합니다. 40kW·PF0.8·여유25%·UPS PF0.9→62.5kVA. 배터리 런타임·방전곡선·인버터 효율은 백업시간 계산기입니다.",
     description: "부하 kW, 역률, 여유율로 필요 UPS kVA를 산정합니다.",
     longDescription:
       "IT·설비 부하의 유효전력과 역률, 장래 여유, 출력 역률을 반영해 필요 UPS 용량(kVA)을 계산합니다. N+1 구성은 모듈 대수를 별도로 검토하세요.",
@@ -840,10 +863,11 @@ export const baseTools: CalculatorTool[] = [
     domain: "facility",
     name: "월간 전력사용량 비교",
     nameEn: "Monthly electricity consumption comparison",
-    metaTitle: "월간 전력 비교, 두 달 kWh·30일 환산·단가 추정",
+    pageHeading: "월간 전력량 계산기 — 두 달 kWh 비교·30일 환산",
+    metaTitle: "월간 전력량 계산기, 두 달 kWh·30일 환산",
     metaDescription:
-      "기준·비교 달 kWh 차이와 %를 냅니다. 8,600→7,900 kWh면 −8.14%. 30일 환산·평균 단가 선택. 한전 청구·기본요금 반영 없음.",
-    description: "두 달의 kWh, 최대수요, 추정 요금을 비교합니다.",
+      "기준·비교 달 검침 kWh 차이와 %를 계산합니다. 8,600→7,900 kWh면 −8.14%. 30일 환산과 선택 평균 단가만 지원하며, 가전 W×시간 산정·한전 청구 자동 계산은 하지 않습니다.",
+    description: "두 달의 kWh, 최대수요, 선택 시 추정 요금 차이를 비교합니다.",
     longDescription:
       "기준 월과 비교 월의 전력량·최대수요를 비교하고, 선택적으로 일수 보정과 평균 단가를 적용합니다. 한전 요금 계산기가 아닙니다.",
     formulaId: "formula-monthly-energy",
@@ -864,6 +888,16 @@ export const baseTools: CalculatorTool[] = [
     status: "published",
     updatedAt: "2026-08-20",
     faqs: [
+      {
+        question: "W·kW·kWh는 어떻게 다른가요?",
+        answer:
+          "W와 kW는 순간 소비전력이고, kWh는 기간 동안 쓴 전력량입니다. 이 계산기는 검침·EMS의 kWh를 넣습니다. 소비전력×시간으로 kWh를 만들 때는 전기요금 계산기의 운전 모드를 쓰세요.",
+      },
+      {
+        question: "전기요금 계산기와 무엇이 다른가요?",
+        answer:
+          "이 화면은 두 달의 사용량(kWh) 차이·% 중심입니다. 한 달 요금 추정·kW 요금은 에너지 비용 추정(energy-cost) 계산기가 담당합니다.",
+      },
       {
         question: "일수가 같으면 보정을 끄나요?",
         answer:

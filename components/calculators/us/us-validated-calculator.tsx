@@ -1,6 +1,10 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { UsSeo2aSections } from '@/components/seo/us-seo-2a-sections';
+import { usSeo2aContent } from '@/lib/us/seo-keyword-2a-content';
+import { JsonLd } from '@/components/seo/json-ld';
+import { faqJsonLd } from '@/lib/seo';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { validationModel, validationDefaults, validationWireArea, runValidatedCalculator, convertValidationEntry, type ValidationResult } from '@/lib/us/validated-calculators';
@@ -16,6 +20,7 @@ const WireSizeByDrop = dynamic(() => import('./us-expansion-calculators').then(m
 /** Held routes never persist favorites/history. This local state is intentionally independent of the public provider. */
 export function UsValidatedCalculator({ slug }: { slug: string }) {
   const model = validationModel(slug)!;
+  const seo2a = slug === 'voltage-drop' ? usSeo2aContent[slug] : undefined;
   const publicTool = isUsPublicPath(usCalculatorPath(slug));
   const id = useId();
   const [entries, setEntries] = useState(() => validationDefaults(model));
@@ -31,7 +36,7 @@ export function UsValidatedCalculator({ slug }: { slug: string }) {
   if (candidateMode && slug === 'voltage-drop') return <>{modeControl}<WireSizeByDrop /></>;
   return <article className="mx-auto max-w-3xl space-y-6 break-words text-ink" data-validation-model={slug}>
     {modeControl}
-    <header><h1 className="text-2xl font-semibold">{model.title}</h1><p className="mt-3">{model.scope}</p><p className="mt-2 font-medium">{publicTool ? 'Limited physical model. Review the stated assumptions and limitations.' : 'Limited physical model. Publication remains on hold.'}</p></header>
+    <header><h1 className="text-2xl font-semibold">{seo2a ? 'Voltage Drop Calculator — Balanced AC Circuit' : model.title}</h1><p className="mt-3">{model.scope}</p><p className="mt-2 font-medium">{publicTool ? 'Limited physical model. Review the stated assumptions and limitations.' : 'Limited physical model. Publication remains on hold.'}</p></header>
     {publicTool ? <FavoriteButton toolId={usFavoriteToolId(slug)} toolName={model.title} /> : <><button type="button" className={inputClass} aria-pressed={favorite} data-favorite-id={usFavoriteToolId(slug)} onClick={() => setFavorite(v => !v)}>{favorite ? 'Remove' : 'Add'} {model.title} {favorite ? 'from' : 'to'} local verification favorites</button><p className="text-sm">The verification favorite is temporary and never enters public favorites, search, history or recent tools.</p></>}
     <form aria-describedby={error ? `${id}-error` : undefined} className="grid min-w-0 gap-4 sm:grid-cols-2" onSubmit={event => { event.preventDefault(); try { setResult(runValidatedCalculator(slug, entries)); setError(''); } catch (e) { setResult(null); setError(e instanceof Error ? e.message : 'Check the inputs.'); } }}>
       {model.fields.map(field => <div key={field.id} className="min-w-0"><label className="font-medium" htmlFor={`${id}-${field.id}`}>{field.label}{!field.units && field.unit ? ` (${field.unit})` : ''}</label>
@@ -55,6 +60,7 @@ export function UsValidatedCalculator({ slug }: { slug: string }) {
     <section><h2 className="text-xl font-semibold">Assumptions, limitations and safety</h2><p>{model.limitations}</p><p className="mt-3">No code compliance or protective-device selection. Qualified engineering review and manufacturer data remain necessary for actual equipment decisions.</p></section>
     <section><h2 className="text-xl font-semibold">References</h2><ul className="space-y-2">{model.sourceUrls.map(url => <li key={url}><a className="break-all underline focus-visible:outline" href={url}>{url}</a></li>)}</ul><p>Formula and unit references only; no manufacturer datasets or regulatory tables are reproduced.</p></section>
     <UsLimitedModelNotes slug={slug} />
-    <nav aria-label="Related public calculators" className="flex flex-wrap gap-4"><Link className="underline" href="/us/tools/electrical/three-phase-current">Three-phase running current</Link><Link className="underline" href="/us/tools/electrical/wire-size-converter">Nominal wire area converter</Link></nav>
+    {seo2a ? <><UsSeo2aSections slug={slug} /><section><h2 className="text-xl font-semibold">FAQ</h2>{seo2a.faqs.map(faq => <details key={faq.question} className="mt-3"><summary className="cursor-pointer font-medium">{faq.question}</summary><p className="mt-2 leading-7">{faq.answer}</p></details>)}</section><JsonLd data={faqJsonLd(seo2a.faqs)} /></> : null}
+    <nav aria-label="Related public calculators" className="flex flex-wrap gap-4">{seo2a ? seo2a.links.map(link => <Link key={link.href} className="underline" href={link.href}>{link.label}</Link>) : <><Link className="underline" href="/us/tools/electrical/three-phase-current">Three-phase running current</Link><Link className="underline" href="/us/tools/electrical/wire-size-converter">Nominal wire area converter</Link></>}</nav>
   </article>;
 }

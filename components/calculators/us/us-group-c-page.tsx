@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { UsSeo2aSections } from '@/components/seo/us-seo-2a-sections';
+import { usSeo2aContent } from '@/lib/us/seo-keyword-2a-content';
 import { UsGroupCWorkspace } from './us-group-c-workspace';
 import type { GroupCTool } from '@/lib/us/group-c-tools';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -11,7 +13,8 @@ import { faqJsonLd } from '@/lib/seo';
 export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
   const path = `/us/tools/electrical/${spec.slug}`;
   const example = spec.fields.map((f) => `${f.label}: ${f.value} ${f.unit}`).join('; ');
-  const faqs = [
+  const seo2a = spec.slug === 'cable-ampacity' ? usSeo2aContent[spec.slug] : undefined;
+  const faqs = seo2a?.faqs ?? [
     {
       question: 'Is this NEC compliant?',
       answer: 'No. This is an engineering or user-documented check only. Your AHJ and adopted code edition govern compliance.',
@@ -37,6 +40,7 @@ export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
         <FavoriteButton toolId={usFavoriteToolId(spec.slug)} toolName={spec.title} />
       </header>
       <UsGroupCWorkspace spec={spec} />
+      {seo2a ? <UsSeo2aSections slug={spec.slug} /> : null}
       <section>
         <h2 className="text-lg font-semibold">Overview</h2>
         <p className="mt-2 leading-7">{spec.overview}</p>
@@ -78,6 +82,7 @@ export function UsGroupCPage({ spec }: { spec: GroupCTool }) {
           ))}
         </div>
       </section>
+      {seo2a ? <section><h2 className="text-lg font-semibold">Related Calculators and Guide</h2><ul className="mt-2 space-y-2">{seo2a.links.map(link => <li key={link.href}><Link className="text-primary underline" href={link.href}>{link.label}</Link></li>)}</ul></section> : null}
       <JsonLd
         data={{
           '@context': 'https://schema.org',

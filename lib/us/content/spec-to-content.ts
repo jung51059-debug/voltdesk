@@ -234,7 +234,7 @@ function fromNew(slug: string): UsCalculatorContent {
           note: 'P=IV verified for DC resistive loads.',
         },
       ]),
-      relatedCalculatorSlugs: ['single-phase-current'],
+      relatedCalculatorSlugs: ['single-phase-current', 'amp-to-kw', 'power-factor', 'voltage-drop'],
       relatedGuideSlugs: [],
     };
   }
@@ -343,7 +343,7 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
   if (slug === 'solar-panel-calculator') {
     return {
       overview:
-        'Peak-sun-hours (PSH) daily energy balance to size a PV array or to estimate output from a panel count you specify.',
+        'Solar panel calculator: estimate required DC capacity or daily/monthly kWh generation from user-supplied peak sun hours, panel wattage and performance ratio or loss percent. Not PVWatts, weather lookup or payback.',
       howToUse: [
         'Mode A (size): enter daily or monthly kWh target, PSH, performance ratio or loss %, and panel rated watts.',
         'Mode B (output): enter installed panel count and the same performance inputs.',
@@ -363,7 +363,7 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
       commonMistakes:
         'Using nameplate kW instead of kWh targets, ignoring inverter clipping, or assuming PSH from a distant weather station.',
       limitations:
-        'Simple PSH model — not PVWatts hourly simulation, shading analysis, or NEC Article 690 conductor design.',
+        'Simple PSH model — no regional irradiance API, hourly weather, battery sizing, install cost, payback or guaranteed savings. Not PVWatts, shading analysis, or NEC Article 690 conductor design.',
       safetyNotes: US_ELECTRICAL_SAFETY_NOTE,
       faqs: [
         {
@@ -375,16 +375,20 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
           question: 'Does this size breakers or feeders?',
           answer: 'No. Use qualified design tools and the authority having jurisdiction for interconnection.',
         },
+        {
+          question: 'Does it fetch local sun hours automatically?',
+          answer: 'No. Enter your own average peak sun hours per day. Real output varies with climate, tilt, azimuth, shading and equipment losses.',
+        },
       ],
       references: refsFor(slug),
-      relatedCalculatorSlugs: [],
+      relatedCalculatorSlugs: ['energy-cost', 'monthly-energy'],
       relatedGuideSlugs: ['how-many-solar-panels'],
     };
   }
   if (slug === 'ev-charging-cost') {
     return {
       overview:
-        'Energy from state-of-charge span on the vehicle battery, adjusted for charging efficiency, with optional AC-input charge time.',
+        'EV charging cost calculator: battery kWh and SOC span to grid kWh, multiply by your USD/kWh. Optional Level-2 input kW estimates charge duration — not public station pricing, TOU schedules or tax.',
       howToUse: [
         'Enter usable battery capacity and current/target SOC (%).',
         'Set charging efficiency on the AC-to-battery path (not DC fast-charge curves).',
@@ -423,7 +427,7 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
   }
   return {
     overview:
-      'Arithmetic connected and demand load from equipment rows, with a user demand factor and optional operating hours — not vector power-factor summation.',
+      'Electrical load calculator: sum connected watts from equipment rows, apply your demand factor for planning kW, and estimate current at user voltage and power factor — not NEC Article 220 residential service sizing.',
     howToUse: [
       'Enter quantity and nameplate watts for each of the two equipment lines.',
       'Enter demand factor (0–1] applied to connected kW for planning demand.',
@@ -455,9 +459,14 @@ function fromF12Expansion(slug: string): UsCalculatorContent {
         question: 'Can demand exceed connected?',
         answer: 'No — demand factor must be positive and not greater than 1.',
       },
+      {
+        question: 'Is this a NEC residential load calculation?',
+        answer:
+          'No. You supply one demand factor for connected kW. It does not apply NEC Table 220 demand loads, service neutral sizing or automatic feeder approval.',
+      },
     ],
     references: refsFor(slug),
-    relatedCalculatorSlugs: ['single-phase-current', 'three-phase-current'],
+    relatedCalculatorSlugs: ['single-phase-current', 'three-phase-current', 'power-factor', 'energy-cost'],
     relatedGuideSlugs: [],
   };
 }

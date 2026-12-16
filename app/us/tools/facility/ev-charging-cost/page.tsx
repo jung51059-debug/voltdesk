@@ -9,8 +9,14 @@ import {EvCostSupplement} from '@/components/calculators/ev-charging-page';
 
 const tool = internalCalculatorBySlug('ev-charging-cost')!;
 export async function generateMetadata(): Promise<Metadata> {
-  const overview = getUsCalculatorContent('ev-charging-cost')?.overview ?? 'EV charging energy and cost from state-of-charge span.';
-  return usPageMetadata({ title: tool.title, description: overview, path: tool.href });
+  const { usSeo2cContent } = await import('@/lib/us/seo-keyword-2c-content');
+  const seo = usSeo2cContent['ev-charging-cost'];
+  const overview = seo?.metaDescription ?? getUsCalculatorContent('ev-charging-cost')?.overview ?? 'EV charging energy and cost from state-of-charge span.';
+  return usPageMetadata({
+    title: seo?.pageTitle ?? tool.title,
+    description: overview,
+    path: tool.href,
+  });
 }
 export default function EvChargingCostPage() {
   return <><EvCostModes><EvChargingCostUs /><UsExpansionEditorial slug="ev-charging-cost" /></EvCostModes><EvCostSupplement/></>;

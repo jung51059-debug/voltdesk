@@ -5,6 +5,7 @@ import { getUsCalculatorContent } from "@/lib/us/content/registry";
 import { GROUP_B_TOOLS } from '@/lib/us/group-b-tools';
 import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
 import { internalCalculatorBySlug } from '@/lib/us/internal-calculators';
+import { usSeo2cContent } from '@/lib/us/seo-keyword-2c-content';
 
 /** US-facing tool record for rendering (SEO still noindex at layout level). */
 export type UsToolPresentation = {
@@ -34,13 +35,16 @@ export function buildUsToolPresentation(krSlug: string): UsToolPresentation | nu
       'ev-charging-cost': 'EV charging energy and cost from state-of-charge span.',
       'electrical-load-estimator': 'Connected and demand load from equipment rows.',
     };
+    const seo2c = usSeo2cContent[krSlug];
     const description = content?.overview ?? descriptions[krSlug];
+  const metaDescription = seo2c?.metaDescription ?? description.slice(0, 160);
+  const pageHeading = seo2c?.pageTitle ?? internal.title;
     return {
-      slug: krSlug, id: internal.id, name: internal.title, pageHeading: internal.title,
-      description, metaDescription: description.slice(0,160), href: internal.href,
+      slug: krSlug, id: internal.id, name: internal.title, pageHeading,
+      description, metaDescription, href: internal.href,
       domain: internal.href.includes('/facility/') ? 'facility' : 'electrical',
       categoryId: krSlug==='solar-panel-calculator' ? 'cat-solar' : krSlug==='electrical-load-estimator' ? 'cat-electrical-basics' : 'cat-facility-ops',
-      formulaId: '', relatedToolIds: [], faqs: content?.faqs ?? [],
+      formulaId: '', relatedToolIds: [], faqs: seo2c?.faqs ?? content?.faqs ?? [],
     };
   }
   if (!tool) return null;
@@ -51,19 +55,22 @@ export function buildUsToolPresentation(krSlug: string): UsToolPresentation | nu
   const basePath = domain === "facility" ? `/tools/facility/${krSlug}` : `/tools/electrical/${krSlug}`;
   const name = groupB?.title || cable?.title || tool.nameEn?.trim() || tool.name;
   const description = groupB?.overview || (cable ? `${cable.title} using US and SI units with explicit engineering assumptions.` : undefined) || content?.overview || tool.metaDescription || tool.description;
+  const seo2c = usSeo2cContent[krSlug];
+  const pageHeading = seo2c?.pageTitle ?? name;
+  const metaDescription = seo2c?.metaDescription ?? description.slice(0, 160);
   return {
     slug: krSlug,
     id: tool.id,
     name,
-    pageHeading: name,
+    pageHeading,
     description,
-    metaDescription: description.slice(0,160),
+    metaDescription,
     href: regionalPath("US", basePath),
     domain,
     categoryId: tool.categoryId,
     formulaId: tool.formulaId,
     relatedToolIds: tool.relatedToolIds,
-    faqs: content?.faqs ?? [],
+    faqs: seo2c?.faqs?.length ? seo2c.faqs : (content?.faqs ?? []),
   };
 }
 
