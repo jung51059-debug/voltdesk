@@ -19,5 +19,24 @@ export function usCalculatorDefaults(slug: string, defaults: Record<string, stri
   if (defaults.frequency === "50" && slug !== "motor-slip") {
     next.frequency = String(REGION_US.defaultFrequencyHz);
   }
+  if (slug === "thd") {
+    next.fundamental = "100";
+    next.harmonics = "3, 4";
+  }
+  if (slug === "lux") {
+    next.lengthUnit = "m";
+    next.widthUnit = "m";
+    next.length = "10";
+    next.width = "10";
+    next.lux = "144";
+    next.lumens = "3000";
+    next.uf = "0.6";
+    next.mf = "0.8";
+  }
+  if (slug === "soil-resistivity") {
+    next.spacingUnit = "m";
+    next.spacing = "5";
+    next.resistance = "10";
+  }
   return next;
 }

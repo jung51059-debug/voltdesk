@@ -23,7 +23,13 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const groupB=GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='facility');
-  if(groupB) return usPageMetadata({title:groupB.title,description:groupB.overview,path:`/us/tools/facility/${slug}`});
+  if(groupB) {
+    const { usSeo3bContent } = await import('@/lib/us/seo-keyword-3b-content');
+    const { usSeo3cContent } = await import('@/lib/us/seo-keyword-3c-content');
+    const seo3b = usSeo3bContent[slug];
+    const seo3c = usSeo3cContent[slug];
+    return usPageMetadata({title:seo3c?.pageTitle ?? seo3b?.pageTitle ?? groupB.title,description:seo3c?.metaDescription ?? seo3b?.metaDescription ?? groupB.overview,path:`/us/tools/facility/${slug}`});
+  }
   const entry = getUsCalculatorByUsSlug(slug);
   const tool = buildUsToolPresentation(slug);
   if (!entry || !tool || !isUsCalculatorPublished(entry)) return { robots: { index: false, follow: false } };

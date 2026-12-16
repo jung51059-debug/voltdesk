@@ -2,6 +2,10 @@ import { expect } from 'vitest';
 import approved2a from './seo-keyword-2ar-approved.json';
 import approved2b from './seo-keyword-2b-approved.json';
 import approved2c from './seo-keyword-2c-approved.json';
+import approved3b from './seo-keyword-3b-approved.json';
+import approved3c from './seo-keyword-3c-approved.json';
+import approved3d1 from './seo-keyword-3d1-approved.json';
+import finalApproved from './seo-keyword-3d1-final-approved.json';
 
 export function approvedSeoTool(slug: string, previousAfter?: object) {
   const amend2c = approved2c.records.find((record) => record.slug === slug);
@@ -48,7 +52,30 @@ export function approvedSeoFileHash(file: string, previous: string): string {
   const amend2c = Object.entries(approved2c.files).find(([path]) => path === file)?.[1];
   if (amend2c) {
     if ('before' in amend2c && amend2c.before) expect(chained, `${file}: Phase 2-C file chain`).toBe(amend2c.before);
-    return amend2c.after;
+    chained = amend2c.after;
+  }
+  const amend3b = Object.entries(approved3b.files).find(([path]) => path === file)?.[1];
+  if (amend3b) {
+    if ('before' in amend3b && amend3b.before)
+      expect(chained, `${file}: Phase 3-B file chain`).toBe(amend3b.before);
+    chained = amend3b.after;
+  }
+  const amend3c = Object.entries(approved3c.files).find(([path]) => path === file)?.[1];
+  if (amend3c) {
+    if ('before' in amend3c && amend3c.before)
+      expect(chained, `${file}: Phase 3-C file chain`).toBe(amend3c.before);
+    chained = amend3c.after;
+  }
+  const amend3d1 = Object.entries(approved3d1.files).find(([path]) => path === file)?.[1];
+  if (amend3d1) {
+    if ('before' in amend3d1 && amend3d1.before)
+      expect(chained, `${file}: Phase 3-D-1 file chain`).toBe(amend3d1.before);
+    chained = amend3d1.after;
+  }
+  const final = Object.entries(finalApproved.files).find(([path]) => path === file)?.[1];
+  if (final) {
+    if ('before' in final && final.before) expect(chained, `${file}: final amendment chain`).toBe(final.before);
+    chained = final.after;
   }
   return chained;
 }

@@ -1,0 +1,53 @@
+{
+  "phase": "SEO-Keyword-3-D-1-final",
+  "baseSha": "5ab29b621c632278a2727a67deb735a8aa3a48ed",
+  "reason": "Strict final chain and missing boundary cases; US-only guards, canonical kW rating, final Lux copy and unchanged remaining-blocked metadata",
+  "files": {
+    "lib/us/group-b-tools.ts": {
+      "before": "ff30b88db29e148b3f55dd4e95dc8f60c098d0a1e58c40e4c3c75a14e41725e4",
+      "after": "7f054cc5ab906bcef5693fcafe3ab72a87c2d396837b54b824c5d598d8789cb4"
+    },
+    "lib/us/sources/formula-review.ts": {
+      "before": "fa7f8ef2120b09cedccffa00716fb3c16e29cc7bd6ec5d4931a076fd52dccf04",
+      "after": "6c2c427e420b64ad8bcfe1eb46ce140cfa9c214341e4143eeffb5fbfa0676b5a"
+    },
+    "lib/us/us-generator-load-test.ts": {
+      "before": "83d73315e2d6b7c2963cfc760b78c3672289b9f8e6d055e841916bb1e61db1de",
+      "after": "91f2719e97f82bf6932e55d1aa70edc3b6e8977140bd91c97ec22477c4cf62fd"
+    },
+    "lib/us/us-thd.ts": {
+      "before": "56d7af78a86ef67ea3105d93450483311edeb04dbbdad637e76048ac17f325e3",
+      "after": "f1f0c67b71dd154f165ed6c4492f41eb419f07fb3957d873015053ac132a4642"
+    },
+    "docs/seo-research/2026-12-14/phase-2a/data-before.json": {
+      "before": "9cff5ce20e31e4287cbd0604b5f6276d5facbdcde9889469318cc29d2257c85e",
+      "after": "30e0d8d8e01dc7d9c942c9b39c48ee26dfc33615cb547cd652354e34de7b00dd"
+    },
+    "lib/calculations/seo-keyword-2ar.test.ts": {
+      "before": "ef56b7d783d322b5f7bf27610af8b23d5b43e9b2dcec8c4740b2a4a333049e9a",
+      "after": "19e00e907addc18b24b99a53a268cdd9b983440ffdd6a98b89ad58c55224d195"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "before": "a670679ad6632cab890579780e75c80a8c11b1d3767c3b361313e5c250e86b75",
+      "after": "7fc41c0dba43c67e8d781792ade3c21535242c89e9dda88fad294b4daee97d73"
+    },
+    "lib/calculations/seo-keyword-3b.test.ts": {
+      "before": "4fc3cafcc55bedfd10b1ea03d1b3ea69b9a8ca7ff6f22b30b218b1ec6ffa1bd4",
+      "after": "45f83fdccb53abb6cfae8f9b18b311e684cea9afe2ac86ecce5694521b6b019a"
+    },
+    "lib/calculations/seo-keyword-3c.test.ts": {
+      "before": "d2ce0adcc1caad49ed6885d1ec4f2ccecf54d9c5f3631db190ec68915e1c7fdf",
+      "after": "3b5c8005aa4b520b780fbde0ea68afa22d442e2959343986a8d69363f9aa78e3"
+    },
+    "lib/calculations/seo-keyword-3d1.test.ts": {
+      "before": "c98026a678226cb0e874242b5e3564794583ffdf0f7d2191a8c80dc75e074be2",
+      "after": "bd36a25f761ea6c9a5a3956d4d3ec97ed0dd61788dd96da56aec78524e0eba7e"
+    },
+    "lib/calculations/seo-keyword-3d1-final.test.ts": {
+      "after": "e30931de9899c6892af99d2f4987407acf5f6805a0f1fc137f0a4ee421c7c658"
+    },
+    "lib/calculations/seo-keyword-3d1-chain.test-support.ts": {
+      "after": "fc6a746c205a3342c7d732503fc9a1889cbc9d0b75a19eaa63ebefcfa111d85f"
+    }
+  }
+}

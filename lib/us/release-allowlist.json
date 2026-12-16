@@ -80,8 +80,8 @@
   {
     "path": "/us/tools/electrical/thd",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/harmonic-filter",
@@ -158,8 +158,8 @@
   {
     "path": "/us/tools/electrical/lux",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/lighting-density",
@@ -176,8 +176,8 @@
   {
     "path": "/us/tools/electrical/soil-resistivity",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/facility/field-compare",
@@ -296,14 +296,14 @@
   {
     "path": "/us/tools/facility/phase-unbalance",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/facility/generator-load-test",
     "kind": "calculator",
-    "status": "BLOCKED_TECHNICAL",
-    "proposedIndex": false
+    "status": "READY_FOR_RELEASE",
+    "proposedIndex": true
   },
   {
     "path": "/us/tools/electrical/vfd-sizing",

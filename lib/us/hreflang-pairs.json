@@ -92,6 +92,18 @@
     "krPath": "/tools/electrical/lighting-density"
   },
   {
+    "usPath": "/us/tools/electrical/lux",
+    "krPath": "/tools/electrical/lux"
+  },
+  {
+    "usPath": "/us/tools/electrical/soil-resistivity",
+    "krPath": "/tools/electrical/soil-resistivity"
+  },
+  {
+    "usPath": "/us/tools/electrical/thd",
+    "krPath": "/tools/electrical/thd"
+  },
+  {
     "usPath": "/us/tools/facility/field-compare",
     "krPath": "/tools/facility/field-compare"
   },
@@ -124,6 +136,10 @@
     "krPath": "/tools/facility/generator-load"
   },
   {
+    "usPath": "/us/tools/facility/generator-load-test",
+    "krPath": "/tools/facility/generator-load-test"
+  },
+  {
     "usPath": "/us/tools/facility/generator-fuel",
     "krPath": "/tools/facility/generator-fuel"
   },
@@ -142,6 +158,10 @@
   {
     "usPath": "/us/tools/facility/pm-interval",
     "krPath": "/tools/facility/pm-interval"
+  },
+  {
+    "usPath": "/us/tools/facility/phase-unbalance",
+    "krPath": "/tools/facility/phase-unbalance"
   },
   {
     "usPath": "/us/tools/electrical/contract-power-current",

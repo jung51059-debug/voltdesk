@@ -12,7 +12,7 @@ describe("Phase 8C sitemap US loc consistency", () => {
     vi.unstubAllEnvs();
   });
 
-  it("matches policy paths: 225 total, 149 KR, 76 US (Phase 4 +3 KR guides)", () => {
+  it("matches policy paths: 225 total, 149 KR, 81 US (Phase 4 +3 KR guides)", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
@@ -24,12 +24,12 @@ describe("Phase 8C sitemap US loc consistency", () => {
       "/references/absolute-gauge-vacuum-pressure-guide",
       "/references/ess-battery-capacity-sizing-guide",
     ];
-    expect(all).toHaveLength(225);
-    expect(new Set(all).size).toBe(225);
+    expect(all).toHaveLength(230);
+    expect(new Set(all).size).toBe(230);
     expect(all.filter((p) => !p.startsWith("/us") && p !== "/us")).toHaveLength(149);
     for (const path of phase4Guides) expect(all).toContain(path);
-    expect(usPolicy).toHaveLength(76);
-    expect(usFromAll).toHaveLength(76);
+    expect(usPolicy).toHaveLength(81);
+    expect(usFromAll).toHaveLength(81);
     expect(new Set(usFromAll)).toEqual(new Set(usPolicy));
     expect(usPolicy).toContain("/us");
   });

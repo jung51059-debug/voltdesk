@@ -24,20 +24,20 @@ it('records Phase 8B approval scope and before/after inventory targets', () => {
   expect(baseline.newCalculatorPaths).toHaveLength(9);
   expect(baseline.newCategoryPaths).toHaveLength(3);
   expect(baseline.newHreflangPairs).toHaveLength(13);
-  expect(baseline.counts.after.usPublicCalculators).toBe(59);
-  expect(baseline.counts.after.usHreflangPairs).toBe(53);
+  expect(baseline.counts.after.usPublicCalculators).toBe(64);
+  expect(baseline.counts.after.usHreflangPairs).toBe(58);
 });
 
 it('preserves the historical fifty public calculator rows exactly', () => {
   const current = allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE');
-  expect(current).toHaveLength(59);
+  expect(current).toHaveLength(64);
   for (const row of dcBaseline.publicCalculators) {
     expect(current).toContainEqual(row);
   }
 });
 
 it('preserves historical forty hreflang pairs as an ordered prefix', () => {
-  expect(pairs).toHaveLength(53);
+  expect(pairs).toHaveLength(58);
   const historical = pairs.slice(0, 40);
   expect(historical[0]).toEqual({
     usPath: '/us/tools/facility/data-center-pue',
@@ -57,7 +57,7 @@ it('marks nine formula reviews VERIFIED without changing held or workspace rows'
     const slug = path.split('/').at(-1)!;
     expect(formulaReviewFor(slug)?.status).toBe('VERIFIED');
   }
-  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status === 'BLOCKED_TECHNICAL')).toHaveLength(15);
+  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status === 'BLOCKED_TECHNICAL')).toHaveLength(10);
   expect(allowlist.filter((r) => r.kind === 'workspace')).toHaveLength(4);
   for (const path of baseline.heldCalculatorPathsUnchanged) {
     const row = allowlist.find((r) => r.path === path);
@@ -67,16 +67,16 @@ it('marks nine formula reviews VERIFIED without changing held or workspace rows'
 
 it('matches public-mode discovery and sitemap counts for scenario B', () => {
   mode('public');
-  expect(buildUsSearchIndex()).toHaveLength(93);
+  expect(buildUsSearchIndex()).toHaveLength(98);
   const catalog = buildUsHomeCatalog();
-  expect(catalog.calculators).toHaveLength(59);
-  expect(catalog.searchItems).toHaveLength(70);
+  expect(catalog.calculators).toHaveLength(64);
+  expect(catalog.searchItems).toHaveLength(75);
   expect(catalog.searchItems.filter((i) => i.publication === 'pending')).toHaveLength(0);
   expect(describeUsSearchCatalog(catalog.searchItems)).toBe(
-    'Search 59 published calculators, 8 guides, and 3 workspaces.',
+    'Search 64 published calculators, 8 guides, and 3 workspaces.',
   );
-  expect(sitemapEntries()).toHaveLength(225);
-  expect(usSitemapIndexablePaths()).toHaveLength(76);
+  expect(sitemapEntries()).toHaveLength(230);
+  expect(usSitemapIndexablePaths()).toHaveLength(81);
   for (const path of baseline.newCalculatorPaths) {
     expect(sitemapEntries()).toContain(path);
   }

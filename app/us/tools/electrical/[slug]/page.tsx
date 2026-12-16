@@ -73,6 +73,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getUsCalculatorByUsSlug(slug);
   const tool = buildUsToolPresentation(slug);
   if (!entry || !tool || !isUsCalculatorPublished(entry)) return { robots: { index: false, follow: false } };
+  if (slug === 'thd') {
+    const { usSeo3bContent } = await import('@/lib/us/seo-keyword-3b-content');
+    const seo3b = usSeo3bContent.thd;
+    return usPageMetadata({
+      title: seo3b?.pageTitle ?? tool.pageHeading,
+      description: seo3b?.metaDescription ?? tool.metaDescription,
+      path: `/us/tools/electrical/${slug}`,
+    });
+  }
+  if (slug === 'lux' || slug === 'soil-resistivity') {
+    const { usSeo3cContent } = await import('@/lib/us/seo-keyword-3c-content');
+    const seo3c = usSeo3cContent[slug];
+    return usPageMetadata({
+      title: seo3c?.pageTitle ?? tool.pageHeading,
+      description: seo3c?.metaDescription ?? tool.metaDescription,
+      path: `/us/tools/electrical/${slug}`,
+    });
+  }
   return usCalculatorMetadata(tool);
 }
 

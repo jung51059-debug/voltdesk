@@ -1,0 +1,66 @@
+{
+  "phase": "SEO-Keyword-3-B",
+  "baseSha": "5ab29b621c632278a2727a67deb735a8aa3a48ed",
+  "targets": [
+    "phase-unbalance",
+    "thd"
+  ],
+  "files": {
+    "lib/us/us-thd.ts": {
+      "after": "56d7af78a86ef67ea3105d93450483311edeb04dbbdad637e76048ac17f325e3"
+    },
+    "lib/us/seo-keyword-3b-content.ts": {
+      "after": "b885e4436146c3ad2e9d8c391aa60dddf12272cef79dc093bda433b002c68243"
+    },
+    "components/seo/us-seo-3b-sections.tsx": {
+      "after": "338f6984def0339246d91a831c578e4193423055ced860b1d3ab1642fe825d92"
+    },
+    "lib/calculations/seo-keyword-3b.test.ts": {
+      "after": "2158bff1588f08c9648987d9c9b7b762a6357d554d5ad7d83bfc2f35f3abb29a"
+    },
+    "lib/calculations/seo-keyword-2c.test.ts": {
+      "after": "d81eb577b0e0725a5bf2e76f2ccb0fe4d5d76768bfb452dffc0127eb9d8c95a8"
+    },
+    "lib/calculations/seo-keyword-2b.test.ts": {
+      "after": "c1ed127b182971ebc4546aecd731515f9ec1971e154fbbeb7f09e4a9f2a8d2ac"
+    },
+    "lib/calculations/seo-keyword-2c-approved.json": {
+      "after": "2ea2e5418338918a803039fdcd4382c1b24ac221691cf9105a421ea577cd6ce8"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "after": "985985fa3e771f980b108f38156394fd952ea38856aff1d58a0ab84d968f273e"
+    },
+    "docs/seo-research/2026-12-14/phase-2ar/baseline.json": {
+      "after": "e128839bf711b812287d4e916a60b1f1255a0dee095f7eaa26506844c1121e7c"
+    },
+    "lib/us/group-b-tools.ts": {
+      "before": "a403be94e4101bfbe4c8fe93a4bee734b575f9f0ad29afa16907b337b5b60d06",
+      "after": "947fa8905caaea51a15eb9f0415c4cf52947ee3e5a68764bf5b3f73420afc262"
+    },
+    "lib/us/content/group-a-part1.ts": {
+      "before": "f8f65f7ac44d0ada5dec042a9d600d4a8717263751515d9615950c34e47daf55",
+      "after": "3f1c09ec0e70908a9ddcf0fec30fba04e16515b3eb91051dc31d3ebf66320451"
+    },
+    "lib/us/defaults.ts": {
+      "before": "dcb0d268cc86dcc7e621450965f10747b3e7f38d6673057ab8486c721744c63a",
+      "after": "25d54c2821d82cea461b43277ff477df1b094b5e489593eed1f58476eb23c10c"
+    },
+    "lib/us/tool-presentation.ts": {
+      "before": "d0f054e37784b9f875be25d753120c61664447fd80c1803fcadb0382b67b80b3",
+      "after": "21eff43345f85c41349731f70f6feb55bdf38213f4c06a5e7f4a4f7cb135b6ec"
+    },
+    "components/calculators/us/us-group-b-page.tsx": {
+      "after": "6ead4bae7b3af838bb96bd3ef83fd2e9c15c002c9a8e4900a4a682b115e6e9e1"
+    },
+    "components/calculators/us/us-calculator-workspace.tsx": {
+      "after": "2fbf2c45dc6523aec067c8ec4f73b750c4691255f82f1d326a54645c4698ce21"
+    },
+    "app/us/tools/facility/[slug]/page.tsx": {
+      "after": "10f29f70881662e67738ee2453b15b7bed4fc066c467c851ccff64be8d67f1f3"
+    },
+    "app/us/tools/electrical/[slug]/page.tsx": {
+      "before": "45b573add229afd3cb3da0cca231091dcbd7c4074ff18ba1b1f63933d2e8e5f0",
+      "after": "cce18f096ec05cd83e5ae580c633bb4434de5522fd354d54839b7ff3a1761963"
+    }
+  }
+}

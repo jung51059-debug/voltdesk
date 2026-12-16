@@ -1,0 +1,80 @@
+{
+  "phase": "SEO-Keyword-3-C",
+  "baseSha": "5ab29b621c632278a2727a67deb735a8aa3a48ed",
+  "priorPhase": "SEO-Keyword-3-B",
+  "targets": [
+    "generator-load-test",
+    "lux",
+    "soil-resistivity"
+  ],
+  "files": {
+    "lib/us/us-generator-load-test.ts": {
+      "after": "83d73315e2d6b7c2963cfc760b78c3672289b9f8e6d055e841916bb1e61db1de"
+    },
+    "lib/us/us-lux.ts": {
+      "after": "5e9e7f8d144a44a3de36084bf07ab632ae25cd060b2631284cd5939c84b92ce1"
+    },
+    "lib/us/us-soil-resistivity.ts": {
+      "after": "be9e890cc6e2dcdc5bc1971f03dca668625cdccc978971c3efe740aece8be2e2"
+    },
+    "lib/us/us-schema-3c.ts": {
+      "after": "af7bd8603adc2a591c629833b3b279c6d196a1318c90cb84054105d3dc6e15a0"
+    },
+    "lib/us/seo-keyword-3c-content.ts": {
+      "after": "af2018cd7606a59008e7b72bf143feceb513470f0f0975124d6e48463de9bc64"
+    },
+    "components/seo/us-seo-3c-sections.tsx": {
+      "after": "320afd1fa9857aea6a1ddef09030adb185c3b1abf22ea0aa9c18a9a043733232"
+    },
+    "lib/calculations/seo-keyword-3c.test.ts": {
+      "after": "ece638f8c173bfb17216e86f3ee4aee7196c0eab04e1366fb3033fff3183162b"
+    },
+    "lib/us/group-b-tools.ts": {
+      "before": "947fa8905caaea51a15eb9f0415c4cf52947ee3e5a68764bf5b3f73420afc262",
+      "after": "ff30b88db29e148b3f55dd4e95dc8f60c098d0a1e58c40e4c3c75a14e41725e4"
+    },
+    "lib/us/defaults.ts": {
+      "before": "25d54c2821d82cea461b43277ff477df1b094b5e489593eed1f58476eb23c10c",
+      "after": "404b96896fba6e15599225f1272b573d7ee4d1ad49aaf0e89457b032a3d3e067"
+    },
+    "lib/us/content/group-a-part3.ts": {
+      "after": "8076dbda115996fa5408a210bf03e76e3abb53de2f6336e244cd859f99f1e2ec"
+    },
+    "components/calculators/us/us-calculator-workspace.tsx": {
+      "before": "2fbf2c45dc6523aec067c8ec4f73b750c4691255f82f1d326a54645c4698ce21",
+      "after": "c7ca791dbc19410470130ffd7a0cadde49a319fe1ba09763294f0e405121769e"
+    },
+    "components/calculators/us/us-group-b-page.tsx": {
+      "before": "6ead4bae7b3af838bb96bd3ef83fd2e9c15c002c9a8e4900a4a682b115e6e9e1",
+      "after": "61819dbc28676f6ad7f6bea76bae78a29d0c2ad2ce0825f3e3e3b50a74b3a24f"
+    },
+    "app/us/tools/facility/[slug]/page.tsx": {
+      "before": "10f29f70881662e67738ee2453b15b7bed4fc066c467c851ccff64be8d67f1f3",
+      "after": "e7ec227d3ce098520d1b67d411dbab110e1a1f05ca7a23bff06276004c6820d9"
+    },
+    "app/us/tools/electrical/[slug]/page.tsx": {
+      "before": "cce18f096ec05cd83e5ae580c633bb4434de5522fd354d54839b7ff3a1761963",
+      "after": "cf3dae692dfdb0d5617c55584005496a33e064d0009e743b9a1437f4b18c0bc3"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "before": "985985fa3e771f980b108f38156394fd952ea38856aff1d58a0ab84d968f273e",
+      "after": "4911d41af7c465231602705e699afd03cb6c95627c136af2d3e85eddb9a2e439"
+    },
+    "lib/calculations/seo-keyword-2ar.test.ts": {
+      "before": "2158bff1588f08c9648987d9c9b7b762a6357d554d5ad7d83bfc2f35f3abb29a",
+      "after": "49a9f5b9126a36ccbf336f16cf4112074d2d6a5db9f2ca591968447362262c75"
+    },
+    "lib/calculations/seo-keyword-2b.test.ts": {
+      "before": "b08f96600dc7a5079467752ad09bee7a47ccc01cc723a73fe820e040ee073672",
+      "after": "c1ed127b182971ebc4546aecd731515f9ec1971e154fbbeb7f09e4a9f2a8d2ac"
+    },
+    "lib/calculations/seo-keyword-2c.test.ts": {
+      "before": "7eed4ac1957020e44a0b7cb189dce5471223012986b32a1fc9f3835c43129334",
+      "after": "d81eb577b0e0725a5bf2e76f2ccb0fe4d5d76768bfb452dffc0127eb9d8c95a8"
+    },
+    "lib/calculations/seo-keyword-3b.test.ts": {
+      "before": "2158bff1588f08c9648987d9c9b7b762a6357d554d5ad7d83bfc2f35f3abb29a",
+      "after": "6b77441e63343ef6b23ca4a0feb34201e792eb7101a2f3ea1d4dec3d6fb7565c"
+    }
+  }
+}

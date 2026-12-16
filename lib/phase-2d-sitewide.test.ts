@@ -15,12 +15,12 @@ describe('Phase 2-D sitewide SEO policy', () => {
     expect(getPublishedTools()).toHaveLength(82);
     expect(
       allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE' && r.proposedIndex),
-    ).toHaveLength(59);
-    expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(15);
-    expect(pairs).toHaveLength(53);
+    ).toHaveLength(64);
+    expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(10);
+    expect(pairs).toHaveLength(58);
     const paths = sitemapEntries().sort();
     expect(paths).toEqual(phase2a.sitemap);
-    expect(new Set(paths).size).toBe(225);
+    expect(new Set(paths).size).toBe(230);
     vi.unstubAllEnvs();
   });
 

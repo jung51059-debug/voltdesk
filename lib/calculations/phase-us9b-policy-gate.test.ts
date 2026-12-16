@@ -26,7 +26,7 @@ it('confirmed operator facts and Privacy READY_NOINDEX after official-source clo
  }
  expect(inventory.filter(r=>r.status==='READY_NOINDEX')).toHaveLength(28);
  expect(inventory.filter(r=>r.status==='BLOCKED_POLICY')).toHaveLength(0);
- expect(inventory.filter(r=>r.status.startsWith('READY_'))).toHaveLength(104);
- expect(inventory.filter(r=>r.status==='BLOCKED_TECHNICAL')).toHaveLength(21);
- expect(inventory.filter(r=>r.proposedIndex&&r.status.startsWith('READY_'))).toHaveLength(76);
+ expect(inventory.filter(r=>r.status.startsWith('READY_'))).toHaveLength(109);
+ expect(inventory.filter(r=>r.status==='BLOCKED_TECHNICAL')).toHaveLength(16);
+ expect(inventory.filter(r=>r.proposedIndex&&r.status.startsWith('READY_'))).toHaveLength(81);
 });

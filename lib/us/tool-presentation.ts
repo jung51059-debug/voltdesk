@@ -6,6 +6,7 @@ import { GROUP_B_TOOLS } from '@/lib/us/group-b-tools';
 import { US_CABLE_TOOLS } from '@/lib/us/cable-tools';
 import { internalCalculatorBySlug } from '@/lib/us/internal-calculators';
 import { usSeo2cContent } from '@/lib/us/seo-keyword-2c-content';
+import { usSeo3bContent } from '@/lib/us/seo-keyword-3b-content';
 
 /** US-facing tool record for rendering (SEO still noindex at layout level). */
 export type UsToolPresentation = {
@@ -56,8 +57,9 @@ export function buildUsToolPresentation(krSlug: string): UsToolPresentation | nu
   const name = groupB?.title || cable?.title || tool.nameEn?.trim() || tool.name;
   const description = groupB?.overview || (cable ? `${cable.title} using US and SI units with explicit engineering assumptions.` : undefined) || content?.overview || tool.metaDescription || tool.description;
   const seo2c = usSeo2cContent[krSlug];
-  const pageHeading = seo2c?.pageTitle ?? name;
-  const metaDescription = seo2c?.metaDescription ?? description.slice(0, 160);
+  const seo3b = usSeo3bContent[krSlug];
+  const pageHeading = seo3b?.pageTitle ?? seo2c?.pageTitle ?? name;
+  const metaDescription = seo3b?.metaDescription ?? seo2c?.metaDescription ?? description.slice(0, 160);
   return {
     slug: krSlug,
     id: tool.id,
@@ -70,7 +72,7 @@ export function buildUsToolPresentation(krSlug: string): UsToolPresentation | nu
     categoryId: tool.categoryId,
     formulaId: tool.formulaId,
     relatedToolIds: tool.relatedToolIds,
-    faqs: seo2c?.faqs?.length ? seo2c.faqs : (content?.faqs ?? []),
+    faqs: seo3b?.faqs?.length ? seo3b.faqs : seo2c?.faqs?.length ? seo2c.faqs : (content?.faqs ?? []),
   };
 }
 

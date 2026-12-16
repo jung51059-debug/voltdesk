@@ -20,27 +20,31 @@ const OPENSTAX_LIGHT: UsContentReference = {
 
 export const GROUP_A_PART3: Record<string, UsCalculatorContent> = {
   lux: {
-    overview: "Relates illuminance (lux), luminous flux, and area for lighting layout checks.",
+    overview:
+      "Estimate a rounded-up luminaire count with the lumen method from room size, target lux, lumens per luminaire, UF and MF. Average illuminance only—not point-by-point photometrics.",
     howToUse: [
-      "Enter target lux or measured lux per mode.",
-      "Enter lit floor area in square meters or feet per unit selector.",
-      "Provide lamp lumens or flux if solving for lamp count.",
-      "Review recommended versus entered illuminance.",
+      "Enter room length and width (meters or feet).",
+      "Enter target average illuminance in lux and lumens per luminaire.",
+      "Supply utilization (UF) and maintenance (MF) factors you can justify.",
+      "Read the rounded-up fixture count and estimated average lux (foot-candles shown when computed).",
     ],
     workedExample: {
-      title: "500 lux in a 50 m² office zone",
-      narrative: "Required luminous flux ≈ E×A; lamp count depends on lumens per fixture entered.",
-      expectedMetricLabel: "Luminous flux",
-      expectedValueContains: "lm",
+      title: "144 lux in a 100 m² zone (10 fixtures × 3,000 lm)",
+      narrative: "With UF 0.6 and MF 0.8, N = ceil(E×A/(Φ×UF×MF)) → 10 fixtures; E_est ≈ 144 lx (≈13.4 fc).",
+      expectedMetricLabel: "Estimated average illuminance",
+      expectedValueContains: "144",
     },
-    understandingResults: "Photometric line of sight assumptions—no reflectance modeling unless the form adds it.",
-    practicalApplications: "LED retrofit comparisons, verifying design intent on plans.",
-    commonMistakes: "Mixing fc and lux without conversion, ignoring maintenance factor.",
-    limitations: "Not a replacement for photometric software or IES files.",
+    understandingResults:
+      "The lumen method is an average over floor area. It does not compute uniformity, glare, emergency lighting compliance or placement.",
+    practicalApplications: "Quick checks before photometric software or manufacturer layouts.",
+    commonMistakes: "Treating average lux as minimum lux on a task plane; skipping UF/MF justification.",
+    limitations:
+      "Not point-by-point photometric analysis, glare study, emergency lighting compliance or IES file layout. IES/OSHA space limits are not auto-judged.",
     faqs: [
       {
         question: "Foot-candles vs lux?",
-        answer: "1 fc ≈ 10.764 lux—use the unit selector consistently.",
+        answer:
+          "Target illuminance is entered in lux. Results include an approximate foot-candle (fc) equivalent where shown (1 fc ≈ 10.764 lux). Room dimensions can be entered in m or ft.",
       },
       {
         question: "Uniformity?",
@@ -127,23 +131,26 @@ export const GROUP_A_PART3: Record<string, UsCalculatorContent> = {
     }),
   },
   "soil-resistivity": {
-    overview: "Derives soil resistivity from field measurements (e.g., Wenner array) per the engine.",
+    overview:
+      "Convert a Wenner four-electrode resistance reading and equal electrode spacing into apparent soil resistivity (ρ = 2πaR) for shallow, uniform-soil screening.",
     howToUse: [
-      "Enter geometry: probe spacing, measured resistance.",
-      "Apply soil model corrections if the form provides them.",
-      "Read Ω·m resistivity.",
-      "Feed grounding studies with engineer review.",
+      "Enter equal electrode spacing (m or ft) and measured resistance in ohms.",
+      "Read apparent resistivity in Ω·m with an Ω·ft equivalent.",
+      "Document layering, moisture, temperature and instrument method before design use.",
     ],
     workedExample: {
-      title: "Wenner 10 m spacing, 8 Ω measured",
-      narrative: "ρ computed from R, spacing, and geometry constant in engine formula.",
-      expectedMetricLabel: "Resistivity",
-      expectedValueContains: "Ω",
+      title: "5 m spacing, 10 Ω measured",
+      narrative: "ρ = 2π × 5 × 10 ≈ 314.16 Ω·m (≈1,030.7 Ω·ft).",
+      expectedMetricLabel: "Apparent soil resistivity",
+      expectedValueContains: "314",
     },
-    understandingResults: "Seasonal variation is common—single tests are snapshots.",
-    practicalApplications: "Grounding design prep, corrosion surveys, substation site work.",
-    commonMistakes: "Ignoring moisture and temperature, using wrong spacing units.",
-    limitations: "Not a geotechnical report or hazard assessment.",
+    understandingResults:
+      "Apparent resistivity depends on depth of influence and soil layering—not a single bulk property of a deep site.",
+    practicalApplications: "Order-of-magnitude checks before detailed grounding studies and field programs.",
+    commonMistakes:
+      "Confusing this with ground rod resistance, touch/step voltage or grid design approval; mixing spacing units.",
+    limitations:
+      "Shallow uniform-soil Wenner formula only—no finite-depth corrections, layering inversion, touch/step voltage or grounding system approval. IEEE 81 field safety is your procedure, not this page.",
     faqs: [
       {
         question: "Rocky soil?",

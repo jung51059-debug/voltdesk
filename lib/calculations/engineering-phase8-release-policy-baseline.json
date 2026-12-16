@@ -22,15 +22,15 @@
       "usHomeSearch": 50
     },
     "after": {
-      "usPublicCalculators": 59,
-      "usHreflangPairs": 53,
+      "usPublicCalculators": 64,
+      "usHreflangPairs": 58,
       "krPublicCalculators": 82,
       "usRoutable": 74,
       "combinedPublicCalculators": 141,
       "usSitemapPublic": 222,
       "usIndexable": 76,
-      "usSearchFiltered": 93,
-      "usHomeSearch": 70,
+      "usSearchFiltered": 98,
+      "usHomeSearch": 75,
       "krSitemap": 146,
       "unifiedSitemap": 222
     }
@@ -70,15 +70,10 @@
     }
   ],
   "heldCalculatorPathsUnchanged": [
-    "/us/tools/electrical/thd",
     "/us/tools/electrical/harmonic-filter",
     "/us/tools/electrical/transformer-parallel",
-    "/us/tools/electrical/lux",
     "/us/tools/electrical/solar-pv",
-    "/us/tools/electrical/soil-resistivity",
     "/us/tools/electrical/soft-starter",
-    "/us/tools/facility/phase-unbalance",
-    "/us/tools/facility/generator-load-test",
     "/us/tools/electrical/vfd-sizing",
     "/us/tools/facility/generator-sizing",
     "/us/tools/facility/generator-start-vd",

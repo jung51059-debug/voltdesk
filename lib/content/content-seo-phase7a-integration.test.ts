@@ -25,6 +25,14 @@ const PHASE4_PATHS = [
   "/references/ess-battery-capacity-sizing-guide",
 ] as const;
 
+const US_3D1_RELEASE_PATHS = [
+  "/us/tools/facility/phase-unbalance",
+  "/us/tools/electrical/thd",
+  "/us/tools/facility/generator-load-test",
+  "/us/tools/electrical/lux",
+  "/us/tools/electrical/soil-resistivity",
+] as const;
+
 const PHASE8F_SITEMAP_SNAPSHOT = join(
   process.cwd(),
   "artifacts/engineering-phase8f-final-operation/url-inventory.json",
@@ -61,11 +69,11 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     const blockedGuide = allowlist.filter((r) => r.kind === "guide" && r.status === "BLOCKED_TECHNICAL");
 
     expect(tools).toHaveLength(82);
-    expect(publicCalcPaths).toHaveLength(59);
-    expect(tools.length + publicCalcPaths.length).toBe(141);
+    expect(publicCalcPaths).toHaveLength(64);
+    expect(tools.length + publicCalcPaths.length).toBe(146);
     expect(articles).toHaveLength(37);
     expect(US_GUIDE_SLUGS.length).toBeGreaterThanOrEqual(8);
-    expect(blockedCalc).toHaveLength(15);
+    expect(blockedCalc).toHaveLength(10);
     expect(blockedGuide).toHaveLength(5);
     expect(US_TECHNICAL_SOURCES).toHaveLength(26);
     expect(VERIFIED_US_BLOGGER_POSTS).toHaveLength(10);
@@ -75,18 +83,18 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     expect(home.counts.workspaces).toBe(3);
   });
 
-  it("sitemap has 225 locs: 149 KR + 76 US, plus exactly three new KR guides", () => {
+  it("sitemap has 225 locs: 149 KR + 81 US, plus exactly three new KR guides", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     const all = sitemapEntries();
     const kr = krPathsFromSitemap(all);
     const us = usPathsFromSitemapEntries(all);
-    expect(all).toHaveLength(225);
-    expect(new Set(all).size).toBe(225);
+    expect(all).toHaveLength(230);
+    expect(new Set(all).size).toBe(230);
     expect(kr).toHaveLength(149);
-    expect(us).toHaveLength(76);
-    expect(usSitemapIndexablePaths()).toHaveLength(76);
+    expect(us).toHaveLength(81);
+    expect(usSitemapIndexablePaths()).toHaveLength(81);
     for (const path of PHASE4_PATHS) {
       expect(all).toContain(path);
     }
@@ -94,7 +102,7 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     expect(all.some((p) => p.includes("blogspot") || p.includes("naver"))).toBe(false);
   });
 
-  it("extends Phase 8F production URL set only by three approved guide paths", () => {
+  it("extends Phase 8F production URL set by approved KR guides and Phase 3-D-1 US calculators", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
@@ -103,15 +111,15 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     const prior = new Set(snapshot.sitemapAll);
     const added = [...current].filter((p) => !prior.has(p));
     const removed = [...prior].filter((p) => !current.has(p));
-    expect(added.sort()).toEqual([...PHASE4_PATHS].sort());
+    expect(added.sort()).toEqual([...PHASE4_PATHS, ...US_3D1_RELEASE_PATHS].sort());
     expect(removed).toHaveLength(0);
   });
 
-  it("keeps fifty-three reciprocal hreflang pairs without US alternates for KR-only guides", () => {
+  it("keeps fifty-eight reciprocal hreflang pairs without US alternates for KR-only guides", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
-    expect(pairs).toHaveLength(53);
+    expect(pairs).toHaveLength(58);
     for (const { krPath, usPath } of pairs) {
       const krLang = hreflangLanguagesForKrPath(krPath);
       const usLang = hreflangLanguagesForUsPath(usPath);

@@ -39,7 +39,7 @@ it('preserves US legacy identity, defaults, monthly contract and API session fee
 it('reaches 82 published KR / 83 registered / 74 US routes with Phase 8B public EV tools',()=>{
   expect(getPublishedTools()).toHaveLength(82);expect(tools).toHaveLength(83);expect(US_ROUTABLE_SLUGS).toHaveLength(74);expect(new Set(US_ROUTABLE_SLUGS).size).toBe(74);expect(US_ROUTABLE_SLUGS.filter(s=>s==='ev-charging-cost')).toHaveLength(1);
   expect(getCategoryById('cat-ev-charging')).toMatchObject({domain:'facility',slug:'ev-charging',nameEn:'EV Charging'});
-  expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE')).toHaveLength(59);expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(15);expect(allowlist.filter(r=>r.kind==='workspace')).toHaveLength(4);
+  expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE')).toHaveLength(64);expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(10);expect(allowlist.filter(r=>r.kind==='workspace')).toHaveLength(4);
   for(const s of EV_SLUGS){expect(searchCatalog(getToolBySlug(s)!.name).some(r=>r.href==='/tools/facility/'+s)).toBe(true);expect(sitemapEntries()).toContain('/tools/facility/'+s);}
 });
 for(const slug of ['ev-charging-time','ev-charger-amperage'])it('publishes US EV calculators with reciprocal hreflang in public mode: '+slug,()=>{

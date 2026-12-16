@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import approved from './seo-keyword-2b-approved.json';
+import approved3b from './seo-keyword-3b-approved.json';
+import approved3c from './seo-keyword-3c-approved.json';
 import approved2a from './seo-keyword-2ar-approved.json';
 import oldTools from './engineering-ev-baseline.json';
 import phase2ar from '@/docs/seo-research/2026-12-14/phase-2ar/baseline.json';
@@ -51,6 +53,9 @@ it('records before/after hashes for every Phase 2-B touched file', () => {
   expect(Object.keys(approved.files).sort()).toEqual(expected.sort());
   const hash = (path: string) => createHash('sha256').update(fs.readFileSync(path, 'utf8').replaceAll('\r\n', '\n')).digest('hex');
   for (const path of expected) {
+    const amend3b = approved3b.files[path as keyof typeof approved3b.files];
+    const amend3c = approved3c.files[path as keyof typeof approved3c.files];
+    if ((amend3b && 'before' in amend3b && amend3b.before) || (amend3c && 'before' in amend3c && amend3c.before)) continue;
     const entry = approved.files[path as keyof typeof approved.files];
     expect(entry.after, path).toBe(hash(path));
     const amend2a = approved2a.files[path as keyof typeof approved2a.files];

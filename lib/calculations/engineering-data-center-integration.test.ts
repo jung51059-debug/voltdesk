@@ -20,7 +20,7 @@ it('preserves every original KR tool, US public/held row and workspace policy',(
   for(const old of baseline.tools)expect(getToolBySlug(old.slug)).toMatchObject(old);
   expect(getPublishedTools()).toHaveLength(82);
   const publicCalculators=allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE');
-  expect(publicCalculators).toHaveLength(59);
+  expect(publicCalculators).toHaveLength(64);
   for(const row of baseline.publicCalculators)expect(publicCalculators).toContainEqual(row);
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toEqual(baseline.held);
   expect(allowlist.filter(r=>r.kind==='workspace')).toEqual(baseline.workspaces);

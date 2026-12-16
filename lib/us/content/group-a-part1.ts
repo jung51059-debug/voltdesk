@@ -281,44 +281,56 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
     references: withRefs(OPENSTAX_AC),
   },
   thd: {
-    overview: "Computes THD from harmonic spectrum inputs defined in the engine.",
+    overview:
+      "Arithmetic THD-F-style percentage from a user-entered fundamental RMS and higher-harmonic RMS magnitudes (not a meter, not IEEE 519, not TDD).",
     howToUse: [
-      "Enter fundamental and harmonic magnitudes per field labels (usually RMS).",
-      "Prefer power analyzer exports.",
-      "Read THD% and dominant order if shown.",
-      "Compare to prior surveys.",
-      "Plan mitigation with the harmonic filter tool.",
+      "Choose voltage or current to label the result.",
+      "Enter the fundamental RMS (H₁) as a positive finite value.",
+      "Enter harmonic RMS magnitudes only—comma or space separated, without repeating H₁.",
+      "Read THD %, harmonic RSS, and the fundamental echo metric.",
+      "Compare only to data collected with the same definition and window on your instrument.",
     ],
     workedExample: {
-      title: "Current harmonics with 100 A fundamental",
-      narrative: "THD = √(ΣIh²)/I₁; enter each significant harmonic the form requests.",
+      title: "Fundamental 100, harmonics 3 A and 4 A",
+      narrative: "RSS = √(3²+4²) = 5. THD = 5/100 × 100 = 5%.",
       expectedMetricLabel: "THD",
-      expectedValueContains: "%",
+      expectedValueContains: "5",
     },
-    understandingResults: "THD is relative to the fundamental; distinguish THD vs TDD per your meter manual.",
-    practicalApplications: "VFD audits, neutral heating checks, transformer heating reviews.",
-    commonMistakes: "Peak vs RMS values, omitting triplen contributions on shared neutrals.",
-    limitations: "Not a full IEEE 519 compliance study.",
+    understandingResults:
+      "THD here is always relative to the fundamental you type. It does not assign harmonic orders, crest factors, or PCC demand (TDD).",
+    practicalApplications: "Checking analyzer exports, what-if distortion scenarios, classroom worked examples.",
+    commonMistakes:
+      "Mixing peak and RMS, entering fundamental twice, expecting automatic IEEE limits, or confusing THD with TDD.",
+    limitations:
+      "No FFT, no harmonic order detection, no filter design, no pass/fail against IEEE 519 without a separate study. Extremely large RMS entries are rejected for numerical stability.",
     faqs: [
       {
         question: "THD vs power factor?",
-        answer: "Different phenomena—low PF can coexist with moderate THD.",
+        answer: "They describe different aspects of AC quantities. Low power factor can coexist with moderate THD.",
       },
       {
         question: "Voltage vs current THD?",
-        answer: "Enter the quantity your measurement provides; standards may refer to both.",
+        answer: "Select the quantity that matches your measurement. Do not mix voltage harmonics with a current fundamental.",
       },
       {
-        question: "Filter sizing?",
-        answer: "Use the harmonic-filter calculator for reactor/capacity estimates.",
+        question: "Can THD exceed 100%?",
+        answer: "Mathematically yes when the RSS of harmonics exceeds the fundamental you entered. The tool does not treat that as a pass/fail.",
       },
     ],
-    references: withRefs({
-      title: "IEEE Std 519-2014 (overview)",
-      url: "https://standards.ieee.org/standard/519-2014.html",
-      status: "pending",
-      note: "Limits are application-specific; do not cite limits without a project study.",
-    }),
+    references: withRefs(
+      {
+        title: "Fluke — What is total harmonic distortion (THD-F overview)",
+        url: "https://www.fluke.com/en-us/learn/blog/power-quality/what-is-total-harmonic-distortion",
+        status: "verified",
+        note: "Describes RMS-based THD concept; not a compliance or meter certification claim for this page.",
+      },
+      {
+        title: "IEEE Std 519-2014 (catalog entry)",
+        url: "https://standards.ieee.org/standard/519-2014.html",
+        status: "pending",
+        note: "Limits and PCC scope are not applied automatically; full text was not used to set pass/fail here.",
+      },
+    ),
   },
   "harmonic-filter": {
     overview: "Supports harmonic filter or detuned reactor sizing reviews per engine tuning assumptions.",

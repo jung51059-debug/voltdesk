@@ -1,4 +1,5 @@
 import { engines } from '@/lib/calculations/engines';
+import { runUsGeneratorLoadTest } from '@/lib/us/us-generator-load-test';
 import type { CalculationOutcome, EngineeringWarning } from '@/lib/types';
 import { convertRealPower, convertEnergy, convertFlow, type RealPowerUnit, type EnergyUnit, type FlowUnit } from './units';
 
@@ -35,8 +36,8 @@ export const GROUP_B_TOOLS:GroupBTool[]=[
   spec({slug:'yoy-energy',title:'Year-over-Year Energy Comparison',domain:'facility',fields:[e('thisKwh','Current reporting period',14200),e('lastKwh','Comparable prior-year period',12800)],fixed:{thisDemand:'0',lastDemand:'0'},metrics:[m('d','Energy difference','kWh'),m('pct','Change from prior-year period','%')],formula:'ΔE = Ecurrent−Eprevious; percent=ΔE/Eprevious ×100',expected:1400,checkMetric:'d',overview:'Compare electricity use for equivalent reporting periods in consecutive years. Enter the same scope and measurement basis for both periods.',limitations:'Weather, production, occupancy and meter-boundary changes are not normalized. Percentage change is undefined for a zero prior-year baseline.',application:'Document the raw energy change before a weather-normalized performance study.'}),
   spec({slug:'energy-cost',title:'Electricity Cost Calculator',domain:'facility',fields:[e('kwh','Metered energy',15000),p('demandKw','Billed demand scenario',92),f('energyPrice','User energy rate',0.15,'USD/kWh'),f('demandPrice','User demand rate',12,'USD/kW')],fixed:{mode:'bill'},metrics:[m('total','Estimated energy plus demand charges','USD'),m('e','Energy charge estimate','USD'),m('d','Demand charge estimate','USD')],formula:'Cost = energy,kWh × user USD/kWh + demand,kW × user USD/kW',expected:15000*0.15+92*12,checkMetric:'total',overview:'Estimate electricity cost from kWh and your USD/kWh rate, with an optional user-entered demand charge. Utility rates, taxes and fixed fees are not added automatically.',limitations:'This is not a utility bill forecast. Time-of-use periods, ratchets, minimum charges, riders, taxes, power-factor penalties and customer class rules are excluded.',application:'Compare two user-defined price scenarios with the same metered usage.'}),
   spec({slug:'pm-interval',title:'Preventive Maintenance Hour Interval',domain:'facility',fields:[f('runHours','Cumulative hours since the schedule origin',1850,'h'),f('intervalHours','Manufacturer maintenance interval',500,'h',0.000001)],fixed:{},metrics:[m('due','Hours to next scheduled multiple','h'),m('count','Completed interval multiples','intervals')],formula:'Remaining = interval − (runtime mod interval)',expected:150,checkMetric:'due',overview:'Track operating-hour milestones using a manufacturer specified maintenance interval and a known counter origin.',limitations:'This arithmetic schedule is not condition monitoring or a statutory inspection schedule. At an exact multiple, the shared engine reports a full interval to the next multiple; the milestone just reached still requires checking.',application:'Maintain an hour-based service checklist alongside the equipment maintenance manual.'}),
-  spec({slug:'phase-unbalance',title:'Three-Phase Voltage Unbalance',domain:'facility',fields:[f('vr','Voltage AB, RMS line-to-line',480,'V',0.000001),f('vs','Voltage BC, RMS line-to-line',483,'V',0.000001),f('vt','Voltage CA, RMS line-to-line',477,'V',0.000001)],fixed:{unbalanceMethod:'avg-dev',ir:'',is:'',it:'',tolerancePct:''},metrics:[m('vunb','Maximum deviation from average','%'),m('vavg','Average line voltage','V'),m('vdev','Maximum voltage deviation','V')],formula:'Average=(VAB+VBC+VCA)/3; unbalance=100 max|VLL−Average|/Average',expected:3/480*100,checkMetric:'vunb',overview:'Calculate the maximum RMS line-voltage deviation from the arithmetic average of three line-to-line measurements.',limitations:'This scalar average-deviation method is not the negative-sequence voltage factor. It does not measure phase angles and does not establish equipment or regulatory acceptance.',application:'Screen a set of simultaneous RMS voltage measurements before a phasor study.'}),
-  spec({slug:'generator-load-test',title:'Generator Load Test Measurement Summary',domain:'facility',fields:[f('ratedKva','Applicable apparent-power nameplate rating',625,'kVA',0.000001),p('ratedKw','Applicable real-power rating',500),f('voltage','Measured line-to-line RMS voltage',480,'V',0.000001),f('current','Measured balanced line current',420,'A',0.000001),fraction('pf','Measured power factor',0.8),f('hours','Test duration',1,'h',0.000001)],fixed:{phase:'3',meterStart:'',meterEnd:'',frequency:'60'},metrics:[m('s','Measured apparent power estimate','kVA'),m('kvapct','Apparent loading relative to nameplate','%'),m('p','Measured real power estimate','kW')],formula:'S=√3 VLL Iline/1000; P=S PF; loading=100 S/Srated',expected:Math.sqrt(3)*480*420/1000,checkMetric:'s',overview:'Summarize balanced three-phase load-bank measurements using RMS line voltage, line current and power factor.',limitations:'This is measurement arithmetic, not a load-test pass/fail procedure. Confirm prime or standby duty, project stages, temperatures, oil pressure, exhaust and calibrated power-meter readings separately.',application:'Record the electrical loading during a manufacturer-approved generator test.'}),
+  spec({slug:'phase-unbalance',title:'Voltage Unbalance Calculator',domain:'facility',fields:[f('vr','Voltage AB, RMS line-to-line',480,'V',0.000001),f('vs','Voltage BC, RMS line-to-line',483,'V',0.000001),f('vt','Voltage CA, RMS line-to-line',477,'V',0.000001)],fixed:{unbalanceMethod:'avg-dev',ir:'',is:'',it:'',tolerancePct:''},metrics:[m('vunb','Maximum deviation from average','%'),m('vavg','Average line voltage','V'),m('vdev','Maximum voltage deviation','V')],formula:'Vavg=(VAB+VBC+VCA)/3; unbalance%=100×max|VLL−Vavg|/Vavg',expected:3/480*100,checkMetric:'vunb',overview:'Calculate voltage unbalance percentage from three simultaneous RMS line-to-line measurements using the arithmetic mean deviation method (screening only).',limitations:'Not negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope.',application:'Screen three line-line RMS readings from one observation before a phasor or equipment study.'}),
+  spec({slug:'generator-load-test',title:'Generator Load Percentage Calculator',domain:'facility',fields:[f('ratedKva','Applicable apparent-power nameplate rating',625,'kVA',0.000001),p('ratedKw','Applicable real-power rating',500),f('voltage','Measured line-to-line RMS voltage',480,'V',0.000001),f('current','Measured balanced line current',420,'A',0),fraction('pf','Measured power factor',0.8),f('hours','Test duration',1,'h',0.000001)],fixed:{phase:'3',meterStart:'',meterEnd:'',frequency:'60'},metrics:[m('s','Measured apparent power estimate','kVA'),m('kvapct','Apparent loading relative to nameplate','%'),m('p','Measured real power estimate','kW'),m('kwpct','Real-power loading relative to rated kW','%')],formula:'S=√3 VLL Iline/1000; P=S×PF; kVA load%=100×S/Srated; kW load%=100×P/Prated (same units only)',expected:Math.sqrt(3)*480*420/1000,checkMetric:'s',overview:'Compute balanced three-phase kVA and kW from RMS line-to-line voltage, line current and power factor, then compare to the nameplate ratings you enter. Not generator sizing.',limitations:'Arithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.',application:'Document measured electrical loading during a supervised test before a detailed manufacturer review.'}),
   spec({slug:'vfd-sizing',title:'VFD Drive Size Review',domain:'electrical',
     fields:[p('motorKw','Motor electrical input (kW)',30,'kW'),f('motorA','Motor line current if known',60,'A',0),f('voltage','Line-to-line voltage',480,'V',1),fraction('margin','Design margin',0.1),fraction('derate','Manufacturer derating factor',1)],
     fixed:{loadType:'variable',voltageUnit:'V',motorKwUnit:'kW'},
@@ -74,6 +75,21 @@ export const GROUP_B_TOOLS:GroupBTool[]=[
     application:'Order-of-magnitude check before field measurement.'}),
 ];
 
+{
+  const phaseUnbalance = GROUP_B_TOOLS.find((t) => t.slug === "phase-unbalance");
+  if (phaseUnbalance) {
+    phaseUnbalance.sourceUrl =
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm";
+    phaseUnbalance.sourceStatus = "verified";
+  }
+  const genLoad = GROUP_B_TOOLS.find((t) => t.slug === "generator-load-test");
+  if (genLoad) {
+    genLoad.sourceUrl =
+      "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf";
+    genLoad.sourceStatus = "verified";
+  }
+}
+
 export function groupBDefaults(spec:GroupBTool) {
   return Object.fromEntries(spec.fields.flatMap(f=>[[f.id,f.value],[`${f.id}Unit`,f.unit]]));
 }
@@ -90,12 +106,25 @@ export function canonicalGroupBInput(spec:GroupBTool,values:Record<string,string
   }
   if(spec.slug==='monthly-energy'&&Number(input.energy1)===0) throw new RangeError('A nonzero baseline is required for percentage comparison.');
   if(spec.slug==='yoy-energy'&&Number(input.lastKwh)===0) throw new RangeError('A nonzero prior-year baseline is required for percentage comparison.');
+  if (spec.slug === 'phase-unbalance') {
+    const vab = Number(input.vr);
+    const vbc = Number(input.vs);
+    const vca = Number(input.vt);
+    const vAvg = (vab + vbc + vca) / 3;
+    if (!Number.isFinite(vAvg) || vAvg <= 0) {
+      throw new RangeError('Average line voltage must be a finite positive value. Check all three RMS line-to-line inputs.');
+    }
+  }
   return input;
 }
 export function runGroupB(spec:GroupBTool,values:Record<string,string>,precision=4):CalculationOutcome {
   try {
     const input=canonicalGroupBInput(spec,values);
-    const out=engines[spec.slug](input,Math.max(precision,6));
+    const engineValues={...spec.fixed,...input,pf:values.pf??'',ratedKw:input.ratedKw??values.ratedKw??'',hours:values.hours??'',meterStart:values.meterStart??'',meterEnd:values.meterEnd??'',frequency:values.frequency??spec.fixed.frequency??''};
+    const out=
+      spec.slug==='generator-load-test'
+        ? runUsGeneratorLoadTest(engineValues,Math.max(precision,6))
+        : engines[spec.slug](input,Math.max(precision,6));
     if(!out.ok) return {ok:false,fieldErrors:{},formError:'These values do not satisfy the calculation conditions. Check the inputs and limitations.'};
     const metrics=spec.metrics.flatMap((definition,i)=>{
       const found=out.metrics.find(m=>m.id===definition.id);

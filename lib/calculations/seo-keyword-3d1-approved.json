@@ -1,0 +1,59 @@
+{
+  "phase": "SEO-Keyword-3-D-1",
+  "baseSha": "5ab29b621c632278a2727a67deb735a8aa3a48ed",
+  "priorPhases": [
+    "SEO-Keyword-3-B",
+    "SEO-Keyword-3-C"
+  ],
+  "releaseCandidates": [
+    "phase-unbalance",
+    "thd",
+    "generator-load-test",
+    "lux",
+    "soil-resistivity"
+  ],
+  "files": {
+    "lib/us/related-tools.ts": {
+      "before": "7eff2c96d4a6a3003a85c167cb994437cd4cc9ab5092eb03608d0b2969338eef",
+      "after": "27166e9dc3ca2ea2f2524f7f608fe28b221232d0e86ee8aca75cb0a0d75d520e"
+    },
+    "lib/us/release-allowlist.json": {
+      "before": "72ccf4d835c432de67e79df6e7b45a93bc2d520df659679f186a21107abe01a4",
+      "after": "f6e813953677a57548f9eded2cefeb8e47e9715ebb84fd03c94003143c6b99c2"
+    },
+    "lib/us/hreflang-pairs.json": {
+      "before": "6715b052473ff0ae4a18cce7c3bdc8f0262f1872974c518bc660185fbff6a32b",
+      "after": "73208e47fd21cf4060e93ab5ded2527633b3a872c72970bc6b644929c1531120"
+    },
+    "lib/us/sources/formula-review.ts": {
+      "before": "e6ab12e1dc36186739c23abdd751527a6cab120a08454e8d9eab5046384bdf06",
+      "after": "fa7f8ef2120b09cedccffa00716fb3c16e29cc7bd6ec5d4931a076fd52dccf04"
+    },
+    "lib/calculations/seo-keyword-2ar.test.ts": {
+      "before": "49a9f5b9126a36ccbf336f16cf4112074d2d6a5db9f2ca591968447362262c75",
+      "after": "ef56b7d783d322b5f7bf27610af8b23d5b43e9b2dcec8c4740b2a4a333049e9a"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "before": "4911d41af7c465231602705e699afd03cb6c95627c136af2d3e85eddb9a2e439",
+      "after": "a670679ad6632cab890579780e75c80a8c11b1d3767c3b361313e5c250e86b75"
+    },
+    "docs/seo-research/2026-12-14/phase-2a/data-before.json": {
+      "after": "9cff5ce20e31e4287cbd0604b5f6276d5facbdcde9889469318cc29d2257c85e"
+    },
+    "docs/seo-research/2026-12-14/phase-2ar/baseline.json": {
+      "before": "e128839bf711b812287d4e916a60b1f1255a0dee095f7eaa26506844c1121e7c",
+      "after": "62c28e82bbe91fb693ce5cec069090f75b188c1b8087c02f01099eaa6c2d40f3"
+    },
+    "lib/calculations/seo-keyword-3c.test.ts": {
+      "before": "ece638f8c173bfb17216e86f3ee4aee7196c0eab04e1366fb3033fff3183162b",
+      "after": "d2ce0adcc1caad49ed6885d1ec4f2ccecf54d9c5f3631db190ec68915e1c7fdf"
+    },
+    "lib/calculations/seo-keyword-3b.test.ts": {
+      "before": "6b77441e63343ef6b23ca4a0feb34201e792eb7101a2f3ea1d4dec3d6fb7565c",
+      "after": "4fc3cafcc55bedfd10b1ea03d1b3ea69b9a8ca7ff6f22b30b218b1ec6ffa1bd4"
+    },
+    "lib/calculations/seo-keyword-3d1.test.ts": {
+      "after": "c98026a678226cb0e874242b5e3564794583ffdf0f7d2191a8c80dc75e074be2"
+    }
+  }
+}

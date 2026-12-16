@@ -25,9 +25,9 @@ function value(out: CalculationOutcome, id: string) {
 it('keeps publication inventory aligned with Phase 2-A baseline', () => {
   vi.stubEnv('AMPORY_US_BUILD_MODE', 'public');
   expect(getPublishedTools().length).toBe(82);
-  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE' && r.proposedIndex)).toHaveLength(59);
-  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(15);
-  expect(pairs).toHaveLength(53);
+  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE' && r.proposedIndex)).toHaveLength(64);
+  expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(10);
+  expect(pairs).toHaveLength(58);
   expect(sitemapEntries().sort()).toEqual(phase2a.sitemap);
   for (const slug of target2aKr) {
     const key = slug as keyof typeof phase2a.inputs;

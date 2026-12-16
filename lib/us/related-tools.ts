@@ -1,5 +1,5 @@
 import { getToolById } from "@/lib/data/tools";
-import {isUsPublicPath, usBuildMode} from './release-gate';
+import { isUsPublicPath } from './release-gate';
 import {ENGINEERING_RELATED_SLUGS} from '@/lib/discovery/engineering-related';
 import {US_ROUTABLE_SLUGS} from './us-routable-slugs';
 import { getUsCalculatorByKrSlug } from "@/lib/us/calculator-catalog";
@@ -15,7 +15,7 @@ export function getUsRelatedPresentations(tool: UsToolPresentation): UsToolPrese
     const entry = getUsCalculatorByKrSlug(kr.slug);
     if (!(entry ? isUsCalculatorRoutable(entry) : US_ROUTABLE_SLUGS.includes(kr.slug))) continue;
     const pres = buildUsToolPresentation(kr.slug);
-    if (pres && (isUsPublicPath(pres.href) || usBuildMode() === 'protected-preview')) out.push(pres);
+    if (pres && isUsPublicPath(pres.href)) out.push(pres);
   }
   return out;
 }

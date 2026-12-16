@@ -98,11 +98,11 @@ it('uses distinct topic-specific next steps instead of a repeated large list', (
 
 it('preserves routable inventory and held/workspace policy (public counts in Phase 8B policy tests)', () => {
   expect(US_ROUTABLE_SLUGS).toHaveLength(74);
-  expect(allowlist.filter(r => r.kind === 'calculator' && r.status === 'BLOCKED_TECHNICAL')).toHaveLength(15);
+  expect(allowlist.filter(r => r.kind === 'calculator' && r.status === 'BLOCKED_TECHNICAL')).toHaveLength(10);
   expect(allowlist.filter(r => r.kind === 'workspace')).toHaveLength(4);
   mode('protected-preview');
   expect(buildUsSearchIndex()).toHaveLength(114);
-  expect(buildUsHomeCatalog().calculators).toHaveLength(59);
+  expect(buildUsHomeCatalog().calculators).toHaveLength(64);
   expect(buildUsHomeCatalog().searchItems.filter(item => item.publication === 'pending')).toHaveLength(0);
 });
 
@@ -120,7 +120,7 @@ it('lists 59 calculators on hub pages in public and preview modes', () => {
     mode(releaseMode);
     const html = renderToStaticMarkup(createElement(UsFacilityHubPage)) + renderToStaticMarkup(createElement(UsElectricalHubPage));
     const paths = [...html.matchAll(/href="(\/us\/tools\/(?:facility|electrical)\/[^"?#]+)"/g)].map(m => m[1]);
-    expect(new Set(paths).size).toBe(59);
+    expect(new Set(paths).size).toBe(64);
     for (const slug of phase8bPublic) expect(paths.includes('/us/tools/facility/' + slug)).toBe(true);
     for (const held of allowlist.filter(r => r.status === 'BLOCKED_TECHNICAL')) expect(paths).not.toContain(held.path);
   }

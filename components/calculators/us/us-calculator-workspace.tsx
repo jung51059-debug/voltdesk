@@ -13,6 +13,13 @@ import { usCalculatorPageUrl, usFavoriteToolId } from "@/lib/us/favorite-id";
 import { formSchemas, type FieldDef } from "@/lib/calculations/schemas";
 import { engines } from "@/lib/calculations/engines";
 import { convertSchemaValue, validateUsSchemaValues } from '@/lib/us/schema-values';
+import { runUsThd, validateUsThdInputs } from '@/lib/us/us-thd';
+import { runUsLux, validateUsLuxInputs } from '@/lib/us/us-lux';
+import { runUsSoilResistivity, validateUsSoilResistivityInputs } from '@/lib/us/us-soil-resistivity';
+import { applyUs3cSchema } from '@/lib/us/us-schema-3c';
+import { UsSeo3bSections } from '@/components/seo/us-seo-3b-sections';
+import { usSeo3bContent } from '@/lib/us/seo-keyword-3b-content';
+import { UsSeo3cSections } from '@/components/seo/us-seo-3c-sections';
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { REGION_US } from "@/lib/region/config";
 import type { FormulaDefinition } from "@/lib/types";
@@ -125,7 +132,7 @@ function renderField(
 
 export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentation; formula: FormulaDefinition }) {
   const rawSchema = formSchemas[tool.slug];
-  const schema = rawSchema ? localizeFormSchema(tool.slug, rawSchema) : undefined;
+  const schema = rawSchema ? applyUs3cSchema(tool.slug, localizeFormSchema(tool.slug, rawSchema)) : undefined;
   const { prefs } = usePreferences();
   const content = getUsCalculatorContent(tool.slug);
   const [values, setValues] = useState<Record<string, string>>(() => {
@@ -164,9 +171,26 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
   function calculate() {
     const engine = engines[tool.slug];
     if (!engine) return;
-    const errors=schema?validateUsSchemaValues(schema,values):{};
+    const errors =
+      tool.slug === 'thd'
+        ? validateUsThdInputs(values)
+        : tool.slug === 'lux'
+          ? validateUsLuxInputs(values)
+          : tool.slug === 'soil-resistivity'
+            ? validateUsSoilResistivityInputs(values)
+            : schema
+              ? validateUsSchemaValues(schema, values)
+              : {};
     if(Object.keys(errors).length){setOutcome({ok:false,fieldErrors:errors,formError:'Check the highlighted inputs.'});return;}
-    const next = localizeOutcome(engine(values, prefs.precision));
+    const raw =
+      tool.slug === 'thd'
+        ? runUsThd(values, prefs.precision)
+        : tool.slug === 'lux'
+          ? runUsLux(values, prefs.precision)
+          : tool.slug === 'soil-resistivity'
+            ? runUsSoilResistivity(values, prefs.precision)
+            : engine(values, prefs.precision);
+    const next = localizeOutcome(raw);
     if (next?.ok) {
       const stripped = { ...next, reviewStatus: undefined };
       setOutcome(stripped);
@@ -321,6 +345,13 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
           )}
         </div>
       </form>
+
+      {usSeo3bContent[tool.slug] ? <div className="mt-8 space-y-6 border-t border-border pt-6"><UsSeo3bSections slug={tool.slug} /></div> : null}
+      {tool.slug === 'lux' || tool.slug === 'soil-resistivity' ? (
+        <div className="mt-8 space-y-6 border-t border-border pt-6">
+          <UsSeo3cSections slug={tool.slug} />
+        </div>
+      ) : null}
 
       {content ? <UsGuidePanel content={content} formula={formula} /> : null}
 
