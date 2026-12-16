@@ -1,0 +1,895 @@
+{
+  "base": "https://ampory.vercel.app",
+  "rows": [
+    {
+      "slug": "phase-unbalance",
+      "width": 390,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_25fiv5ubscivb_-vr",
+          "value": "480",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-vs",
+          "value": "483",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-vt",
+          "value": "477",
+          "type": "text"
+        }
+      ],
+      "selects": [],
+      "results": [
+        "KEY RESULT\n\n0.625\n%\n\nMaximum deviation from average\n\nAverage line voltage\n480\nV\nMaximum voltage deviation\n3\nV\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nNot negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [],
+      "overflow": false,
+      "links": [
+        "/us/tools/facility",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/transformer-load",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/transformer-load",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": false,
+        "required": true
+      },
+      "invalidFields": 0,
+      "errorText": "Skip to content\nUnited States\nKR\nHome / Facility / Voltage Unbalance Calculator\nVoltage Unbalance Calculator — Three-Phase RMS Line Voltages\n\nCalculate voltage unbalance percentage from three simultaneous RMS line-to-line measurements using the arithmetic mean deviation method (screening only).\n\nVoltage AB, RMS line-to-line (V)\nVoltage BC, RMS line-to-line (V)\nVoltage CA, RMS line-to-line (V)\nCalculate\nReset\nWhat is voltage unbalance?\n\nVoltage unbalance describes how far the three line-to-line RMS voltages deviate from their arithmetic average. This calculator uses the average-deviation percentage: 100 × (maximum absolute deviation from the mean) ÷ (mean line voltage). It is a scalar screening metric from three magnitude readings taken at the same time and under the same measurement conditions.\n\nCalculation formula\n\nVavg = (VAB + VBC + VCA) ÷ 3. Unbalance % = 100 × max(|VAB − Vavg|, |VBC − Vavg|, |VCA − Vavg|) ÷ Vavg. Permuting the three inputs does not change the result. Scaling all three voltages by the same positive factor scales Vavg and the deviations equally, so the percentage is unchanged.\n\nWorked example\n\nBalanced 480 V lines: 480, 480, 480 → 0%. Slight imbalance: 480, 483, 477 → Vavg = 480 V, max deviation = 3 V → 0.625%. Larger spread: 460, 470, 480 → Vavg ≈ 470 V, max deviation = 10 V → about 2.12766%.\n\nLine-to-line voltage measurements\n\nEnter three RMS line-to-line voltages (AB, BC, CA) from the same observation. Line-to-neutral readings, phase angles, and sequence components are not used in this mode.\n\nVoltage vs current unbalance\n\nThis page focuses on voltage magnitude unbalance from three line-line RMS values. Current unbalance on individual phases is a different quantity and is not inferred here. Negative-sequence voltage factor (VUF) requires phasor data and is not calculated in the avg-dev method.\n\nCalculation limitations\n\nThe tool does not apply NEMA, IEC, or utility acceptance limits, does not predict motor heating or torque pulsation, and does not certify safe operation. When results are abnormal or equipment is sensitive to unbalance, use qualified metering, a phasor study, and manufacturer guidance.\n\nRelated public calculators\nThree-phase current (balanced)\nTransformer load ratio\nElectricity cost estimator\nPower factor triangle\nOverview\n\nCalculate voltage unbalance percentage from three simultaneous RMS line-to-line measurements using the arithmetic mean deviation method (screening only).\n\nHow to Use\nConfirm the equipment and measurement conditions described below.\nEnter voltage ab, rms line-to-line, voltage bc, rms line-to-line, voltage ca, rms line-to-line.\nSelect the displayed units where available. Changing a unit converts the current entry.\nCalculate, then compare the units and limitations with your equipment data.\nInput Units and Variable Definitions\nVoltage AB, RMS line-to-line\nV\nVoltage BC, RMS line-to-line\nV\nVoltage CA, RMS line-to-line\nV\nFormula\n\nVavg=(VAB+VBC+VCA)/3; unbalance%=100×max|VLL−Vavg|/Vavg\n\nWorked Example\n\nVoltage AB, RMS line-to-line: 480 V; Voltage BC, RMS line-to-line: 483 V; Voltage CA, RMS line-to-line: 477 V. Expected Maximum deviation from average: 0.625 %. Results round only for display.\n\nUnderstanding the Results\nMaximum deviation from average is displayed in %.\nAverage line voltage is displayed in V.\nMaximum voltage deviation is displayed in V.\nPractical Applications\n\nScreen three line-line RMS readings from one observation before a phasor or equipment study.\n\nCommon Mistakes\n\nCheck the basis of voltage ab, rms line-to-line and voltage bc, rms line-to-line before substituting data from another operating condition. Not negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope.\n\nLimitations\n\nNot negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope. No NEC compliance, automatic protective-device selection or safety certification is provided.\n\nFAQ\nIs this the same as negative-sequence VUF?\nDoes a low percentage guarantee motor safety?\nWhat if my meter shows current unbalance instead?\nRelated Calculators\nThree-phase current (balanced)\nTransformer load ratio\nElectricity cost estimator\nPower factor triangle\nReferences\n\nTechnical reference — formula and scope reviewed\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "thd",
+      "width": 390,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-fundamental",
+          "value": "100",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "_R_1lfiv5ubscivb_-kind",
+          "value": "voltage",
+          "options": [
+            {
+              "value": "voltage",
+              "label": "Voltage THD"
+            },
+            {
+              "value": "current",
+              "label": "Current THD"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n5\n%\n\nTotal harmonic distortion\n\nNotice\n5\nV\nNotice\n100\nV\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/power-quality",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor-correction"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nUnited States\nKR\nHome\nElectrical\nPower quality\nTHD Calculator — RMS Harmonic Components\n\nPower quality\n\nTHD Calculator — RMS Harmonic Components\n\nCompute a root-sum-square harmonic distortion percentage from the entered fundamental RMS magnitude and the higher-harmonic RMS magnitudes.\n\nQuantity type\nVoltage THD\nCurrent THD\nNotice *\n\nEnter the fundamental RMS magnitude.\n\nNotice *\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nWhat is total harmonic distortion?\n\nFor the RMS magnitudes you enter, THD here means 100 × √(Σ Hn²) ÷ H₁, where H₁ is the fundamental RMS and Hn are higher-harmonic RMS magnitudes you supply. Harmonic order labels are not inferred; only the numeric RMS values you type are used.\n\nRMS harmonic calculation\n\nHarmonics are combined as the root-sum-square of their RMS magnitudes, then divided by the fundamental RMS and multiplied by 100 for a percentage. Reordering the harmonic list does not change the result. Voltage THD and current THD use the same formula; choose the quantity that matches your data.\n\nFundamental component\n\nThe fundamental must be a finite RMS value greater than zero. It represents H₁ in the denominator. Triplen, even, and odd harmonics are treated only as the magnitudes you enter—no automatic spectrum is assumed.\n\nWorked example\n\nFundamental 100, harmonics 0 → 0%. Fundamental 100, harmonic 10 → 10%. Fundamental 100, harmonics 3 and 4 → √(9+16)=5 → 5%. Fundamental 100, harmonics 10 and 10 → √(200)≈14.14214 → about 14.14214%.\n\nVoltage and current THD\n\nSelect voltage or current to label the result. The mathematics is identical; units follow your selection (V or A). Do not mix voltage harmonics with a current fundamental or vice versa.\n\nTHD vs TDD\n\nTHD is relative to the fundamental at the measurement point. Total demand distortion (TDD) relates harmonics to a demand current at a point of common coupling and is not calculated here.\n\nMeasurement and calculation limitations\n\nThis is an arithmetic calculator for supplied RMS numbers—not an FFT analyzer, not a power-quality recorder, and not an IEEE 519 compliance engine. Meter window, bandwidth, and harmonic orders must match the values you enter. Values above about 1e12 RMS are rejected to keep results numerically stable.\n\nRelated public calculators\nPower factor and triangle\nThree-phase current\nFacility electricity cost\nCalculator overview\n\nCompute a root-sum-square harmonic distortion percentage from the entered fundamental RMS magnitude and the higher-harmonic RMS magnitudes.\n\nHow to use\nChoose voltage or current and enter its positive fundamental RMS magnitude.\nEnter higher-harmonic RMS magnitudes separated by commas or spaces, excluding the fundamental.\nRead harmonic RSS and THD relative to the fundamental.\nFormula\n\nTHD = √(ΣHn²) / H1 × 100\n\nH1 (V or A) — See the Formula section and worked example for calculation steps.\nHn (same) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: thd\n\nInputs: kind = current, fundamental = 100, harmonics = 3,4. THD = √(3²+4²)/100 × 100. Expected thd = 5 %. Display precision may round this value.\n\nExpect key result thd to contain 5 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nThe tool calculates only the entered components. It does not identify harmonic orders, dominant order, TDD, a measurement window or an IEEE 519 acceptance limit.\n\nPractical applications\n\nChecking analyzer exports, what-if distortion scenarios, classroom worked examples.\n\nCommon mistakes\n\nMixing peak and RMS, entering fundamental twice, expecting automatic IEEE limits, or confusing THD with TDD.\n\nLimitations\n\nNo FFT, no harmonic order detection, no filter design, no pass/fail against IEEE 519 without a separate study. Extremely large RMS entries are rejected for numerical stability.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nDOE Fundamentals Handbook, Electrical Science Volume 3(verified)\n\nRMS P/Q/S relationships and balanced line-voltage/current power relations. Balanced sinusoidal fundamentals; efficiency conversion and user margins are explicit algebraic assumptions, not equipment selection standards.\n\nUniversity Physics Volume 2, 15.3 RLC Series Circuits with AC(verified)\n\nSeries RLC impedance magnitude and phase relationships. Lumped linear sinusoidal circuit; cable material constants and empirical detuning practice are separate claims.\n\nFAQ\nDoes this apply IEEE 519 limits?\nNo. IEEE 519 limits depend on system voltage, PCC definition, and study scope. This tool does not fetch or compare regulatory limits.\nTHD above 100%—is that an error?\nNot automatically. Mathematically, harmonics can exceed the fundamental RMS you entered. Very large entries are blocked for numerical stability, not as a physics judgment.\nWhy might my meter disagree?\nMeters may exclude certain orders, use different windows, or report TDD. Enter only the RMS components that match your instrument export.\nRelated calculators\nPower factor correction\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "generator-load-test",
+      "width": 390,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_25fiv5ubscivb_-ratedKva",
+          "value": "625",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-ratedKw",
+          "value": "500",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-voltage",
+          "value": "480",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-current",
+          "value": "420",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-pf",
+          "value": "0.8",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-hours",
+          "value": "1",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "kW",
+          "options": [
+            {
+              "value": "hp",
+              "label": "hp"
+            },
+            {
+              "value": "kW",
+              "label": "kW"
+            },
+            {
+              "value": "W",
+              "label": "W"
+            },
+            {
+              "value": "MW",
+              "label": "MW"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n349.1814\nkVA\n\nMeasured apparent power estimate\n\nApparent loading relative to nameplate\n55.869\n%\nMeasured real power estimate\n279.3452\nkW\nReal-power loading relative to rated kW\n55.869\n%\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "625",
+            "500",
+            "480",
+            "420",
+            "0.8",
+            "1"
+          ],
+          "after": [
+            "625",
+            "500",
+            "480",
+            "420",
+            "0.8",
+            "1"
+          ],
+          "converted": [
+            "KEY RESULT\n\n349.1814\nkVA\n\nMeasured apparent power estimate\n\nApparent loading relative to nameplate\n55.869\n%\nMeasured real power estimate\n279.3452\nkW\nReal-power loading relative to rated kW\n55.869\n%\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/facility",
+        "/us/tools/facility/generator-load",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/facility/generator-fuel",
+        "/us/tools/facility/generator-load",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/facility/generator-fuel"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": false,
+        "required": true
+      },
+      "invalidFields": 0,
+      "errorText": "Skip to content\nUnited States\nKR\nHome / Facility / Generator Load Percentage Calculator\nGenerator Load Percentage Calculator — Balanced Three-Phase Measurements\n\nCompute balanced three-phase kVA and kW from RMS line-to-line voltage, line current and power factor, then compare to the nameplate ratings you enter. Not generator sizing.\n\nApplicable apparent-power nameplate rating (kVA)\nApplicable real-power rating (kW)\nhp\nkW\nW\nMW\nMeasured line-to-line RMS voltage (V)\nMeasured balanced line current (A)\nMeasured power factor (fraction)\nTest duration (h)\nCalculate\nReset\nWhat this calculator does\n\nIt summarizes balanced three-phase apparent power (kVA) and, when you enter power factor, real power (kW) from measured line-to-line voltage and line current. Load percentage compares measured kVA to rated kVA (and kW to rated kW when provided)—never kW against kVA.\n\nCalculation formulas\n\nS (kVA) = √3 × VLL × Iline ÷ 1000. P (kW) = S × PF when PF is supplied. Apparent load % = 100 × S ÷ Srated,kVA. Real-power load % = 100 × P ÷ Prated,kW only when both use kW.\n\nWorked examples\n\nPhase 3-A reference: 480 V, 420 A, PF 0.8, 625 kVA nameplate → ≈349.18 kVA, ≈55.87% apparent load, ≈279.35 kW. Second check: 480 V, 100 A, PF 0.8 → ≈83.138 kVA and ≈66.511 kW; vs a 100 kVA nameplate that is ≈83.14% apparent load.\n\nBalanced three-phase assumption\n\nThe model assumes one line current and line-to-line voltage represent a balanced load. Unbalanced currents, neutral current and per-phase power are not reconstructed.\n\nWhat this is not\n\nNot NFPA 110 compliance, not load-bank test acceptance, not commissioning sign-off, not emergency power certification, and not engine thermal or transient evaluation. Over-100% load is a numeric comparison—not permission to operate beyond nameplate.\n\nRelated public calculators\nGenerator loading (rated vs measured kW)\nThree-phase current\nPower factor\nGenerator fuel consumption\nOverview\n\nCompute balanced three-phase kVA and kW from RMS line-to-line voltage, line current and power factor, then compare to the nameplate ratings you enter. Not generator sizing.\n\nHow to Use\nConfirm the equipment and measurement conditions described below.\nEnter applicable apparent-power nameplate rating, applicable real-power rating, measured line-to-line rms voltage, measured balanced line current, measured power factor, test duration.\nSelect the displayed units where available. Changing a unit converts the current entry.\nCalculate, then compare the units and limitations with your equipment data.\nInput Units and Variable Definitions\nApplicable apparent-power nameplate rating\nkVA\nApplicable real-power rating\nhp / kW / W / MW — hp denotes mechanical horsepower; efficiency is applied only where specified.\nMeasured line-to-line RMS voltage\nV\nMeasured balanced line current\nA\nMeasured power factor\nfraction\nTest duration\nh\nFormula\n\nS=√3 VLL Iline/1000; P=S×PF; kVA load%=100×S/Srated; kW load%=100×P/Prated (same units only)\n\nWorked Example\n\nApplicable apparent-power nameplate rating: 625 kVA; Applicable real-power rating: 500 kW; Measured line-to-line RMS voltage: 480 V; Measured balanced line current: 420 A; Measured power factor: 0.8 fraction; Test duration: 1 h. Expected Measured apparent power estimate: 349.1814 kVA. Results round only for display.\n\nUnderstanding the Results\nMeasured apparent power estimate is displayed in kVA.\nApparent loading relative to nameplate is displayed in %.\nMeasured real power estimate is displayed in kW.\nReal-power loading relative to rated kW is displayed in %.\nPractical Applications\n\nDocument measured electrical loading during a supervised test before a detailed manufacturer review.\n\nCommon Mistakes\n\nCheck the basis of applicable apparent-power nameplate rating and applicable real-power rating before substituting data from another operating condition. Arithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.\n\nLimitations\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded. No NEC compliance, automatic protective-device selection or safety certification is provided.\n\nFAQ\nIs this the same as generator sizing?\nCan load percentage exceed 100%?\nDoes zero amperes mean the test passed?\nRelated Calculators\nGenerator loading (rated vs measured kW)\nThree-phase current\nPower factor\nGenerator fuel consumption\nReferences\n\nTechnical reference — formula and scope reviewed\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "lux",
+      "width": 390,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-length",
+          "value": "10",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-width",
+          "value": "10",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-lux",
+          "value": "144",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-lumens",
+          "value": "3000",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-uf",
+          "value": "0.6",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-mf",
+          "value": "0.8",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n10\nqty\n\nSample count\n\nArea\n100\nm²\nNotice\n30,000\nlm\nNotice\n144\nlx\nEstimated average illuminance\n13.38\nfc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "after": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "converted": [
+            "KEY RESULT\n\n10\nqty\n\nSample count\n\nArea\n100\nm²\nNotice\n30,000\nlm\nNotice\n144\nlx\nEstimated average illuminance\n13.38\nfc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        },
+        {
+          "id": "",
+          "before": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "after": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "converted": [
+            "KEY RESULT\n\n10\nqty\n\nSample count\n\nArea\n100\nm²\nNotice\n30,000\nlm\nNotice\n144\nlx\nEstimated average illuminance\n13.38\nfc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/lighting",
+        "/us/tools/electrical/lighting-density",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/lighting-density"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nUnited States\nKR\nHome\nElectrical\nLighting\nLumen method lux\n\nLighting\n\nLumen method lux\n\nEstimate a rounded-up fixture count with the lumen method using room length, room width, target lux, fixture lumens, utilization factor and maintenance factor.\n\nLength *\nm\nft\n\nRoom length must be a finite number greater than zero.\n\nWidth *\nm\nft\nNotice *\nNotice *\nNotice\nNotice\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nAverage illuminance (lumen method)\n\nGiven target illuminance E (lux), floor area A (m²), lumens per luminaire Φ, utilization UF and maintenance MF, required fixtures N = ceil(E × A ÷ (Φ × UF × MF)). Installed average illuminance Eest = N × Φ × UF × MF ÷ A.\n\nWorked example\n\n10 luminaires × 3,000 lm, UF 0.6, MF 0.8, area 100 m² → E ≈ 144 lux (about 13.38 fc). The default US example uses a 10 m × 10 m room with target 144 lux to match this scenario.\n\nUS units\n\nRoom length and width accept meters or feet (converted internally). Target illuminance is entered in lux; the result panel includes an approximate foot-candle equivalent. There is no separate fc input field.\n\nTechnical limits\n\nNot point-by-point photometrics, glare analysis, emergency lighting compliance or uniformity assessment. IES or OSHA space-by-space limits are not auto-judged.\n\nRelated public calculators\nLighting power density\nElectricity cost estimator\nPower factor\nCalculator overview\n\nEstimate a rounded-up fixture count with the lumen method using room length, room width, target lux, fixture lumens, utilization factor and maintenance factor.\n\nHow to use\nEnter room length and width in meters or feet.\nEnter target illuminance in lux and fixture luminous flux in lumens.\nSupply justified utilization and maintenance factors.\nRead the rounded-up fixture count, average illuminance in lux, and an approximate foot-candle equivalent.\nFormula\n\nN = (E A) / (Φ UF MF)\n\nE (lx) — See the Formula section and worked example for calculation steps.\nUF (—) — See the Formula section and worked example for calculation steps.\nMF (—) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: lux\n\nInputs: length = 10, width = 5, lux = 500, lumens = 5000, uf = 0.6, mf = 0.8. N = ceil(E A/(Φ UF MF)). Expected n = 11 fixtures. Display precision may round this value.\n\nExpect key result n to contain 11 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nThe lumen method estimates an average over the room area, not point-by-point illuminance, glare or uniformity. Length and width accept m or ft; target illuminance is entered in lux only. Foot-candles appear as a converted result—not a separate input field.\n\nPractical applications\n\nQuick checks before photometric software or manufacturer layouts.\n\nCommon mistakes\n\nTreating average lux as minimum lux on a task plane; skipping UF/MF justification.\n\nLimitations\n\nUtilization and maintenance factors need project and manufacturer justification. No photometric layout, IES file, uniformity or workplace illumination acceptance is calculated.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nFAQ\nFoot-candles vs lux?\nTarget illuminance is entered in lux. Results include an approximate foot-candle (fc) equivalent where shown (1 fc ≈ 10.764 lux). Room dimensions can be entered in m or ft.\nUniformity?\nAverage lux only; min/max needs grid calculations.\nEmergency lighting?\nLife-safety levels need project specs beyond this tool.\nRelated calculators\nLighting power density\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "soil-resistivity",
+      "width": 390,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-spacing",
+          "value": "5",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-resistance",
+          "value": "10",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n314.16\nΩ·m\n\nNotice\n\nApparent soil resistivity\n1,030.71\nΩ·ft\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "5",
+            "10"
+          ],
+          "after": [
+            "5",
+            "10"
+          ],
+          "converted": [
+            "KEY RESULT\n\n314.16\nΩ·m\n\nNotice\n\nApparent soil resistivity\n1,030.71\nΩ·ft\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/grounding"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nUnited States\nKR\nHome\nElectrical\nGrounding\nSoil resistivity\n\nGrounding\n\nSoil resistivity\n\nConvert a Wenner four-electrode resistance reading and equal electrode spacing into apparent soil resistivity (ρ = 2πaR) for shallow, uniform-soil screening.\n\nNotice *\nm\nft\n\nElectrode spacing must be a finite number greater than zero.\n\nNotice *\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nWenner model\n\nFor equal electrode spacing a and measured resistance R, apparent resistivity ρ = 2π a R with a in meters and R in ohms, giving Ω·m. This matches the shallow, uniform-soil form in the shared engine.\n\nWorked example\n\na = 5 m, R = 10 Ω → ρ ≈ 314.16 Ω·m (≈1,030.7 Ω·ft). Entering equivalent spacing in feet after conversion yields the same resistivity.\n\nUS units\n\nElectrode spacing accepts meters or feet. Results show Ω·m primary with an Ω·ft equivalent (1 Ω·m ≈ 3.28084 Ω·ft).\n\nLimits and safety scope\n\nNot ground rod resistance, touch/step voltage, grid design approval or IEEE 81 field procedure. Layered soils, depth corrections and electrode embedment are not modeled. UNVERIFIED: full IEEE Std 81-2012/2024 clause review beyond the elementary formula.\n\nCalculator overview\n\nConvert a Wenner four-electrode resistance reading and equal electrode spacing into apparent soil resistivity (ρ = 2πaR) for shallow, uniform-soil screening.\n\nHow to use\nEnter equal Wenner electrode spacing in meters and measured resistance in ohms.\nRead apparent resistivity ρa = 2πaR.\nDocument electrode geometry, shallow-depth assumption, soil conditions and the measurement method before further study.\nFormula\n\nρ = 2 π a R\n\na (m) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: soil resistivity\n\nInputs: spacing = 10, resistance = 8. ρa = 2π a R; shallow Wenner electrodes; homogeneous approximation. Expected rho = 502.654825 Ω·m. Display precision may round this value.\n\nExpect key result rho to contain 502.654825 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nApparent resistivity depends on depth of influence and soil layering—not a single bulk property of a deep site.\n\nPractical applications\n\nOrder-of-magnitude checks before detailed grounding studies and field programs.\n\nCommon mistakes\n\nConfusing this with ground rod resistance, touch/step voltage or grid design approval; mixing spacing units.\n\nLimitations\n\nThe simple shallow-electrode Wenner expression omits finite-depth and layered-soil corrections. It is not an electrode design, touch/step-voltage or safety acceptance calculation.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nFAQ\nRocky soil?\nShort probe spacing may miss deep layers—use multiple separations.\nFreeze thaw?\nRetest when soil moisture changes significantly.\nGround rod length?\nUse grounding-rod tool when available for electrode estimates.\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "phase-unbalance",
+      "width": 1440,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_25fiv5ubscivb_-vr",
+          "value": "480",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-vs",
+          "value": "483",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-vt",
+          "value": "477",
+          "type": "text"
+        }
+      ],
+      "selects": [],
+      "results": [
+        "KEY RESULT\n\n0.625%\n\nMaximum deviation from average\n\nAverage line voltage\n480V\nMaximum voltage deviation\n3V\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nNot negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [],
+      "overflow": false,
+      "links": [
+        "/us/tools/facility",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/transformer-load",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/transformer-load",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": false,
+        "required": true
+      },
+      "invalidFields": 0,
+      "errorText": "Skip to content\nAMPORY\nUnited States\nHome\nCalculators\nWorkspaces\nGuides\nSearch\nFavorites\nSettings\nSouth Korea (Korean)\nHome / Facility / Voltage Unbalance Calculator\nVoltage Unbalance Calculator — Three-Phase RMS Line Voltages\n\nCalculate voltage unbalance percentage from three simultaneous RMS line-to-line measurements using the arithmetic mean deviation method (screening only).\n\nVoltage AB, RMS line-to-line (V)\nVoltage BC, RMS line-to-line (V)\nVoltage CA, RMS line-to-line (V)\nCalculate\nReset\nWhat is voltage unbalance?\n\nVoltage unbalance describes how far the three line-to-line RMS voltages deviate from their arithmetic average. This calculator uses the average-deviation percentage: 100 × (maximum absolute deviation from the mean) ÷ (mean line voltage). It is a scalar screening metric from three magnitude readings taken at the same time and under the same measurement conditions.\n\nCalculation formula\n\nVavg = (VAB + VBC + VCA) ÷ 3. Unbalance % = 100 × max(|VAB − Vavg|, |VBC − Vavg|, |VCA − Vavg|) ÷ Vavg. Permuting the three inputs does not change the result. Scaling all three voltages by the same positive factor scales Vavg and the deviations equally, so the percentage is unchanged.\n\nWorked example\n\nBalanced 480 V lines: 480, 480, 480 → 0%. Slight imbalance: 480, 483, 477 → Vavg = 480 V, max deviation = 3 V → 0.625%. Larger spread: 460, 470, 480 → Vavg ≈ 470 V, max deviation = 10 V → about 2.12766%.\n\nLine-to-line voltage measurements\n\nEnter three RMS line-to-line voltages (AB, BC, CA) from the same observation. Line-to-neutral readings, phase angles, and sequence components are not used in this mode.\n\nVoltage vs current unbalance\n\nThis page focuses on voltage magnitude unbalance from three line-line RMS values. Current unbalance on individual phases is a different quantity and is not inferred here. Negative-sequence voltage factor (VUF) requires phasor data and is not calculated in the avg-dev method.\n\nCalculation limitations\n\nThe tool does not apply NEMA, IEC, or utility acceptance limits, does not predict motor heating or torque pulsation, and does not certify safe operation. When results are abnormal or equipment is sensitive to unbalance, use qualified metering, a phasor study, and manufacturer guidance.\n\nRelated public calculators\nThree-phase current (balanced)\nTransformer load ratio\nElectricity cost estimator\nPower factor triangle\nOverview\n\nCalculate voltage unbalance percentage from three simultaneous RMS line-to-line measurements using the arithmetic mean deviation method (screening only).\n\nHow to Use\nConfirm the equipment and measurement conditions described below.\nEnter voltage ab, rms line-to-line, voltage bc, rms line-to-line, voltage ca, rms line-to-line.\nSelect the displayed units where available. Changing a unit converts the current entry.\nCalculate, then compare the units and limitations with your equipment data.\nInput Units and Variable Definitions\nVoltage AB, RMS line-to-line\nV\nVoltage BC, RMS line-to-line\nV\nVoltage CA, RMS line-to-line\nV\nFormula\n\nVavg=(VAB+VBC+VCA)/3; unbalance%=100×max|VLL−Vavg|/Vavg\n\nWorked Example\n\nVoltage AB, RMS line-to-line: 480 V; Voltage BC, RMS line-to-line: 483 V; Voltage CA, RMS line-to-line: 477 V. Expected Maximum deviation from average: 0.625 %. Results round only for display.\n\nUnderstanding the Results\nMaximum deviation from average is displayed in %.\nAverage line voltage is displayed in V.\nMaximum voltage deviation is displayed in V.\nPractical Applications\n\nScreen three line-line RMS readings from one observation before a phasor or equipment study.\n\nCommon Mistakes\n\nCheck the basis of voltage ab, rms line-to-line and voltage bc, rms line-to-line before substituting data from another operating condition. Not negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope.\n\nLimitations\n\nNot negative-sequence VUF, not current unbalance, and not a NEMA/IEC/utility pass-fail test. Phase angles and line-neutral readings are out of scope. No NEC compliance, automatic protective-device selection or safety certification is provided.\n\nFAQ\nIs this the same as negative-sequence VUF?\nDoes a low percentage guarantee motor safety?\nWhat if my meter shows current unbalance instead?\nRelated Calculators\nThree-phase current (balanced)\nTransformer load ratio\nElectricity cost estimator\nPower factor triangle\nReferences\n\nTechnical reference — formula and scope reviewed\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "thd",
+      "width": 1440,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-fundamental",
+          "value": "100",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "_R_1lfiv5ubscivb_-kind",
+          "value": "voltage",
+          "options": [
+            {
+              "value": "voltage",
+              "label": "Voltage THD"
+            },
+            {
+              "value": "current",
+              "label": "Current THD"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n5%\n\nTotal harmonic distortion\n\nNotice\n5V\nNotice\n100V\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/power-quality",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor-correction"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nAMPORY\nUnited States\nHome\nCalculators\nWorkspaces\nGuides\nSearch\nFavorites\nSettings\nSouth Korea (Korean)\nHome\nElectrical\nPower quality\nTHD Calculator — RMS Harmonic Components\n\nPower quality\n\nTHD Calculator — RMS Harmonic Components\n\nCompute a root-sum-square harmonic distortion percentage from the entered fundamental RMS magnitude and the higher-harmonic RMS magnitudes.\n\nQuantity type\nVoltage THD\nCurrent THD\nNotice *\n\nEnter the fundamental RMS magnitude.\n\nNotice *\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nWhat is total harmonic distortion?\n\nFor the RMS magnitudes you enter, THD here means 100 × √(Σ Hn²) ÷ H₁, where H₁ is the fundamental RMS and Hn are higher-harmonic RMS magnitudes you supply. Harmonic order labels are not inferred; only the numeric RMS values you type are used.\n\nRMS harmonic calculation\n\nHarmonics are combined as the root-sum-square of their RMS magnitudes, then divided by the fundamental RMS and multiplied by 100 for a percentage. Reordering the harmonic list does not change the result. Voltage THD and current THD use the same formula; choose the quantity that matches your data.\n\nFundamental component\n\nThe fundamental must be a finite RMS value greater than zero. It represents H₁ in the denominator. Triplen, even, and odd harmonics are treated only as the magnitudes you enter—no automatic spectrum is assumed.\n\nWorked example\n\nFundamental 100, harmonics 0 → 0%. Fundamental 100, harmonic 10 → 10%. Fundamental 100, harmonics 3 and 4 → √(9+16)=5 → 5%. Fundamental 100, harmonics 10 and 10 → √(200)≈14.14214 → about 14.14214%.\n\nVoltage and current THD\n\nSelect voltage or current to label the result. The mathematics is identical; units follow your selection (V or A). Do not mix voltage harmonics with a current fundamental or vice versa.\n\nTHD vs TDD\n\nTHD is relative to the fundamental at the measurement point. Total demand distortion (TDD) relates harmonics to a demand current at a point of common coupling and is not calculated here.\n\nMeasurement and calculation limitations\n\nThis is an arithmetic calculator for supplied RMS numbers—not an FFT analyzer, not a power-quality recorder, and not an IEEE 519 compliance engine. Meter window, bandwidth, and harmonic orders must match the values you enter. Values above about 1e12 RMS are rejected to keep results numerically stable.\n\nRelated public calculators\nPower factor and triangle\nThree-phase current\nFacility electricity cost\nCalculator overview\n\nCompute a root-sum-square harmonic distortion percentage from the entered fundamental RMS magnitude and the higher-harmonic RMS magnitudes.\n\nHow to use\nChoose voltage or current and enter its positive fundamental RMS magnitude.\nEnter higher-harmonic RMS magnitudes separated by commas or spaces, excluding the fundamental.\nRead harmonic RSS and THD relative to the fundamental.\nFormula\n\nTHD = √(ΣHn²) / H1 × 100\n\nH1 (V or A) — See the Formula section and worked example for calculation steps.\nHn (same) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: thd\n\nInputs: kind = current, fundamental = 100, harmonics = 3,4. THD = √(3²+4²)/100 × 100. Expected thd = 5 %. Display precision may round this value.\n\nExpect key result thd to contain 5 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nThe tool calculates only the entered components. It does not identify harmonic orders, dominant order, TDD, a measurement window or an IEEE 519 acceptance limit.\n\nPractical applications\n\nChecking analyzer exports, what-if distortion scenarios, classroom worked examples.\n\nCommon mistakes\n\nMixing peak and RMS, entering fundamental twice, expecting automatic IEEE limits, or confusing THD with TDD.\n\nLimitations\n\nNo FFT, no harmonic order detection, no filter design, no pass/fail against IEEE 519 without a separate study. Extremely large RMS entries are rejected for numerical stability.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nDOE Fundamentals Handbook, Electrical Science Volume 3(verified)\n\nRMS P/Q/S relationships and balanced line-voltage/current power relations. Balanced sinusoidal fundamentals; efficiency conversion and user margins are explicit algebraic assumptions, not equipment selection standards.\n\nUniversity Physics Volume 2, 15.3 RLC Series Circuits with AC(verified)\n\nSeries RLC impedance magnitude and phase relationships. Lumped linear sinusoidal circuit; cable material constants and empirical detuning practice are separate claims.\n\nFAQ\nDoes this apply IEEE 519 limits?\nNo. IEEE 519 limits depend on system voltage, PCC definition, and study scope. This tool does not fetch or compare regulatory limits.\nTHD above 100%—is that an error?\nNot automatically. Mathematically, harmonics can exceed the fundamental RMS you entered. Very large entries are blocked for numerical stability, not as a physics judgment.\nWhy might my meter disagree?\nMeters may exclude certain orders, use different windows, or report TDD. Enter only the RMS components that match your instrument export.\nRelated calculators\nPower factor correction\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "generator-load-test",
+      "width": 1440,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_25fiv5ubscivb_-ratedKva",
+          "value": "625",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-ratedKw",
+          "value": "500",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-voltage",
+          "value": "480",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-current",
+          "value": "420",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-pf",
+          "value": "0.8",
+          "type": "text"
+        },
+        {
+          "id": "_R_25fiv5ubscivb_-hours",
+          "value": "1",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "kW",
+          "options": [
+            {
+              "value": "hp",
+              "label": "hp"
+            },
+            {
+              "value": "kW",
+              "label": "kW"
+            },
+            {
+              "value": "W",
+              "label": "W"
+            },
+            {
+              "value": "MW",
+              "label": "MW"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n349.1814kVA\n\nMeasured apparent power estimate\n\nApparent loading relative to nameplate\n55.869%\nMeasured real power estimate\n279.3452kW\nReal-power loading relative to rated kW\n55.869%\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "625",
+            "500",
+            "480",
+            "420",
+            "0.8",
+            "1"
+          ],
+          "after": [
+            "625",
+            "500",
+            "480",
+            "420",
+            "0.8",
+            "1"
+          ],
+          "converted": [
+            "KEY RESULT\n\n349.1814kVA\n\nMeasured apparent power estimate\n\nApparent loading relative to nameplate\n55.869%\nMeasured real power estimate\n279.3452kW\nReal-power loading relative to rated kW\n55.869%\nCopy results\nInputs and your criteria\nFormula and references\n\nWarning Model limits and manufacturer review\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/facility",
+        "/us/tools/facility/generator-load",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/facility/generator-fuel",
+        "/us/tools/facility/generator-load",
+        "/us/tools/electrical/three-phase-current",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/facility/generator-fuel"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": false,
+        "required": true
+      },
+      "invalidFields": 0,
+      "errorText": "Skip to content\nAMPORY\nUnited States\nHome\nCalculators\nWorkspaces\nGuides\nSearch\nFavorites\nSettings\nSouth Korea (Korean)\nHome / Facility / Generator Load Percentage Calculator\nGenerator Load Percentage Calculator — Balanced Three-Phase Measurements\n\nCompute balanced three-phase kVA and kW from RMS line-to-line voltage, line current and power factor, then compare to the nameplate ratings you enter. Not generator sizing.\n\nApplicable apparent-power nameplate rating (kVA)\nApplicable real-power rating (kW)\nhp\nkW\nW\nMW\nMeasured line-to-line RMS voltage (V)\nMeasured balanced line current (A)\nMeasured power factor (fraction)\nTest duration (h)\nCalculate\nReset\nWhat this calculator does\n\nIt summarizes balanced three-phase apparent power (kVA) and, when you enter power factor, real power (kW) from measured line-to-line voltage and line current. Load percentage compares measured kVA to rated kVA (and kW to rated kW when provided)—never kW against kVA.\n\nCalculation formulas\n\nS (kVA) = √3 × VLL × Iline ÷ 1000. P (kW) = S × PF when PF is supplied. Apparent load % = 100 × S ÷ Srated,kVA. Real-power load % = 100 × P ÷ Prated,kW only when both use kW.\n\nWorked examples\n\nPhase 3-A reference: 480 V, 420 A, PF 0.8, 625 kVA nameplate → ≈349.18 kVA, ≈55.87% apparent load, ≈279.35 kW. Second check: 480 V, 100 A, PF 0.8 → ≈83.138 kVA and ≈66.511 kW; vs a 100 kVA nameplate that is ≈83.14% apparent load.\n\nBalanced three-phase assumption\n\nThe model assumes one line current and line-to-line voltage represent a balanced load. Unbalanced currents, neutral current and per-phase power are not reconstructed.\n\nWhat this is not\n\nNot NFPA 110 compliance, not load-bank test acceptance, not commissioning sign-off, not emergency power certification, and not engine thermal or transient evaluation. Over-100% load is a numeric comparison—not permission to operate beyond nameplate.\n\nRelated public calculators\nGenerator loading (rated vs measured kW)\nThree-phase current\nPower factor\nGenerator fuel consumption\nOverview\n\nCompute balanced three-phase kVA and kW from RMS line-to-line voltage, line current and power factor, then compare to the nameplate ratings you enter. Not generator sizing.\n\nHow to Use\nConfirm the equipment and measurement conditions described below.\nEnter applicable apparent-power nameplate rating, applicable real-power rating, measured line-to-line rms voltage, measured balanced line current, measured power factor, test duration.\nSelect the displayed units where available. Changing a unit converts the current entry.\nCalculate, then compare the units and limitations with your equipment data.\nInput Units and Variable Definitions\nApplicable apparent-power nameplate rating\nkVA\nApplicable real-power rating\nhp / kW / W / MW — hp denotes mechanical horsepower; efficiency is applied only where specified.\nMeasured line-to-line RMS voltage\nV\nMeasured balanced line current\nA\nMeasured power factor\nfraction\nTest duration\nh\nFormula\n\nS=√3 VLL Iline/1000; P=S×PF; kVA load%=100×S/Srated; kW load%=100×P/Prated (same units only)\n\nWorked Example\n\nApplicable apparent-power nameplate rating: 625 kVA; Applicable real-power rating: 500 kW; Measured line-to-line RMS voltage: 480 V; Measured balanced line current: 420 A; Measured power factor: 0.8 fraction; Test duration: 1 h. Expected Measured apparent power estimate: 349.1814 kVA. Results round only for display.\n\nUnderstanding the Results\nMeasured apparent power estimate is displayed in kVA.\nApparent loading relative to nameplate is displayed in %.\nMeasured real power estimate is displayed in kW.\nReal-power loading relative to rated kW is displayed in %.\nPractical Applications\n\nDocument measured electrical loading during a supervised test before a detailed manufacturer review.\n\nCommon Mistakes\n\nCheck the basis of applicable apparent-power nameplate rating and applicable real-power rating before substituting data from another operating condition. Arithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded.\n\nLimitations\n\nArithmetic summary only—not NFPA 110 compliance, load-bank acceptance, commissioning approval, emergency power certification, engine thermal limits, transient response, frequency recovery or exhaust limits. Over-100% loading is a math result, not permission to run overloaded. No NEC compliance, automatic protective-device selection or safety certification is provided.\n\nFAQ\nIs this the same as generator sizing?\nCan load percentage exceed 100%?\nDoes zero amperes mean the test passed?\nRelated Calculators\nGenerator loading (rated vs measured kW)\nThree-phase current\nPower factor\nGenerator fuel consumption\nReferences\n\nTechnical reference — formula and scope reviewed\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "lux",
+      "width": 1440,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-length",
+          "value": "10",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-width",
+          "value": "10",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-lux",
+          "value": "144",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-lumens",
+          "value": "3000",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-uf",
+          "value": "0.6",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-mf",
+          "value": "0.8",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n10qty\n\nSample count\n\nArea\n100m²\nNotice\n30,000lm\nNotice\n144lx\nEstimated average illuminance\n13.38fc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "after": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "converted": [
+            "KEY RESULT\n\n10qty\n\nSample count\n\nArea\n100m²\nNotice\n30,000lm\nNotice\n144lx\nEstimated average illuminance\n13.38fc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        },
+        {
+          "id": "",
+          "before": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "after": [
+            "10",
+            "10",
+            "144",
+            "3000",
+            "0.6",
+            "0.8"
+          ],
+          "converted": [
+            "KEY RESULT\n\n10qty\n\nSample count\n\nArea\n100m²\nNotice\n30,000lm\nNotice\n144lx\nEstimated average illuminance\n13.38fc\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.\n\nWarning UF·MF\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/lighting",
+        "/us/tools/electrical/lighting-density",
+        "/us/tools/facility/energy-cost",
+        "/us/tools/electrical/power-factor",
+        "/us/tools/electrical/lighting-density"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nAMPORY\nUnited States\nHome\nCalculators\nWorkspaces\nGuides\nSearch\nFavorites\nSettings\nSouth Korea (Korean)\nHome\nElectrical\nLighting\nLumen method lux\n\nLighting\n\nLumen method lux\n\nEstimate a rounded-up fixture count with the lumen method using room length, room width, target lux, fixture lumens, utilization factor and maintenance factor.\n\nLength *\nm\nft\n\nRoom length must be a finite number greater than zero.\n\nWidth *\nm\nft\nNotice *\nNotice *\nNotice\nNotice\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nAverage illuminance (lumen method)\n\nGiven target illuminance E (lux), floor area A (m²), lumens per luminaire Φ, utilization UF and maintenance MF, required fixtures N = ceil(E × A ÷ (Φ × UF × MF)). Installed average illuminance Eest = N × Φ × UF × MF ÷ A.\n\nWorked example\n\n10 luminaires × 3,000 lm, UF 0.6, MF 0.8, area 100 m² → E ≈ 144 lux (about 13.38 fc). The default US example uses a 10 m × 10 m room with target 144 lux to match this scenario.\n\nUS units\n\nRoom length and width accept meters or feet (converted internally). Target illuminance is entered in lux; the result panel includes an approximate foot-candle equivalent. There is no separate fc input field.\n\nTechnical limits\n\nNot point-by-point photometrics, glare analysis, emergency lighting compliance or uniformity assessment. IES or OSHA space-by-space limits are not auto-judged.\n\nRelated public calculators\nLighting power density\nElectricity cost estimator\nPower factor\nCalculator overview\n\nEstimate a rounded-up fixture count with the lumen method using room length, room width, target lux, fixture lumens, utilization factor and maintenance factor.\n\nHow to use\nEnter room length and width in meters or feet.\nEnter target illuminance in lux and fixture luminous flux in lumens.\nSupply justified utilization and maintenance factors.\nRead the rounded-up fixture count, average illuminance in lux, and an approximate foot-candle equivalent.\nFormula\n\nN = (E A) / (Φ UF MF)\n\nE (lx) — See the Formula section and worked example for calculation steps.\nUF (—) — See the Formula section and worked example for calculation steps.\nMF (—) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: lux\n\nInputs: length = 10, width = 5, lux = 500, lumens = 5000, uf = 0.6, mf = 0.8. N = ceil(E A/(Φ UF MF)). Expected n = 11 fixtures. Display precision may round this value.\n\nExpect key result n to contain 11 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nThe lumen method estimates an average over the room area, not point-by-point illuminance, glare or uniformity. Length and width accept m or ft; target illuminance is entered in lux only. Foot-candles appear as a converted result—not a separate input field.\n\nPractical applications\n\nQuick checks before photometric software or manufacturer layouts.\n\nCommon mistakes\n\nTreating average lux as minimum lux on a task plane; skipping UF/MF justification.\n\nLimitations\n\nUtilization and maintenance factors need project and manufacturer justification. No photometric layout, IES file, uniformity or workplace illumination acceptance is calculated.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nFAQ\nFoot-candles vs lux?\nTarget illuminance is entered in lux. Results include an approximate foot-candle (fc) equivalent where shown (1 fc ≈ 10.764 lux). Room dimensions can be entered in m or ft.\nUniformity?\nAverage lux only; min/max needs grid calculations.\nEmergency lighting?\nLife-safety levels need project specs beyond this tool.\nRelated calculators\nLighting power density\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "slug": "soil-resistivity",
+      "width": 1440,
+      "status": 200,
+      "inputs": [
+        {
+          "id": "_R_1lfiv5ubscivb_-spacing",
+          "value": "5",
+          "type": "text"
+        },
+        {
+          "id": "_R_1lfiv5ubscivb_-resistance",
+          "value": "10",
+          "type": "text"
+        }
+      ],
+      "selects": [
+        {
+          "index": 0,
+          "id": "",
+          "value": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "m"
+            },
+            {
+              "value": "ft",
+              "label": "ft"
+            }
+          ]
+        }
+      ],
+      "results": [
+        "KEY RESULT\n\n314.16Ω·m\n\nNotice\n\nApparent soil resistivity\n1,030.71Ω·ft\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+        ""
+      ],
+      "faq": true,
+      "unitRoundTrip": [
+        {
+          "id": "",
+          "before": [
+            "5",
+            "10"
+          ],
+          "after": [
+            "5",
+            "10"
+          ],
+          "converted": [
+            "KEY RESULT\n\n314.16Ω·m\n\nNotice\n\nApparent soil resistivity\n1,030.71Ω·ft\nCopy results\nCalculation steps\nInputs and your criteria\nFormula and references\n\nNote Engineering estimate — confirm with nameplate and site conditions.\n\nReview inputs, units, and applicable electrical practice — not a code compliance check.",
+            ""
+          ],
+          "pass": true
+        }
+      ],
+      "overflow": false,
+      "links": [
+        "/us/tools/electrical",
+        "/us/tools/categories/grounding"
+      ],
+      "invalid": [
+        "",
+        ""
+      ],
+      "validation": {
+        "valid": true,
+        "required": false
+      },
+      "invalidFields": 1,
+      "errorText": "Skip to content\nAMPORY\nUnited States\nHome\nCalculators\nWorkspaces\nGuides\nSearch\nFavorites\nSettings\nSouth Korea (Korean)\nHome\nElectrical\nGrounding\nSoil resistivity\n\nGrounding\n\nSoil resistivity\n\nConvert a Wenner four-electrode resistance reading and equal electrode spacing into apparent soil resistivity (ρ = 2πaR) for shallow, uniform-soil screening.\n\nNotice *\nm\nft\n\nElectrode spacing must be a finite number greater than zero.\n\nNotice *\n\nAlert Cannot calculate\n\nCheck the highlighted inputs.\n\nCalculateReset inputs\nEnter values and press Calculate to see results here.\nWenner model\n\nFor equal electrode spacing a and measured resistance R, apparent resistivity ρ = 2π a R with a in meters and R in ohms, giving Ω·m. This matches the shallow, uniform-soil form in the shared engine.\n\nWorked example\n\na = 5 m, R = 10 Ω → ρ ≈ 314.16 Ω·m (≈1,030.7 Ω·ft). Entering equivalent spacing in feet after conversion yields the same resistivity.\n\nUS units\n\nElectrode spacing accepts meters or feet. Results show Ω·m primary with an Ω·ft equivalent (1 Ω·m ≈ 3.28084 Ω·ft).\n\nLimits and safety scope\n\nNot ground rod resistance, touch/step voltage, grid design approval or IEEE 81 field procedure. Layered soils, depth corrections and electrode embedment are not modeled. UNVERIFIED: full IEEE Std 81-2012/2024 clause review beyond the elementary formula.\n\nCalculator overview\n\nConvert a Wenner four-electrode resistance reading and equal electrode spacing into apparent soil resistivity (ρ = 2πaR) for shallow, uniform-soil screening.\n\nHow to use\nEnter equal Wenner electrode spacing in meters and measured resistance in ohms.\nRead apparent resistivity ρa = 2πaR.\nDocument electrode geometry, shallow-depth assumption, soil conditions and the measurement method before further study.\nFormula\n\nρ = 2 π a R\n\na (m) — See the Formula section and worked example for calculation steps.\nWorked example\n\nWorked example: soil resistivity\n\nInputs: spacing = 10, resistance = 8. ρa = 2π a R; shallow Wenner electrodes; homogeneous approximation. Expected rho = 502.654825 Ω·m. Display precision may round this value.\n\nExpect key result rho to contain 502.654825 when you run the calculator with the same inputs.\n\nUnderstanding the results\n\nApparent resistivity depends on depth of influence and soil layering—not a single bulk property of a deep site.\n\nPractical applications\n\nOrder-of-magnitude checks before detailed grounding studies and field programs.\n\nCommon mistakes\n\nConfusing this with ground rod resistance, touch/step voltage or grid design approval; mixing spacing units.\n\nLimitations\n\nThe simple shallow-electrode Wenner expression omits finite-depth and layered-soil corrections. It is not an electrode design, touch/step-voltage or safety acceptance calculation.\n\nResults are engineering estimates only. They are not NEC compliance, arc-flash studies, or licensed design deliverables.\n\nReferences\nGuide for the Use of the International System of Units (SI), Appendix B.8(verified)\n\nInternational length, mechanical horsepower and customary area factors; SI conversion basis. Conversion factors only; legacy source ID is retained and does not denote a 2024 edition. Use separate temperature-interval and absolute-temperature formulas.\n\nExplicit mathematical definitions used by Ampory(pending)\n\nRatios, sums, differences, area fractions and user-defined scheduling arithmetic. Pure arithmetic is independently checked; this is not external technical or regulatory approval.\n\nFAQ\nRocky soil?\nShort probe spacing may miss deep layers—use multiple separations.\nFreeze thaw?\nRetest when soil moisture changes significantly.\nGround rod length?\nUse grounding-rod tool when available for electrode estimates.\n\nAmpory United States offers free electrical calculators, guides, and browser-local planning tools. Results are engineering estimates—not NEC compliance or licensed design.\n\nAbout\nContact\nSources\nPrivacy\nTerms\nDisclaimer\nAmpory Blog\n\nElectrical guides and practical examples\n\n© 2026 Ampory. United States.",
+      "errors": [],
+      "pass": true
+    }
+  ]
+}

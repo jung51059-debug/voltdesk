@@ -1,0 +1,438 @@
+{
+  "base": "https://ampory.vercel.app",
+  "rows": [
+    {
+      "path": "/tools/facility/energy-cost",
+      "width": 390,
+      "status": 200,
+      "h1": "전기요금 계산기 — 사용량·입력 단가 기반 추정",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/energy-cost",
+      "width": 1440,
+      "status": 200,
+      "h1": "전기요금 계산기 — 사용량·입력 단가 기반 추정",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-sizing",
+      "width": 390,
+      "status": 200,
+      "h1": "전선 굵기 계산기 — 전압강하 기준 단면 검토",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-sizing",
+      "width": 1440,
+      "status": 200,
+      "h1": "전선 굵기 계산기 — 전압강하 기준 단면 검토",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/voltage-drop",
+      "width": 390,
+      "status": 200,
+      "h1": "전압강하 계산기",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/voltage-drop",
+      "width": 1440,
+      "status": 200,
+      "h1": "전압강하 계산기",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-ampacity",
+      "width": 390,
+      "status": 200,
+      "h1": "전선 허용전류 계산기 — 표 Iz·보정계수 검토",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/cable-ampacity",
+      "width": 1440,
+      "status": 200,
+      "h1": "전선 허용전류 계산기 — 표 Iz·보정계수 검토",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/breaker-current",
+      "width": 390,
+      "status": 200,
+      "h1": "차단기 용량 계산기 — 정격전류·Icu 참고",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/breaker-current",
+      "width": 1440,
+      "status": 200,
+      "h1": "차단기 용량 계산기 — 정격전류·Icu 참고",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/monthly-energy",
+      "width": 390,
+      "status": 200,
+      "h1": "월간 전력량 계산기 — 두 달 kWh 비교·30일 환산",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/monthly-energy",
+      "width": 1440,
+      "status": 200,
+      "h1": "월간 전력량 계산기 — 두 달 kWh 비교·30일 환산",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/three-phase-current",
+      "width": 390,
+      "status": 200,
+      "h1": "3상 전류 계산기 — 평형 부하 선전류",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/three-phase-current",
+      "width": 1440,
+      "status": 200,
+      "h1": "3상 전류 계산기 — 평형 부하 선전류",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/earth-conductor",
+      "width": 390,
+      "status": 200,
+      "h1": "접지선 굵기 계산기 — 단열식 PE 단면",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/earth-conductor",
+      "width": 1440,
+      "status": 200,
+      "h1": "접지선 굵기 계산기 — 단열식 PE 단면",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-load",
+      "width": 390,
+      "status": 200,
+      "h1": "변압기 부하율 계산기 — 운전 kVA÷정격",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/electrical/transformer-load",
+      "width": 1440,
+      "status": 200,
+      "h1": "변압기 부하율 계산기 — 운전 kVA÷정격",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/ups-capacity",
+      "width": 390,
+      "status": 200,
+      "h1": "UPS 용량 계산기 — 부하 kW·PF·여유 kVA",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/tools/facility/ups-capacity",
+      "width": 1440,
+      "status": 200,
+      "h1": "UPS 용량 계산기 — 부하 kW·PF·여유 kVA",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "width": 390,
+      "status": 200,
+      "h1": "Electricity Cost Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/energy-cost",
+      "width": 1440,
+      "status": 200,
+      "h1": "Electricity Cost Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-ampacity",
+      "width": 390,
+      "status": 200,
+      "h1": "Wire Ampacity Calculator — User-Supplied Values",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/cable-ampacity",
+      "width": 1440,
+      "status": 200,
+      "h1": "Wire Ampacity Calculator — User-Supplied Values",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/voltage-drop",
+      "width": 390,
+      "status": 200,
+      "h1": "Voltage Drop Calculator — Balanced AC Circuit",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/voltage-drop",
+      "width": 1440,
+      "status": 200,
+      "h1": "Voltage Drop Calculator — Balanced AC Circuit",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/wire-size-converter",
+      "width": 390,
+      "status": 200,
+      "h1": "Wire Size Converter — AWG, kcmil and mm²",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/wire-size-converter",
+      "width": 1440,
+      "status": 200,
+      "h1": "Wire Size Converter — AWG, kcmil and mm²",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "width": 390,
+      "status": 200,
+      "h1": "Solar Panel Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/solar-panel-calculator",
+      "width": 1440,
+      "status": 200,
+      "h1": "Solar Panel Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/electrical-load-estimator",
+      "width": 390,
+      "status": 200,
+      "h1": "Electrical Load Estimator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/electrical-load-estimator",
+      "width": 1440,
+      "status": 200,
+      "h1": "Electrical Load Estimator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/ohms-law",
+      "width": 390,
+      "status": 200,
+      "h1": "Ohm's Law Calculator — V, I, R & DC Power",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/ohms-law",
+      "width": 1440,
+      "status": 200,
+      "h1": "Ohm's Law Calculator — V, I, R & DC Power",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor",
+      "width": 390,
+      "status": 200,
+      "h1": "Power Factor Calculator — kW, kVA & kvar",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/power-factor",
+      "width": 1440,
+      "status": 200,
+      "h1": "Power Factor Calculator — kW, kVA & kvar",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/amp-to-kw",
+      "width": 390,
+      "status": 200,
+      "h1": "Amps to kW Calculator — Single & Three Phase",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/electrical/amp-to-kw",
+      "width": 1440,
+      "status": 200,
+      "h1": "Amps to kW Calculator — Single & Three Phase",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "width": 390,
+      "status": 200,
+      "h1": "EV Charging Cost Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/tools/facility/ev-charging-cost",
+      "width": 1440,
+      "status": 200,
+      "h1": "EV Charging Cost Calculator",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/references/grounding",
+      "width": 390,
+      "status": 200,
+      "h1": "접지 계산의 가정과 한계",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/references/grounding",
+      "width": 1440,
+      "status": 200,
+      "h1": "접지 계산의 가정과 한계",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/references/transformer-load-ratio",
+      "width": 390,
+      "status": 200,
+      "h1": "변압기 부하율 계산 방법",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/references/transformer-load-ratio",
+      "width": 1440,
+      "status": 200,
+      "h1": "변압기 부하율 계산 방법",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/references/kw-vs-kva",
+      "width": 390,
+      "status": 200,
+      "h1": "kW vs kVA in Electrical Systems",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/references/kw-vs-kva",
+      "width": 1440,
+      "status": 200,
+      "h1": "kW vs kVA in Electrical Systems",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/references/ev-charging-cost-explained",
+      "width": 390,
+      "status": 200,
+      "h1": "How Much Does It Cost to Charge an Electric Car?",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "path": "/us/references/ev-charging-cost-explained",
+      "width": 1440,
+      "status": 200,
+      "h1": "How Much Does It Cost to Charge an Electric Car?",
+      "overflow": false,
+      "errors": [],
+      "pass": true
+    }
+  ],
+  "failed": 0
+}
