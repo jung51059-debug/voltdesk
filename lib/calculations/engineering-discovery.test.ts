@@ -34,8 +34,8 @@ function mode(value: 'public' | 'protected-preview') {
 afterEach(() => vi.unstubAllEnvs());
 
 it('preserves all 82 tool records, categories, engines and form implementations', () => {
-  expect(getPublishedTools()).toHaveLength(82);
-  expect(tools).toHaveLength(83);
+  expect(getPublishedTools()).toHaveLength(85);
+  expect(tools).toHaveLength(86);
   for (const t of baseline.tools) expect(sha(JSON.stringify(getToolBySlug(t.slug))), t.slug).toBe(approvedSeoToolHash(t.slug, t.sha256));
   const phase8PolicyFiles = new Set(['lib/us/release-allowlist.json', 'lib/us/hreflang-pairs.json', 'lib/us/sources/formula-review.ts']);
   for (const [file, hash] of Object.entries(baseline.immutable)) {

@@ -1,3 +1,5 @@
+import powerAmendment from './seo-keyword-4br-tool-approved.json';
+import { phase4a2FileHash } from './seo-keyword-4a2-expectations';
 import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -24,7 +26,7 @@ it('limits Phase 2-C tool snapshot changes to reviewed editorial fields', () => 
     const beforeObj = amend2b?.after ?? amend2a?.after ?? baseline;
     expect(createHash('sha256').update(JSON.stringify(beforeObj)).digest('hex')).toBe(record.beforeHash);
     expect(createHash('sha256').update(JSON.stringify(record.after)).digest('hex')).toBe(record.afterHash);
-    expect(getToolBySlug(record.slug)).toEqual(record.after);
+    expect(getToolBySlug(record.slug)).toEqual(record.slug === powerAmendment.slug ? powerAmendment.after : record.after);
     const changed = Object.keys({ ...beforeObj, ...record.after }).filter(
       (key) => JSON.stringify(Reflect.get(beforeObj, key)) !== JSON.stringify(Reflect.get(record.after, key)),
     );
@@ -44,7 +46,7 @@ it('records before/after hashes for every Phase 2-C touched file', () => {
     const amend3c = approved3c.files[path as keyof typeof approved3c.files];
     if ((amend3b && 'before' in amend3b && amend3b.before) || (amend3c && 'before' in amend3c && amend3c.before)) continue;
     const entry = approved.files[path as keyof typeof approved.files];
-    expect(entry.after, path).toBe(hash(path));
+    expect(phase4a2FileHash(path, entry.after), path).toBe(hash(path));
     const amend2b = approved2b.files[path as keyof typeof approved2b.files];
     if (amend2b && 'before' in entry && entry.before) expect(entry.before, path).toBe(amend2b.after);
   }

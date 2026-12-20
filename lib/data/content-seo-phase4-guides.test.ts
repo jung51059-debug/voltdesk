@@ -43,7 +43,7 @@ describe("phase 4 KR reference guides", () => {
     for (const slug of PHASE4_SLUGS) {
       expect(paths).toContain(`/references/${slug}`);
     }
-    expect(paths.length).toBe(230);
+    expect(paths.length).toBe(233);
   });
 
   it("ESS guide example matches battery-capacity engine at eta_inv=1", () => {

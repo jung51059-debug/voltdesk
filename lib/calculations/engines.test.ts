@@ -173,7 +173,7 @@ describe("3상 부하전류", () => {
     const eta = 0.92;
     const expected = P / (SQRT_3 * V * pf * eta);
     const out = calculateThreePhaseCurrent(
-      { power: "45", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", efficiency: "0.92" },
+      { power: "45", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(primaryNumber(out)).toBeCloseTo(expected, 2);
@@ -189,7 +189,7 @@ describe("3상 부하전류", () => {
 
   it("효율 0.92면 같은 30kW는 55.05A", () => {
     const out = calculateThreePhaseCurrent(
-      { power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.9", efficiency: "0.92" },
+      { power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.9", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(primaryNumber(out)).toBeCloseTo(55.05, 2);
@@ -325,7 +325,7 @@ describe("UPS 백업시간", () => {
         ah: "100",
         load: "20",
         loadUnit: "kW",
-        efficiency: "0.92",
+        powerBasis: "mechanical-output", efficiency: "0.92",
         dod: "0.8",
       },
       1,
@@ -681,7 +681,7 @@ describe("참고자료 3차 예제", () => {
         ah: "100",
         load: "20",
         loadUnit: "kW",
-        efficiency: "0.92",
+        powerBasis: "mechanical-output", efficiency: "0.92",
         dod: "0.8",
         aging: "1",
       },
@@ -816,7 +816,7 @@ describe("참고 알림 문구", () => {
     expect(articleText("ups-on-generator")).toContain("53.33 kVA");
     expect(articleText("ups-on-generator")).not.toContain("53.3kVA");
     const calculated = calculateUpsBackup(
-      { mode: "battery", batteryV: "384", ah: "100", load: "20", loadUnit: "kW", efficiency: "0.92", dod: "0.8", aging: "1" },
+      { mode: "battery", batteryV: "384", ah: "100", load: "20", loadUnit: "kW", powerBasis: "mechanical-output", efficiency: "0.92", dod: "0.8", aging: "1" },
       2,
     );
     const kva = calculateUpsCapacity({ mode: "basic", loadKw: "40", pf: "0.9", growth: "0.2", outputPf: "0.9" }, 2);
@@ -828,7 +828,7 @@ describe("참고 알림 문구", () => {
 
   it("모터 5배·8배는 정격전류의 참고 배수이고 확정 기동전류가 아니다", () => {
     const out = calculateMotorCurrent(
-      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", efficiency: "0.92" },
+      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(out.ok).toBe(true);
@@ -862,11 +862,11 @@ describe("남은 참고 알림", () => {
       2,
     );
     const shortBackup = calculateUpsBackup(
-      { mode: "battery", batteryV: "384", ah: "100", load: "400", loadUnit: "kW", efficiency: "0.92", dod: "0.8", aging: "1" },
+      { mode: "battery", batteryV: "384", ah: "100", load: "400", loadUnit: "kW", powerBasis: "mechanical-output", efficiency: "0.92", dod: "0.8", aging: "1" },
       2,
     );
     const longBackup = calculateUpsBackup(
-      { mode: "battery", batteryV: "384", ah: "100", load: "5", loadUnit: "kW", efficiency: "0.92", dod: "0.8", aging: "1" },
+      { mode: "battery", batteryV: "384", ah: "100", load: "5", loadUnit: "kW", powerBasis: "mechanical-output", efficiency: "0.92", dod: "0.8", aging: "1" },
       2,
     );
     const swing = calculateMonthlyEnergy(
@@ -1008,7 +1008,7 @@ describe("전동기 슬립·동기속도", () => {
   it("사이트맵·SEO·상호 링크가 Phase 1 범위를 만족한다", () => {
     const paths = sitemapEntries();
     expect(paths).toContain("/tools/electrical/motor-slip");
-    expect(paths).toHaveLength(149);
+    expect(paths).toHaveLength(152);
 
     const slip = getToolBySlug("motor-slip");
     expect(slip?.metaTitle).toContain("슬립");
@@ -1289,7 +1289,7 @@ describe("Phase 3A-2 가이드·SEO", () => {
 
   it("가이드 예시 숫자가 엔진 출력과 같다", () => {
     const motor = calculateMotorCurrent(
-      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", efficiency: "0.92" },
+      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(motor.ok).toBe(true);

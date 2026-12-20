@@ -16,18 +16,19 @@ import { usSeo3cContent } from '@/lib/us/seo-keyword-3c-content';
 import { UsSeo3cSections } from '@/components/seo/us-seo-3c-sections';
 import { isUsPublicPath } from '@/lib/us/release-gate';
 
-export function UsGroupBPage({spec}:{spec:GroupBTool}) {
+export function UsGroupBPage({spec, extraFaqs = []}:{spec:GroupBTool; extraFaqs?: { question: string; answer: string }[]}) {
   const editorial = getUsCalculatorContent(spec.slug);
   const path=`/us/tools/${spec.domain}/${spec.slug}`;
   const example=spec.fields.map(f=>`${f.label}: ${f.value} ${f.unit}`).join('; ');
   const seo2a = spec.slug === 'energy-cost' ? usSeo2aContent[spec.slug] : undefined;
   const seo3b = usSeo3bContent[spec.slug];
   const seo3c = usSeo3cContent[spec.slug];
-  const faqs=seo3c?.faqs ?? seo3b?.faqs ?? seo2a?.faqs ?? [
+  const baseFaqs=seo3c?.faqs ?? seo3b?.faqs ?? seo2a?.faqs ?? [
     {question:'Which values should I enter?',answer:spec.fields.map(f=>`${f.label} in ${f.units?.join(' or ')??f.unit}`).join('; ')+'. Use quantities for the same equipment and reporting conditions.'},
     {question:'How can I check the calculation?',answer:`For ${example}, ${spec.metrics.find(m=>m.id===spec.checkMetric)?.label} is approximately ${Number(spec.expected.toFixed(4))} ${spec.metrics.find(m=>m.id===spec.checkMetric)?.unit}.`},
     {question:'What are the main limitations?',answer:spec.limitations},
   ];
+  const faqs = [...baseFaqs, ...extraFaqs];
   return <article className="mx-auto max-w-3xl space-y-7">
     <UsDevBanner/>
     <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/us">Home</Link> / <Link href={`/us/tools/${spec.domain}`}>{spec.domain==='facility'?'Facility':'Electrical'}</Link> / {spec.title}</nav>

@@ -1,3 +1,5 @@
+import { resistorColorGuide } from './resistor-color-code';
+import { electricalPhase4a2Guides } from './electrical-phase4a2-support';
 import {VACUUM_GUIDES} from './vacuum-pressure-tools';
 import {EV_GUIDES} from './ev-charging-tools';
 import { impedanceGuides } from "./impedance-tools";
@@ -39,6 +41,8 @@ export type CalculatorGuide = {
 
 /** 핵심 계산기만. 공식·예제 숫자는 FormulaDefinition을 화면에 재사용한다. */
 export const calculatorGuides: CalculatorGuide[] = [
+  resistorColorGuide,
+  ...electricalPhase4a2Guides,
   ...HVAC_GUIDES,
   ...STORAGE_GUIDES, ...EV_GUIDES, ...VACUUM_GUIDES,
   {
@@ -131,14 +135,14 @@ export const calculatorGuides: CalculatorGuide[] = [
     inputMeaning: [
       { label: "유효전력", text: "3상 합산 전력입니다. 식의 P는 W이므로 30kW는 30,000W로 바꿉니다. 한 상의 전력이 아닙니다." },
       { label: "선간전압", text: "선과 선 사이 전압입니다. 상전압을 넣으면 전류가 커집니다." },
-      { label: "역률·효율", text: "전기 입력 kW이면 효율은 1입니다. 모터 축출력이면 명판 효율을 넣습니다. 화면 기본은 45kW·PF0.85·η0.92(87.43A)이고, 아래 표·워크스루는 효율 1 조건입니다." },
+      { label: "역률·효율", text: "전기 입력 kW이면 효율은 1입니다. 모터 축출력이면 명판 효율을 넣습니다. 화면 기본 전기 입력은 45kW·PF0.85(80.44A)이며, 기계적 출력45kW·η0.92는87.43A이고, 아래 표·워크스루는 효율 1 조건입니다." },
     ],
     walkthrough: {
       title: "380V 30kW 계산 (FAQ와 동일 · 기본 입력과 조건이 다름)",
       lines: [
-        "조건은 380V, 30kW, 역률 0.9, 효율 1입니다. 화면 기본 45kW·PF0.85·η0.92(87.43A)와는 다른 예입니다.",
+        "조건은 380V, 30kW, 역률 0.9, 효율 1입니다. 화면 기본 전기 입력45kW·PF0.85(80.44A)와는 다른 예입니다.",
         "I = 30,000 / (√3 × 380 × 0.9 × 1) = 50.64A.",
-        "같은 조건에서 효율만 0.92로 두면 55.05A가 됩니다.",
+        "기계적 출력30kW 모드와 효율0.92를 선택하면 전기 입력32.6087kW·36.2319kVA·55.05A입니다. 전기 입력 모드에서는 효율이 영향을 주지 않습니다.",
       ],
     },
     lookup: {

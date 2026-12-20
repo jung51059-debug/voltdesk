@@ -1,0 +1,37 @@
+{
+  "scope": "Editorial-only Phase4-B successor. Engines, schemas and publication policy unchanged.",
+  "files": {
+    "app/(kr)/tools/electrical/[slug]/page.tsx": {
+      "before": "519c27bcd9569bc3d681ddec37b312c3e9c435c1d3ac3e4d913293db560c8628",
+      "after": "1a6af9f14321e513afc6240f0cc88ced16fa092ca3d3e24e4847a90a719dafc3"
+    },
+    "app/us/tools/electrical/[slug]/page.tsx": {
+      "before": "46e5133a39ecd66b4d4fb35a236cbbf0ccb9b3186a410e2e3471bf317fac3e56",
+      "after": "a21578827cee68ef656629557f6591fc51173a8464a38ee506d862816c6fe821"
+    },
+    "app/us/tools/facility/[slug]/page.tsx": {
+      "before": "e7ec227d3ce098520d1b67d411dbab110e1a1f05ca7a23bff06276004c6820d9",
+      "after": "3d1589a00bd93158e91a7d9009df98413e35f0c2b1fae9f861cadfd1c96791ba"
+    },
+    "components/calculators/us/us-group-b-page.tsx": {
+      "before": "61819dbc28676f6ad7f6bea76bae78a29d0c2ad2ce0825f3e3e3b50a74b3a24f",
+      "after": "07f8bde5b9cdb9632d7649ac6d7852130af52095cff3841cc0a358f9807045c2"
+    },
+    "components/calculators/electrical-phase4a2-page.tsx": {
+      "before": "e9993c95616881d06f5a4da3fa5a67edef97019282dc62ac1a50bd1b76696508",
+      "after": "7bc9671d737fb2cddb292de755f6caf49f064533f5abab4412ccb23f59100da1"
+    },
+    "app/(kr)/tools/facility/energy-cost/page.tsx": {
+      "before": "de1a04094ecfe49f20e7ca829256557076b27ccbcb6593de481b94b3a528eac6",
+      "after": "80d5ebc53d905d4906d97e061304d20ba267b9eb3640f01d00d7549e8e238dcf"
+    },
+    "app/us/tools/facility/energy-cost/page.tsx": {
+      "before": "5c024b684d3c970b49a94b5e11946e007504460fd13d4c6a2e28a2109095f617",
+      "after": "477bfc68a605472067f991e00653ad903e1f979a183e9748f3a8161b5fad9d6b"
+    },
+    "lib/calculations/seo-keyword-4a3-expectations.ts": {
+      "before": "f9dc0172580b65d8704b7ff5c3f42a7d67ac22c79403e4bfd48a93cb0fc37525",
+      "after": "7ee226f327c4b6865ce4c03646870fcb8da384fec16804703818fc6a6610b068"
+    }
+  }
+}

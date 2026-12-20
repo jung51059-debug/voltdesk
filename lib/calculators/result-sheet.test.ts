@@ -28,7 +28,7 @@ describe("계산 결과 전달", () => {
       expect(text).toContain(`${row.label}: ${row.value}`);
     }
     expect(text).toContain("유효전력: 45 kW");
-    expect(text).toContain("I = P / (√3 × V × PF × η)");
+    expect(text).toContain("I = P_in / (√3 × V_LL × PF)");
     expect(text).toContain(threePhaseUrl);
   });
 

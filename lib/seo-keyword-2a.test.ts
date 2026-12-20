@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest';
+import powerAmendment from './calculations/seo-keyword-4br-tool-approved.json';
 import fs from 'node:fs';
 import { getPublishedTools } from './data/tools';
 import { calculatorGuides } from './data/calculator-guides';
@@ -14,7 +15,7 @@ import { validationModel, validationDefaults, runValidatedCalculator } from './u
 import allowlist from './us/release-allowlist.json';
 import pairs from './us/hreflang-pairs.json';
 
-const dir='docs/seo-research/2026-12-14/phase-2a';
+const dir='docs/seo-research/2026-12-14/phase-4a3';
 const target2aKr=new Set(['energy-cost','cable-sizing','voltage-drop']);
 const phase2bKr=new Set(['cable-ampacity','breaker-current','monthly-energy']);
 const phase2cKr=new Set(['three-phase-current','earth-conductor','transformer-load','ups-capacity']);
@@ -38,9 +39,9 @@ it('captures or compares the actual publication inventory, other records and eng
     krResults:Object.fromEntries([...target2aKr].map(s=>[s,engines[s](formSchemas[s].defaults,6)])),
     usResults:{energy:runGroupB(GROUP_B_TOOLS.find(t=>t.slug==='energy-cost')!,groupBDefaults(GROUP_B_TOOLS.find(t=>t.slug==='energy-cost')!),6),ampacity:runGroupC(GROUP_C_TOOLS.find(t=>t.slug==='cable-ampacity')!,groupCDefaults(GROUP_C_TOOLS.find(t=>t.slug==='cable-ampacity')!),6),drop:runUsCable('voltage-drop',cableDefaults(),6)},
   };
-  if(process.env.SEO_2A_CAPTURE==='before') fs.writeFileSync(`${dir}/data-before.json`,JSON.stringify(snapshot,null,2));
+  if(process.env.SEO_2A_CAPTURE==='before') fs.writeFileSync(`${dir}/public-baseline.json`,JSON.stringify(snapshot,null,2));
   else {
-    const before=JSON.parse(fs.readFileSync(`${dir}/data-before.json`,'utf8'));
+    const before=JSON.parse(fs.readFileSync(`${dir}/public-baseline.json`,'utf8'));
     // US adapters expose the edited overview/code notes as result prose. Preserve
     // every numerical metric, input summary, success state and formula instead.
     const normalize=(s: typeof snapshot)=>({...s,usResults:Object.fromEntries(Object.entries(s.usResults).map(([key,out])=>[key,out.ok?{ok:out.ok,metrics:out.metrics,inputSummary:out.inputSummary,formulaUsed:out.formulaUsed}:out]))});
@@ -52,7 +53,7 @@ it('captures or compares the actual publication inventory, other records and eng
     };
     const prior={
       ...normalize(before),
-      otherKr:dropFrozenKr(normalize(before).otherKr),
+      otherKr:dropFrozenKr(normalize(before).otherKr).map((t: {slug:string})=>t.slug===powerAmendment.single.slug?powerAmendment.single.after:t),
       otherGuides:dropFrozenKr(normalize(before).otherGuides),
     };
     expect(compared).toEqual(prior);

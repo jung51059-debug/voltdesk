@@ -1,0 +1,47 @@
+{
+  "scope": "C1 energy route boundary and C2 home direct import only",
+  "files": {
+    "components/calculators/calculator-workspace.tsx": {
+      "before": "c14cc45385b51786e7a6a372887ec9c6ac9231c4003bcdab01eb4c5a86f559bb",
+      "after": "3c4bc61610719ef4bc8e464b1de5dbdccd040aa03937ebbd4d4584cbd7d4183b"
+    },
+    "lib/calculations/facility-extra.ts": {
+      "before": "769d182a321057bc41dc0354bef6463999ff166190487e1641a144d64ced7c98",
+      "after": "16b4be8a45319bb4a847efbfac09ef3a02fa1c04613c013a0cc078f04775d038"
+    },
+    "lib/calculations/schemas-extra.ts": {
+      "before": "ccd25ae5d40691ec2a0d7af2bbb8ed633768f9a9253c999589f7810d59bbdfdf",
+      "after": "67aa7ae1980af72dffbd3ba4df5953e7375ee1036deaf2716cc8e8fb0fe79213"
+    },
+    "app/(kr)/tools/facility/energy-cost/page.tsx": {
+      "before": "80d5ebc53d905d4906d97e061304d20ba267b9eb3640f01d00d7549e8e238dcf",
+      "after": "9a7249889e0d606dea1eccd4643ca89700818b9fcfdb84a9ac5b4f5f72d264f3"
+    },
+    "lib/calculations/seo-keyword-4br-expectations.ts": {
+      "before": "79dcf6e50c470359d4359fae53d2a14344999bbab1a86575bf11fe907ac0f554",
+      "after": "ad0f3239dd9bf3ef12e1d62d851be1e6a501588216062d83d250263020a121d2"
+    }
+  },
+  "raw": {
+    "components/calculators/calculator-workspace.tsx": {
+      "before": "68ff51bf7db855c5dda41e70803fd4d7af59f0a78b1e62729abe40483bcc684e",
+      "after": "a67caa81532f6836aac8e4129ef0a2f17c749bb6393b6e6582744a7cc27c7635"
+    },
+    "lib/calculations/facility-extra.ts": {
+      "before": "e05d2989223135d9d3860e2a23298f7b524f31a2bfcfc2b107798365e7deb986",
+      "after": "18995b0f63ac62ac09db15df546a633ab90472b3686aadddfb51b1206bef50a1"
+    },
+    "lib/calculations/schemas-extra.ts": {
+      "before": "e804dc6aa14cd600a33112ee3f6d064cfa7bb4707745805a7980366a581732c3",
+      "after": "304ff66aba077b7a148aa6bcb73f617f727133ae8bf2d8b9ac36469fa311e1b8"
+    },
+    "app/(kr)/tools/facility/energy-cost/page.tsx": {
+      "before": "80d5ebc53d905d4906d97e061304d20ba267b9eb3640f01d00d7549e8e238dcf",
+      "after": "9a7249889e0d606dea1eccd4643ca89700818b9fcfdb84a9ac5b4f5f72d264f3"
+    },
+    "lib/calculations/seo-keyword-4br-expectations.ts": {
+      "before": "79dcf6e50c470359d4359fae53d2a14344999bbab1a86575bf11fe907ac0f554",
+      "after": "ad0f3239dd9bf3ef12e1d62d851be1e6a501588216062d83d250263020a121d2"
+    }
+  }
+}

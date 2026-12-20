@@ -37,7 +37,7 @@ it('preserves the historical fifty public calculator rows exactly', () => {
 });
 
 it('preserves historical forty hreflang pairs as an ordered prefix', () => {
-  expect(pairs).toHaveLength(58);
+  expect(pairs).toHaveLength(59);
   const historical = pairs.slice(0, 40);
   expect(historical[0]).toEqual({
     usPath: '/us/tools/facility/data-center-pue',
@@ -75,7 +75,7 @@ it('matches public-mode discovery and sitemap counts for scenario B', () => {
   expect(describeUsSearchCatalog(catalog.searchItems)).toBe(
     'Search 64 published calculators, 8 guides, and 3 workspaces.',
   );
-  expect(sitemapEntries()).toHaveLength(230);
+  expect(sitemapEntries()).toHaveLength(233);
   expect(usSitemapIndexablePaths()).toHaveLength(81);
   for (const path of baseline.newCalculatorPaths) {
     expect(sitemapEntries()).toContain(path);

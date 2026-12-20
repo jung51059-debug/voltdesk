@@ -39,7 +39,7 @@ it('preserves all 81 old tool fields and code, with exact Phase6 editorial-link 
   }
 });
 it('registers 82/83 KR and 74 US with existing facility category and migration registry',()=>{
-  expect(getPublishedTools()).toHaveLength(82);expect(tools).toHaveLength(83);expect(US_ROUTABLE_SLUGS).toHaveLength(74);expect(new Set(US_ROUTABLE_SLUGS).size).toBe(74);expect(US_CALCULATOR_CATALOG).toHaveLength(71);expect(US_SEARCH_INDEX).toHaveLength(114);
+  expect(getPublishedTools()).toHaveLength(85);expect(tools).toHaveLength(86);expect(US_ROUTABLE_SLUGS).toHaveLength(74);expect(new Set(US_ROUTABLE_SLUGS).size).toBe(74);expect(US_CALCULATOR_CATALOG).toHaveLength(71);expect(US_SEARCH_INDEX).toHaveLength(114);
   expect(getToolBySlug(slug)).toMatchObject({href:kr,domain:'facility',categoryId:'cat-facility-ops'});expect(getCategoryById('cat-facility-ops')?.slug).toBe('facility-ops');
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE')).toHaveLength(64);expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(10);expect(allowlist.filter(r=>r.kind==='workspace')).toHaveLength(4);
 });
@@ -47,7 +47,7 @@ it('publishes US vacuum with VERIFIED formula review and reciprocal hreflang',()
   expect(usAccessDecision(us,'public').allowed).toBe(true);expect(usAccessDecision(us,'disabled').allowed).toBe(false);expect(usAccessDecision(us,'protected-preview').allowed).toBe(true);expect(formulaReviewFor(slug)?.status).toBe('VERIFIED');
   vi.stubEnv('AMPORY_US_BUILD_MODE','public');
   const sitemap=sitemapEntries();
-  expect(sitemap).toHaveLength(230);
+  expect(sitemap).toHaveLength(233);
   const phase8fSnapshot=JSON.parse(fs.readFileSync(join(process.cwd(),'artifacts/engineering-phase8f-final-operation/url-inventory.json'),'utf8')) as {sitemapAll:string[]};
   const prior=new Set(phase8fSnapshot.sitemapAll);
   const added=sitemap.filter((p)=>!prior.has(p));
@@ -58,7 +58,7 @@ it('publishes US vacuum with VERIFIED formula review and reciprocal hreflang',()
     '/us/tools/electrical/lux',
     '/us/tools/electrical/soil-resistivity',
   ] as const;
-  expect(added.sort()).toEqual([...PHASE4_GUIDE_PATHS, ...US_3D1_RELEASE_PATHS].sort());
+  expect(added.sort()).toEqual([...PHASE4_GUIDE_PATHS, ...US_3D1_RELEASE_PATHS, '/tools/electrical/resistor-network', '/tools/electrical/ohms-law', '/tools/electrical/resistor-color-code'].sort());
   expect(sitemap).toContain(kr);expect(sitemap).toContain(us);expect(hreflangLanguagesForKrPath(kr)).not.toBeNull();expect(buildUsHomeCatalog().searchItems.some(r=>r.href===us)).toBe(true);expect(getRegionalSwitchTarget(kr,'US')).toBe(us);
   vi.stubEnv('AMPORY_US_BUILD_MODE','protected-preview');expect(buildUsHomeCatalog().calculators.some(r=>r.href===us)).toBe(true);expect(getRegionalSwitchTarget(kr,'US')).toBe(us);expect(regionalSwitchTargets('KR')[kr]).toBe(us);expect(regionalSwitchTargets('US')[us]).toBe(kr);
 });

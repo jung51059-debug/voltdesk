@@ -1,3 +1,5 @@
+import { Phase4bIntentSection } from '@/components/seo/phase4b-sections';
+import { ThreePhasePowerGuide } from '@/components/calculators/three-phase-power-guide';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -135,6 +137,8 @@ export default async function UsElectricalToolPage({ params }: Props) {
       <UsDevBanner />
       <JsonLd data={usCalculatorJsonLd(tool)} />
       <UsCalculatorWorkspace tool={tool} formula={formula} />
+      {slug === "three-phase-current" ? <ThreePhasePowerGuide us /> : null}
+      {slug === "single-phase-current" ? <Phase4bIntentSection kind="single" us /> : null}
     </div>
   );
 }

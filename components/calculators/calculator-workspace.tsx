@@ -1,5 +1,8 @@
 "use client";
+import { renderCalculationField as renderField } from './calculation-field';
 
+import { convertSchemaValue } from '@/lib/us/schema-values';
+import { isPowerBasisTool, powerBasisHandoff } from '@/lib/calculations/power-basis';
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { CalculatorExplain } from "@/components/calculators/calculator-explain";
@@ -43,111 +46,19 @@ function isBasicDetailedToggle(field: FieldDef) {
   );
 }
 
-function renderField(
-  field: FieldDef,
-  values: Record<string, string>,
-  setField: (id: string, value: string) => void,
-  formId: string,
-  error?: string,
-) {
-  const inputId = `${formId}-${field.id}`;
-  const errorId = `${inputId}-error`;
-  return (
-    <div key={field.id}>
-      <label htmlFor={inputId} className="text-sm font-medium">
-        {field.label}
-        {field.required ? <span className="text-danger-ink"> *</span> : null}
-      </label>
-      {field.hint ? <p className="mt-1 text-xs text-muted">{field.hint}</p> : null}
-      {field.kind === "select" ? (
-        <select
-          id={inputId}
-          className="mt-1.5 h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
-          value={values[field.id] ?? ""}
-          onChange={(event) => setField(field.id, event.target.value)}
-        >
-          {field.options?.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      ) : field.kind === "textarea" ? (
-        <textarea
-          id={inputId}
-          rows={4}
-          placeholder={field.placeholder}
-          value={values[field.id] ?? ""}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-base"
-          onChange={(event) => setField(field.id, event.target.value)}
-        />
-      ) : field.kind === "text" ? (
-        <input
-          id={inputId}
-          type="text"
-          enterKeyHint="done"
-          placeholder={field.placeholder}
-          value={values[field.id] ?? ""}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          className="mt-1.5 h-11 w-full rounded-lg border border-border bg-surface px-3 text-base"
-          onChange={(event) => setField(field.id, event.target.value)}
-        />
-      ) : (
-        <div className="mt-1.5 flex gap-2">
-          <input
-            id={inputId}
-            inputMode="decimal"
-            enterKeyHint="done"
-            type="text"
-            min={field.min}
-            max={field.max}
-            step={field.step}
-            placeholder={field.placeholder}
-            value={values[field.id] ?? ""}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? errorId : undefined}
-            className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-base"
-            onChange={(event) => setField(field.id, event.target.value)}
-          />
-          {field.unitField && field.units ? (
-            <select
-              aria-label={`${field.label} 단위`}
-              className="h-11 w-[88px] rounded-lg border border-border bg-surface px-2 text-sm"
-              value={values[field.unitField] ?? field.units[0]?.value}
-              onChange={(event) => setField(field.unitField!, event.target.value)}
-            >
-              {field.units.map((unit) => (
-                <option key={unit.value} value={unit.value}>
-                  {unit.label}
-                </option>
-              ))}
-            </select>
-          ) : null}
-        </div>
-      )}
-      {error ? (
-        <p id={errorId} className="mt-1 flex items-center gap-1 text-sm text-danger-ink">
-          <AlertTriangle className="size-3.5" aria-hidden />
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 export function CalculatorWorkspace({
   tool,
   formula,
   related,
   articles,
+  operatingSupplement,
 }: {
   tool: CalculatorTool;
   formula: FormulaDefinition;
   related: CalculatorTool[];
   articles: ReferenceArticle[];
+  operatingSupplement?: ReactNode;
 }) {
   const technicalGuides = useMemo(() => krTechnicalGuidesForCalculator(tool.slug), [tool.slug]);
   const relatedArticles = useMemo(() => {
@@ -183,7 +94,7 @@ export function CalculatorWorkspace({
     if (Object.keys(incoming).length === 0) return;
     queueMicrotask(() => {
       setValues((current) => {
-        const next = { ...current, ...incoming };
+        const next = { ...current, ...incoming, ...(isPowerBasisTool(tool.slug) ? powerBasisHandoff(incoming) : {}) };
         if (incoming.mode === "detailed") setShowAdvanced(true);
         const engine = engines[tool.slug];
         if (engine) setOutcome(engine(next, prefs.precision));
@@ -192,12 +103,13 @@ export function CalculatorWorkspace({
     });
   }, [tool.slug, prefs.precision]);
 
-  const fields = useMemo(() => schema?.fields ?? [], [schema]);
+  const fields = useMemo(() => (schema?.fields ?? []).map(field => isPowerBasisTool(tool.slug) && field.id === 'power' ? { ...field, label: values.powerBasis === 'mechanical-output' ? '기계적 출력 전력' : '전기 입력 전력' } : field), [schema, tool.slug, values.powerBasis]);
   const modeField = fields.find(isBasicDetailedToggle);
   const basicFields = fields.filter((field) => !field.advanced && !isBasicDetailedToggle(field));
   const advancedFields = fields.filter((field) => field.advanced);
 
   function setField(id: string, value: string) {
+    if (isPowerBasisTool(tool.slug)) setOutcome(null);
     setDirty(true);
     if (tool.slug === "transformer-impedance") {
       setOutcome(engines[tool.slug]({ ...values, [id]: value }, prefs.precision));
@@ -205,6 +117,7 @@ export function CalculatorWorkspace({
     }
     setValues((current) => {
       const next = { ...current, [id]: value };
+      if (isPowerBasisTool(tool.slug)) { const unit = schema?.fields.find(f=>f.unitField===id); if (unit) next[unit.id] = convertSchemaValue(current[unit.id] ?? '', current[id], value); }
       if ((tool.slug === "contract-power-current" || tool.slug === "amp-to-kw") && id === "phase") {
         const suggested = contractPowerVoltageSuggestion(value, current.voltage ?? "", current.voltageUnit ?? "V");
         if (suggested) next.voltage = suggested;
@@ -421,6 +334,8 @@ export function CalculatorWorkspace({
         </div>
         <div>{resultBlock}</div>
       </form>
+
+      {tool.slug === "energy-cost" && values.mode === "operating" ? operatingSupplement : null}
 
       <CalculatorExplain slug={tool.slug} formula={formula} />
 

@@ -1,0 +1,145 @@
+{
+  "slug": "three-phase-current",
+  "beforeHash": "af5512eec47f12eb0d655f602ad0b695ab7bd77d48af424bac3d453d8b9740ac",
+  "afterHash": "d26bb7685c5952091507f105c3a4db6078c615f1ed0cbaa29ddb1979e9945183",
+  "after": {
+    "id": "tool-three-phase-current",
+    "slug": "three-phase-current",
+    "href": "/tools/electrical/three-phase-current",
+    "categoryId": "cat-electrical-basics",
+    "domain": "electrical",
+    "name": "3상 부하전류 계산기",
+    "nameEn": "Three-phase load current calculator",
+    "pageHeading": "3상 전류 계산기 — 평형 부하 선전류",
+    "metaTitle": "3상 전류 계산기, 선간전압·kW·역률·A",
+    "metaDescription": "평형 3상: I=P_in/(√3×선간전압×PF). 전기 입력·기계적 출력 기준을 선택하며, 기계적 출력 모드에서만 P_in=P_out/η를 적용합니다. 380V·30kW·PF0.9·η1→50.64A. 불평형·고조파는 미모델.",
+    "description": "선간전압, 유효전력, 역률로 3상 선전류를 계산합니다.",
+    "longDescription": "380V, 30kW, 역률 0.9, 효율 1이면 선전류는 약 50.64A입니다. 계산된 전류만으로 차단기나 전선 굵기를 정하지 않습니다.",
+    "formulaId": "formula-three-phase-current",
+    "tags": [
+      "3상",
+      "전류",
+      "선전류",
+      "380V",
+      "440V"
+    ],
+    "synonyms": [
+      "삼상전류",
+      "3상 전류",
+      "three phase current",
+      "선전류",
+      "부하전류",
+      "load current"
+    ],
+    "relatedToolIds": [
+      "tool-kw-kva-hp",
+      "tool-power-factor",
+      "tool-voltage-drop",
+      "tool-transformer-load",
+      "tool-single-phase-current",
+      "tool-breaker-current"
+    ],
+    "relatedArticleIds": [
+      "art-motor-kw-input",
+      "art-kw-vs-kva",
+      "art-single-vs-three",
+      "art-phase-unbalance-neutral",
+      "art-breaker-and-cable"
+    ],
+    "complexity": "basic",
+    "featured": true,
+    "recentlyAdded": false,
+    "status": "published",
+    "updatedAt": "2026-08-20",
+    "faqs": [
+      {
+        "question": "380V 30kW는 몇 A인가요?",
+        "answer": "역률 0.9, 효율 1이면 30,000W / (√3 × 380 × 0.9) = 50.64A입니다. 기계적 출력30kW 모드에서 효율0.92를 적용하면 전기 입력32.6087kW·36.2319kVA·55.05A입니다."
+      },
+      {
+        "question": "역률이 낮아지면 전류는 어떻게 변하나요?",
+        "answer": "같은 전력과 전압에서 역률은 분모에 있습니다. 역률이 낮아지면 선전류는 커집니다."
+      },
+      {
+        "question": "계산된 전류로 바로 차단기를 선정해도 되나요?",
+        "answer": "안 됩니다. 부하 특성, 기동전류, 허용전류, 설치조건과 제조사 자료를 따로 확인해야 합니다."
+      },
+      {
+        "question": "효율은 언제 1로 두나요?",
+        "answer": "전기 입력 전력 모드에서는 효율을 사용하지 않습니다. 기계적 출력 전력 모드에서는 명판 효율로 한 번 나눕니다. 보관된 효율0.92는 기계적 출력 예제 값입니다."
+      },
+      {
+        "question": "380V와 400V 중 무엇을 넣나요?",
+        "answer": "실제 사용 선간전압을 넣습니다. 한국 저압 동력은 380V가 흔하고, IEC 공칭은 400V인 경우가 있습니다."
+      },
+      {
+        "question": "선전류와 상전류·상전압은 어떻게 다른가요?",
+        "answer": "이 식의 V는 선간전압(VL-L)이고 결과 I는 선전류입니다. 평형 Y결선에서 상전압은 VL-L/√3이지만, 입력 칸에는 선간전압을 넣습니다. 상전류만 따로 구하는 모드는 없습니다."
+      }
+    ]
+  },
+  "single": {
+    "slug": "single-phase-current",
+    "beforeHash": "59a34e444dee54a0e9305cc18b4f810cff2c85d483ec08e82f6830449eff1d27",
+    "after": {
+      "id": "tool-single-phase-current",
+      "slug": "single-phase-current",
+      "href": "/tools/electrical/single-phase-current",
+      "categoryId": "cat-electrical-basics",
+      "domain": "electrical",
+      "name": "단상 부하전류 계산기",
+      "nameEn": "Single-phase load current calculator",
+      "pageHeading": "단상 부하전류 계산기",
+      "metaTitle": "단상 전류 계산기, 220V kW를 A로 계산",
+      "metaDescription": "단상 I=P_in/(V·PF)로 220V 부하전류를 계산하고, 기계적 출력 모드에서만 효율을 적용합니다. 3kW·220V·PF1이면 13.64A입니다. 3상 선전류와 식을 구분합니다.",
+      "description": "단상 유효전력, 전압, 역률, 효율로 부하전류를 계산합니다.",
+      "longDescription": "단상 전열, 조명, 소형 동력의 정상 운전 전류를 산정합니다. 결과는 참고용 부하전류이며 차단기나 케이블 선정의 최종 기준이 아닙니다. 3상은 √3가 들어가는 3상 전류 계산기를 쓰세요.",
+      "formulaId": "formula-single-phase-current",
+      "tags": [
+        "단상",
+        "전류",
+        "부하",
+        "A",
+        "kW"
+      ],
+      "synonyms": [
+        "단상전류",
+        "single phase current",
+        "1상 전류",
+        "load current",
+        "I=P/V",
+        "220V 전류"
+      ],
+      "relatedToolIds": [
+        "tool-three-phase-current",
+        "tool-power-factor",
+        "tool-voltage-drop",
+        "tool-kw-kva-hp"
+      ],
+      "relatedArticleIds": [
+        "art-single-vs-three",
+        "art-kw-vs-kva"
+      ],
+      "complexity": "basic",
+      "featured": true,
+      "recentlyAdded": false,
+      "status": "published",
+      "updatedAt": "2026-11-01",
+      "faqs": [
+        {
+          "question": "3상 전류 계산기와 무엇이 다른가요?",
+          "answer": "전기 입력 P_in 기준 단상은 I=P_in/(V·PF), 3상은 I=P_in/(√3·V·PF)입니다. 기계적 출력 모드에서만 P_in=P_out/η를 적용합니다. 380V 3상 선전류가 필요하면 3상 전류 계산기를 쓰세요."
+        },
+        {
+          "question": "역률을 모르면 어떻게 하나요?",
+          "answer": "저항성 전열·백열 부하는 1.0에 가깝습니다. 모터나 전자식 부하는 명판 역률을 사용하세요. 모르면 0.8~0.85를 가정하되, 결과를 설계 확정값으로 쓰지 마세요."
+        },
+        {
+          "question": "효율은 언제 입력하나요?",
+          "answer": "기계적 출력 전력 모드에서만 효율을 한 번 적용합니다. 전기 입력 전력 모드에서는 효율 필드를 사용하지 않습니다."
+        }
+      ]
+    },
+    "afterHash": "2c37bfdb1f771128390323c2f25988beb750ef005d9b51aa04b068536406c011"
+  }
+}

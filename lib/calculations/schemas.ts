@@ -1,3 +1,5 @@
+import { resistorColorSchema } from './resistor-color-code-adapter';
+import { electricalPhase4a2Schemas } from './electrical-phase4a2-adapters';
 import { extraFormSchemas } from "@/lib/calculations/schemas-extra";
 import { POWER_STRIP_EMPTY_LOADS } from "@/lib/calculations/power-strip";
 
@@ -47,6 +49,8 @@ export const baseFormSchemas: Record<string, FormSchema> = {
     slug: "single-phase-current",
     layout: "simple",
     defaults: {
+      powerBasis: "electrical-input",
+      powerBasisVersion: "1",
       power: "3",
       powerUnit: "kW",
       voltage: "220",
@@ -55,16 +59,19 @@ export const baseFormSchemas: Record<string, FormSchema> = {
       efficiency: "1",
     },
     fields: [
-      { id: "power", label: "유효전력", kind: "number", required: true, min: 0, step: "any", unitField: "powerUnit", units: powerUnits },
+      { id: "powerBasis", label: "전력 기준", kind: "select", options: [{ value: "legacy-unresolved", label: "전력 기준을 선택하세요" }, { value: "electrical-input", label: "전기 입력 전력" }, { value: "mechanical-output", label: "기계적 출력 전력" }], hint: "기준 전환 시 입력 숫자는 유지되고 이전 결과는 지워집니다." },
+      { id: "power", label: "전기 입력 전력", kind: "number", required: true, min: 0, step: "any", unitField: "powerUnit", units: powerUnits },
       { id: "voltage", label: "전압", kind: "number", required: true, min: 0, step: "any", unitField: "voltageUnit", units: voltageUnits },
       { id: "pf", label: "역률 PF", kind: "number", min: 0, max: 1, step: "0.01", hint: "모르면 전열 1.0, 모터 0.8~0.85" },
-      { id: "efficiency", label: "효율 η", kind: "number", min: 0, max: 1, step: "0.01", advanced: true, hint: "전기 입력을 알고 있으면 1.0" },
+      { id: "efficiency", label: "효율 η", kind: "number", min: 0, max: 1, step: "0.01", visibleWhen: { field: "powerBasis", values: ["mechanical-output"] }, hint: "전기 입력 = 기계적 출력 / 효율. 기계적 출력 모드에서 한 번 적용합니다." },
     ],
   },
   "three-phase-current": {
     slug: "three-phase-current",
     layout: "simple",
     defaults: {
+      powerBasis: "electrical-input",
+      powerBasisVersion: "1",
       power: "45",
       powerUnit: "kW",
       voltage: "380",
@@ -73,10 +80,11 @@ export const baseFormSchemas: Record<string, FormSchema> = {
       efficiency: "0.92",
     },
     fields: [
-      { id: "power", label: "유효전력", kind: "number", required: true, min: 0, step: "any", unitField: "powerUnit", units: powerUnits, hint: "전기 입력 kW입니다. 모터 축출력이면 상세 조건의 효율로 나눕니다." },
+      { id: "powerBasis", label: "전력 기준", kind: "select", options: [{ value: "legacy-unresolved", label: "전력 기준을 선택하세요" }, { value: "electrical-input", label: "전기 입력 전력" }, { value: "mechanical-output", label: "기계적 출력 전력" }], hint: "기준 전환 시 입력 숫자는 유지되고 이전 결과는 지워집니다." },
+      { id: "power", label: "전기 입력 전력", kind: "number", required: true, min: 0, step: "any", unitField: "powerUnit", units: powerUnits },
       { id: "voltage", label: "선간전압", kind: "number", required: true, min: 0, step: "any", unitField: "voltageUnit", units: voltageUnits, hint: "3상 선간전압 (예: 380 V)" },
       { id: "pf", label: "역률 PF", kind: "number", min: 0, max: 1, step: "0.01" },
-      { id: "efficiency", label: "효율 η", kind: "number", min: 0, max: 1, step: "0.01", advanced: true, hint: "전기 입력을 알고 있으면 1.0. 축출력이면 명판 효율. 기본 0.92는 45kW 펌프 예시입니다." },
+      { id: "efficiency", label: "효율 η", kind: "number", min: 0, max: 1, step: "0.01", visibleWhen: { field: "powerBasis", values: ["mechanical-output"] }, hint: "전기 입력 = 기계적 출력 / 효율. 기계적 출력 모드에서 한 번 적용합니다." },
     ],
   },
   "contract-power-current": {
@@ -644,6 +652,8 @@ export const baseFormSchemas: Record<string, FormSchema> = {
 };
 
 export const formSchemas: Record<string, FormSchema> = {
+  'resistor-color-code': resistorColorSchema,
+  ...electricalPhase4a2Schemas,
   ...baseFormSchemas,
   ...extraFormSchemas,
 };

@@ -5,7 +5,7 @@ import { solveOhm } from './us/new-tools';
 import { calculateEvChargingCost, evChargingDefaults } from './us/ev-charging-cost';
 import { usSeo2cContent } from './us/seo-keyword-2c-content';
 import allowlist from './us/release-allowlist.json';
-import phase2a from '@/docs/seo-research/2026-12-14/phase-2a/data-before.json';
+import phase2a from '@/docs/seo-research/2026-12-14/phase-4a3/public-baseline.json';
 import { buildUsToolPresentation } from './us/tool-presentation';
 import { sitemapEntries } from './seo';
 import type { CalculationOutcome } from './types';

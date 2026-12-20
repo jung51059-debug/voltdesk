@@ -87,7 +87,7 @@ describe("Phase 3D-2 — published 71종 메타", () => {
   const published = getPublishedTools();
 
   it("71종", () => {
-    expect(published).toHaveLength(82);
+    expect(published).toHaveLength(85);
   });
 
   it("무관 fallback 없음 (3D-1 P1 22종)", () => {

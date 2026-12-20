@@ -11,7 +11,7 @@ import {hreflangLanguagesForKrPath} from '@/lib/us/release-seo';
 import allowlist from '@/lib/us/release-allowlist.json';
 afterEach(()=>vi.unstubAllEnvs());
 it('registers 76 KR calculators and 69 US routes without expanding publication',()=>{
-  expect(getPublishedTools()).toHaveLength(82);expect(US_ROUTABLE_SLUGS).toHaveLength(74);
+  expect(getPublishedTools()).toHaveLength(85);expect(US_ROUTABLE_SLUGS).toHaveLength(74);
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE')).toHaveLength(64);
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(10);
   expect(allowlist.filter(r=>r.kind==='workspace')).toHaveLength(4);

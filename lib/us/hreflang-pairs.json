@@ -230,5 +230,9 @@
   {
     "usPath": "/us/tools/categories/ev-charging",
     "krPath": "/tools/categories/ev-charging"
+  },
+  {
+    "usPath": "/us/tools/electrical/ohms-law",
+    "krPath": "/tools/electrical/ohms-law"
   }
 ]

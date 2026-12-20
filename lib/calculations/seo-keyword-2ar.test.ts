@@ -1,3 +1,4 @@
+import { phase4a2FileHash } from './seo-keyword-4a2-expectations';
 import {assertFinalApprovedPath,finalAmendment} from './seo-keyword-3d1-chain.test-support';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -5,7 +6,7 @@ import fs from 'node:fs';
 import approved from './seo-keyword-2ar-approved.json';
 import approved2b from './seo-keyword-2b-approved.json';
 import beforeTools from './engineering-ev-baseline.json';
-import phase2a from '@/docs/seo-research/2026-12-14/phase-2a/data-before.json';
+import phase2a from '@/docs/seo-research/2026-12-14/phase-4a3/public-baseline.json';
 import phase2ar from '@/docs/seo-research/2026-12-14/phase-2ar/baseline.json';
 import approved2c from './seo-keyword-2c-approved.json';
 import { approvedSeoFileHash } from './seo-keyword-2c-expectations';
@@ -39,18 +40,18 @@ it('limits the approved tool snapshot changes to reviewed editorial fields',()=>
 it('validates every public sitemap URL against frozen inventory and publication provenance',()=>{
   setMode('public');
   const paths=sitemapEntries();
-  expect(paths).toHaveLength(230);
-  expect(new Set(paths).size).toBe(230);
+  expect(paths).toHaveLength(233);
+  expect(new Set(paths).size).toBe(233);
   expect([...paths].sort()).toEqual(phase2a.sitemap);
   const staticPaths=['/','/about','/tools','/tools/electrical','/tools/facility','/references','/privacy','/terms','/contact','/sources','/resources/electrical-qr-card'];
   const krSources=[...staticPaths,...getHubCategories().map(c=>`/tools/categories/${c.slug}`),...getPublishedTools().map(t=>t.href),...articles.map(a=>a.href)];
   const usSources=allowlist.filter(r=>r.status==='READY_FOR_RELEASE'&&r.proposedIndex).map(r=>r.path);
   expect([...krSources,...usSources].sort()).toEqual([...paths].sort());
-  expect(getPublishedTools()).toHaveLength(82);
+  expect(getPublishedTools()).toHaveLength(85);
   expect(articles).toHaveLength(37);
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE'&&r.proposedIndex)).toHaveLength(64);
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(10);
-  expect(pairs).toHaveLength(58);
+  expect(pairs).toHaveLength(59);
   for(const row of allowlist){
     expect(paths.includes(row.path),row.path).toBe(row.status==='READY_FOR_RELEASE'&&row.proposedIndex);
     if(!paths.includes(row.path))continue;
@@ -64,12 +65,12 @@ it('validates every public sitemap URL against frozen inventory and publication 
 
 it('keeps disabled and protected-preview sitemaps to the exact approved 149 KR URLs',()=>{
   const expected=phase2a.sitemap.filter(path=>!path.startsWith('/us'));
-  expect(expected).toHaveLength(149);
+  expect(expected).toHaveLength(152);
   for(const mode of ['disabled','protected-preview']){
     setMode(mode);
     const paths=sitemapEntries();
     expect([...paths].sort()).toEqual(expected);
-    expect(new Set(paths).size).toBe(149);
+    expect(new Set(paths).size).toBe(152);
     for(const row of allowlist)expect(isUsPathSearchIndexable(row.path)).toBe(false);
   }
 });
@@ -110,17 +111,17 @@ it('preserves Phase 2A/2B approved product file hashes against the frozen chain'
     const onDisk=hash(path);
     if(finalAmendment.files[path]) { assertFinalApprovedPath(path,finalAmendment.files[path].after); continue; }
     if(amend3d1Changed){
-      expect(onDisk).toBe(amend3d1Entry!.after);
+      expect(onDisk).toBe(phase4a2FileHash(path, amend3d1Entry!.after));
       const chainRoot=phaseBefore ?? approved.files[path as keyof typeof approved.files]?.before;
-      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(amend3d1Entry!.after);
+      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(phase4a2FileHash(path,amend3d1Entry!.after));
     }else if(amend3cChanged){
-      expect(onDisk).toBe(amend3cEntry!.after);
+      expect(onDisk).toBe(phase4a2FileHash(path, amend3cEntry!.after));
       const chainRoot=phaseBefore ?? approved.files[path as keyof typeof approved.files]?.before;
-      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(amend3cEntry!.after);
+      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(phase4a2FileHash(path,amend3cEntry!.after));
     }else if(amend3bChanged){
-      expect(onDisk).toBe(amend3bEntry!.after);
+      expect(onDisk).toBe(phase4a2FileHash(path, amend3bEntry!.after));
       const chainRoot=phaseBefore ?? approved.files[path as keyof typeof approved.files]?.before;
-      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(amend3bEntry!.after);
+      if(chainRoot) expect(approvedSeoFileHash(path,chainRoot)).toBe(phase4a2FileHash(path,amend3bEntry!.after));
     }else if(before){
       expect(onDisk).toBe(approvedSeoFileHash(path,before));
     }else{

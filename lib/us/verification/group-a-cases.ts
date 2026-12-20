@@ -35,7 +35,7 @@ export const GROUP_A_VERIFY_CASES: VerifyCase[] = [
   {
     slug: "three-phase-current",
     domain: "electrical",
-    inputs: schemaInputs("three-phase-current", { power: "10", powerUnit: "kW", voltage: "208", pf: "0.85", efficiency: "0.95" }),
+    inputs: schemaInputs("three-phase-current", { powerBasis: "mechanical-output", powerBasisVersion: "1", power: "10", powerUnit: "kW", voltage: "208", pf: "0.85", efficiency: "0.95" }),
   },
   {
     slug: "amp-to-kw",

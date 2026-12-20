@@ -188,6 +188,12 @@ export function translateKoEngineText(text: string): string {
 }
 
 export function localizeCalculationResult(result: CalculationResult): CalculationResult {
+  if (result.inputSummary?.some(r => r.label === 'Power basis')) return result;
+  if (result.inputSummary?.some(r => r.label === '전력 기준')) {
+    const rules: [string,string][] = [['전기 입력 유효전력','Electrical Input Real Power'],['기계적 출력 전력','Mechanical Output Power'],['전기 입력 전력','Electrical Input Power'],['기계적 출력','Mechanical Output Power'],['전력 기준','Power basis'],['피상전력','Apparent Power'],['균형 3상 선전류','balanced three-phase line current'],['단상 전류','single-phase current'],['선전류','Line current'],['부하전류','Load current'],['선간전압','Line-to-line voltage'],['전압','Voltage'],['역률','Power factor'],['효율 미적용','efficiency not applied'],['효율','Efficiency'],['에서 ','; '],['는 ',' = '],['입니다.','.']];
+    const translate = (s: string) => rules.reduce((v,[a,b])=>v.replaceAll(a,b),s);
+    return { ...result, metrics: result.metrics.map(m=>({...m,label:translate(m.label)})), inputSummary: result.inputSummary.map(r=>({label:translate(r.label),value:translate(r.value)})), interpretation: translate(result.interpretation ?? ''), steps: result.steps?.map(translate) };
+  }
   return {
     ...result,
     metrics: result.metrics.map((m) => ({
@@ -267,6 +273,7 @@ function finalizeUsStrings<T>(value: T): T {
 
 export function localizeOutcome(outcome: CalculationOutcome | null): CalculationOutcome | null {
   if (!outcome) return null;
+  if (!outcome.ok && outcome.fieldErrors.powerBasis) return { ...outcome, fieldErrors: { powerBasis: 'Choose Electrical Input Power or Mechanical Output Power before calculating.' } };
   if (!outcome.ok) return localizeFailure(outcome);
   return finalizeUsStrings(localizeCalculationResult(outcome));
 }

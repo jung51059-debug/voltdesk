@@ -7,7 +7,7 @@ import { calculateElectricalLoad, electricalLoadDefaults } from './us/electrical
 import { usSeo2bContent } from './us/seo-keyword-2b-content';
 import allowlist from './us/release-allowlist.json';
 import pairs from './us/hreflang-pairs.json';
-import phase2a from '@/docs/seo-research/2026-12-14/phase-2a/data-before.json';
+import phase2a from '@/docs/seo-research/2026-12-14/phase-4a3/public-baseline.json';
 import { getPublishedTools } from './data/tools';
 import { sitemapEntries } from './seo';
 import type { CalculationOutcome } from './types';
@@ -24,10 +24,10 @@ function value(out: CalculationOutcome, id: string) {
 
 it('keeps publication inventory aligned with Phase 2-A baseline', () => {
   vi.stubEnv('AMPORY_US_BUILD_MODE', 'public');
-  expect(getPublishedTools().length).toBe(82);
+  expect(getPublishedTools().length).toBe(85);
   expect(allowlist.filter((r) => r.kind === 'calculator' && r.status === 'READY_FOR_RELEASE' && r.proposedIndex)).toHaveLength(64);
   expect(allowlist.filter((r) => r.kind === 'calculator' && r.status.startsWith('BLOCKED'))).toHaveLength(10);
-  expect(pairs).toHaveLength(58);
+  expect(pairs).toHaveLength(59);
   expect(sitemapEntries().sort()).toEqual(phase2a.sitemap);
   for (const slug of target2aKr) {
     const key = slug as keyof typeof phase2a.inputs;

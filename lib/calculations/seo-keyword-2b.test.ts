@@ -1,3 +1,4 @@
+import { phase4a2FileHash } from './seo-keyword-4a2-expectations';
 import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -57,7 +58,7 @@ it('records before/after hashes for every Phase 2-B touched file', () => {
     const amend3c = approved3c.files[path as keyof typeof approved3c.files];
     if ((amend3b && 'before' in amend3b && amend3b.before) || (amend3c && 'before' in amend3c && amend3c.before)) continue;
     const entry = approved.files[path as keyof typeof approved.files];
-    expect(entry.after, path).toBe(hash(path));
+    expect(phase4a2FileHash(path, entry.after), path).toBe(hash(path));
     const amend2a = approved2a.files[path as keyof typeof approved2a.files];
     if (amend2a && 'before' in entry && entry.before) expect(entry.before, path).toBe(amend2a.after);
     else if ('before' in entry && typeof entry.before === 'string') {

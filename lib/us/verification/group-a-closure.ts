@@ -8,7 +8,7 @@ const c = (slug: string, inputs: Record<string, string>, metric: string, expecte
   ({ slug, inputs, metric, expected, unit, formula, bad, boundary });
 export const GROUP_A_CLOSURE: ClosureCase[] = [
   c('single-phase-current', {power:'3',powerUnit:'kW',voltage:'120',voltageUnit:'V',pf:'0.9',efficiency:'1'}, 'current',3000/(120*0.9),'A','I = P/(V PF η)',{voltage:'0'},{pf:'1'}),
-  c('three-phase-current',{power:'10',powerUnit:'kW',voltage:'208',voltageUnit:'V',pf:'0.85',efficiency:'0.95'},'current',10000/(Math.sqrt(3)*208*0.85*0.95),'A','I = P/(√3 VLL PF η)',{pf:'0'},{pf:'1'}),
+  c('three-phase-current',{powerBasis:'mechanical-output',powerBasisVersion:'1',power:'10',powerUnit:'kW',voltage:'208',voltageUnit:'V',pf:'0.85',efficiency:'0.95'},'current',10000/(Math.sqrt(3)*208*0.85*0.95),'A','I = P/(√3 VLL PF η)',{pf:'0'},{pf:'1'}),
   c('amp-to-kw',{phase:'3',current:'100',voltage:'480',voltageUnit:'V',pf:'0.88'},'kw',Math.sqrt(3)*480*100*0.88/1000,'kW','P = √3 VLL I PF/1000',{current:'-1'},{pf:'1'}),
   c('kw-kva-hp',{mode:'from-hp',hp:'50',pf:'0.86'},'kva',50*0.746/0.86,'kVA','S = hp × 0.746/PF (legacy rounded horsepower; no efficiency input)',{hp:'-1'},{pf:'1'}),
   c('power-factor',{mode:'from-power',kw:'250',kva:'312'},'pf',250/312,'—','PF = P/S',{kva:'0'},{kva:'250'}),

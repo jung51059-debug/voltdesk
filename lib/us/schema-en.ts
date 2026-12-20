@@ -101,7 +101,10 @@ const SLUG_FIELD_LABELS: Record<string, Record<string, string>> = {
 export function localizeFormSchema(slug: string, schema: FormSchema): FormSchema {
   const slugLabels = SLUG_FIELD_LABELS[slug] ?? {};
   const slugHints = HINTS_EN[slug] ?? {};
-  const fields: FieldDef[] = schema.fields.map((field) => ({
+  const basisTool = slug === 'single-phase-current' || slug === 'three-phase-current';
+  const fields: FieldDef[] = schema.fields.map((original) => {
+    const field = basisTool && original.id === 'powerBasis' ? { ...original, label: 'Power basis', hint: 'Switching basis keeps the entered number and clears the previous result.', options: [{value:'legacy-unresolved',label:'Choose the power basis'}, {value:'electrical-input',label:'Electrical Input Power'}, {value:'mechanical-output',label:'Mechanical Output Power'}] } : basisTool && original.id === 'efficiency' ? { ...original, hint: 'Electrical input = mechanical output / efficiency. Applied once in Mechanical Output Power mode.' } : original;
+    return ({
     ...field,
     label: localizeSchemaText(slugLabels[field.id] ?? FIELD_LABELS[field.id] ?? field.label, "label")!,
     hint: localizeSchemaText(slugHints[field.id] ?? field.hint, "hint"),
@@ -117,7 +120,7 @@ export function localizeFormSchema(slug: string, schema: FormSchema): FormSchema
       ...unit,
       label: localizeSchemaText(unit.label, "label")!,
     })),
-  }));
+  }); });
   return { ...schema, fields };
 }
 

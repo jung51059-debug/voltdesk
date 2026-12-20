@@ -125,7 +125,7 @@ function baseEntry(tool: ReturnType<typeof getPublishedTools>[number]): UsCalcul
 // Preserve the 71-row KR migration registry. Data-center expansion has dedicated
 // routes, and the existing US-only PUE identity must not acquire a second row.
 export const US_CALCULATOR_CATALOG: UsCalculatorEntry[] = getPublishedTools()
-  .filter(tool => !['data-center-pue', 'server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','ev-charging-cost','vacuum-pressure-converter'].includes(tool.slug)).map(baseEntry);
+  .filter(tool => !['resistor-color-code', 'resistor-network', 'ohms-law', 'data-center-pue', 'server-rack-power','tons-refrigeration-to-kw','chiller-cop','chilled-water-flow','battery-round-trip-efficiency','battery-c-rate','ev-charging-time','ev-charger-amperage','ev-charging-cost','vacuum-pressure-converter'].includes(tool.slug)).map(baseEntry);
 
 applyGroupAUsPublication(US_CALCULATOR_CATALOG);
 const GROUP_B_WORKSPACE_BLOCKED = new Set(["load-flow", "sld", "load-schedule", "cable-schedule"]);

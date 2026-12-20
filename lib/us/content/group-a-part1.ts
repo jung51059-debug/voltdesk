@@ -26,7 +26,7 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
       "Enter real power in kW or W.",
       "Use the voltage at the load (common North American values include 120 V and 240 V).",
       "Enter power factor as a decimal (0.90), not a percentage.",
-      "Set efficiency below 1 only when power is mechanical output.",
+      "Select Electrical Input Power or Mechanical Output Power. Efficiency applies once only in Mechanical Output Power mode.",
       "Compare the primary current (A) to expected full-load current.",
     ],
     workedExample: {
@@ -66,11 +66,11 @@ export const GROUP_A_PART1: Record<string, UsCalculatorContent> = {
       "Enter three-phase real power.",
       "Use line-to-line voltage (480 V, 208 V, etc.).",
       "Decimal power factor; typical motors are lagging below 1.",
-      "Use efficiency 1 when kW is already electrical input power.",
+      "Choose the power basis first. Electrical Input Power ignores efficiency; Mechanical Output Power divides output by efficiency once.",
       "Read the primary line current.",
     ],
     workedExample: {
-      title: "75 kW load at 480 V, PF 0.92, efficiency 0.95",
+      title: "75 kW mechanical output at 480 V, PF 0.92, efficiency 0.95",
       narrative: "I = 75,000 / (√3 × 480 × 0.92 × 0.95) ≈ 103.33 A per line.",
       expectedMetricLabel: "Line current",
       expectedValueContains: "103.33",

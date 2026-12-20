@@ -1,3 +1,4 @@
+import { phase4a2FileHash } from './seo-keyword-4a2-expectations';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -19,5 +20,5 @@ export function assertFinalApprovedPath(path:string,fallback:string){
   expected=amendment.after;
  }
  const actual=createHash('sha256').update(fs.readFileSync(path,'utf8').replaceAll('\r\n','\n')).digest('hex');
- assert.equal(actual,expected,`${path}: final approved bytes`);
+ assert.equal(actual,phase4a2FileHash(path,expected),`${path}: final approved bytes`);
 }

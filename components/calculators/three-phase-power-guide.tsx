@@ -1,0 +1,12 @@
+import Link from 'next/link';
+export function ThreePhasePowerGuide({ us = false }: { us?: boolean }) {
+  const prefix = us ? '/us' : '';
+  return <section className="rounded-2xl border border-border bg-card p-5 space-y-3" aria-label={us ? 'Three-phase power calculation guide' : '3상 전력 계산 방향 안내'}>
+    <h2 className="text-lg font-semibold">{us ? 'Three Phase Power Calculator: choose the calculation direction' : '3상 전력 계산기: 계산 방향 안내'}</h2>
+    <p>{us ? 'This page calculates line current from real power and also displays kW and kVA. Select Electrical Input Power for P_in, or Mechanical Output Power for P_out. Only the latter applies P_in=P_out/η once. Displayed kW and kVA use electrical input power.' : '이 페이지는 유효전력으로 선전류를 구하고 kW·kVA를 함께 표시합니다. 전기 입력 전력과 기계적 출력 전력을 선택합니다. 기계적 출력 모드에서만 P_in=P_out/η를 한 번 적용하며 표시 kW·kVA는 전기 입력 기준입니다.'}</p>
+    <p>S(VA) = √3 × VLL(V RMS) × I(A RMS); P(W) = S × PF; I = P / (√3 × VLL × PF)</p>
+    <p>{us ? 'For 380V, 10A and PF0.8: S≈6.58179kVA, P≈5.26543kW. For 480V, 100A and PF0.8: S≈83.13844kVA, P≈66.51075kW. These relations assume a balanced three-phase system.' : '380V·10A·PF0.8은 약 6.58179kVA·5.26543kW, 480V·100A·PF0.8은 약 83.13844kVA·66.51075kW입니다. 균형 3상 조건이며 VLL은 선간전압입니다.'}</p>
+    <p>{us ? 'Total power factor is P/S. Displacement power factor describes the fundamental voltage-current phase shift. They can differ with distorted currents. Q=√(S²−P²) represents reactive power only under the appropriate sinusoidal model; it is not a general harmonic-load identity.' : '전체 역률은 P/S이고 변위역률은 기본파 전압·전류의 위상차를 나타냅니다. 왜곡 전류가 있으면 두 값이 다를 수 있습니다. Q=√(S²−P²)를 무효전력으로 해석하는 것은 적절한 정현파 모델에 한하며 모든 고조파 부하에 일반화하지 않습니다.'}</p>
+    <ul className="space-y-2"><li><Link className="text-primary underline" href={`${prefix}/tools/electrical/amp-to-kw`}>{us ? 'Current → real power: select balanced three-phase in Watts and Amps' : '전류 → 유효전력: W↔A에서 균형 3상 선택'}</Link></li><li><Link className="text-primary underline" href={`${prefix}/tools/electrical/kw-kva-hp`}>{us ? 'kW / kVA conversion with power factor' : '역률을 이용한 kW·kVA 변환'}</Link></li><li><Link className="text-primary underline" href={`${prefix}/tools/electrical/power-triangle`}>{us ? 'Sinusoidal power triangle' : '정현파 전력 삼각형'}</Link></li><li><Link className="text-primary underline" href={`${prefix}/tools/electrical/power-factor`}>{us ? 'Power factor calculator and limitations' : '역률 계산과 적용 범위'}</Link></li></ul>
+  </section>;
+}

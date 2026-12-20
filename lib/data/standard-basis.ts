@@ -1,3 +1,5 @@
+import { resistorColorBasis } from './resistor-color-code';
+import { electricalPhase4a2Bases } from './electrical-phase4a2-support';
 import type { CalculatorTool } from "@/lib/types";
 import { getPublishedTools } from "@/lib/data/tools";
 import { publicReferencesForSlug, type FacilityPublicReference } from "@/lib/data/facility-public-references";
@@ -154,6 +156,8 @@ const NO_SELECT = "차단기·케이블·설비 자동 선정 및 규정 적합 
 
 /** 공개된 계산기 전수. 사용하지 않은 표준은 넣지 않습니다. */
 export const standardBases: StandardBasis[] = [
+  resistorColorBasis,
+  ...electricalPhase4a2Bases,
   row("single-phase-current", "formula-single-phase-current", "general-engineering", ["engineering"], "engineering", GENERAL, "단상 I = P/(V PF η)", [NO_SELECT, "보호·허용전류 계산이 아닙니다."]),
   row("three-phase-current", "formula-three-phase-current", "general-engineering", ["engineering"], "engineering", "3상 평형 P = √3 V I PF 역산.", "3상 선전류", [NO_SELECT, "불평형·고조파는 포함하지 않습니다."]),
   row("contract-power-current", "formula-contract-power-current", "general-engineering", ["engineering"], "engineering", "단상·3상 부하전류와 같은 식. 계약전력 산정이 아닙니다.", "입력 kW의 예상 부하전류", [NO_SELECT, "한전 계약전력·차단기 정격을 정하지 않습니다."]),

@@ -11,7 +11,7 @@ describe("US-9 public release SEO (build-time flag required)", () => {
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "disabled");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "disabled");
     try {
-      expect(sitemapEntries()).toHaveLength(149);
+      expect(sitemapEntries()).toHaveLength(152);
       expect(sitemapEntries().some((path) => path.startsWith("/us"))).toBe(false);
     } finally {
       vi.unstubAllEnvs();
@@ -26,9 +26,9 @@ describe("US-9 public release SEO (build-time flag required)", () => {
       const usIndexable = usSitemapIndexablePaths();
       expect(usIndexable).toHaveLength(81);
       for (const path of usIndexable) expect(isUsPathSearchIndexable(path)).toBe(true);
-      expect(sitemapEntries()).toHaveLength(230);
+      expect(sitemapEntries()).toHaveLength(233);
       const krOnly = sitemapEntries().filter((path) => !path.startsWith("/us"));
-      expect(krOnly).toHaveLength(149);
+      expect(krOnly).toHaveLength(152);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -46,7 +46,7 @@ describe("US-9 public release SEO (build-time flag required)", () => {
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
     try {
       const indexable = new Set(usSitemapIndexablePaths());
-      expect(hreflangPairs).toHaveLength(58);
+      expect(hreflangPairs).toHaveLength(59);
       for (const pair of hreflangPairs) {
         expect(indexable.has(pair.usPath), pair.usPath).toBe(true);
         expect(isUsPathSearchIndexable(pair.usPath)).toBe(true);

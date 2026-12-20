@@ -11,13 +11,13 @@ import { allContentMappings } from "@/lib/us/content-mapping";
 describe("Phase US-1 architecture", () => {
   it("한국 sitemap은 승인된 가이드 포함 149 URL이며 /us 경로를 포함하지 않는다", () => {
     const paths = sitemapEntries();
-    expect(paths).toHaveLength(149);
+    expect(paths).toHaveLength(152);
     expect(paths.every((p) => !p.startsWith("/us"))).toBe(true);
     expect(new Set(paths).size).toBe(paths.length);
   });
 
   it("발행 계산기 71개와 US 카탈로그 행이 일치한다", () => {
-    expect(getPublishedTools()).toHaveLength(82);
+    expect(getPublishedTools()).toHaveLength(85);
     expect(US_CALCULATOR_CATALOG).toHaveLength(71);
     const g = countUsCatalogByGroup();
     expect(g.A + g.B + g.C + g.D).toBe(71);

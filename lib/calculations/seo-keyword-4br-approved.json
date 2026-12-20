@@ -1,0 +1,183 @@
+{
+  "scope": "Approved four-page power basis correction; immutable predecessors retained.",
+  "files": {
+    "components/calculators/calculator-workspace.tsx": {
+      "before": "e41f0206d0e18ec49a01a35c9d9a23786137453e0fd445feae13499e12aa1f46",
+      "after": "c14cc45385b51786e7a6a372887ec9c6ac9231c4003bcdab01eb4c5a86f559bb"
+    },
+    "components/calculators/us/us-calculator-workspace.tsx": {
+      "before": "c7ca791dbc19410470130ffd7a0cadde49a319fe1ba09763294f0e405121769e",
+      "after": "afa8aa4da2f1a2feece50938b947e1b3f7ff9c7ec4e518c7ec881c14981c4c56"
+    },
+    "lib/calculations/engines.test.ts": {
+      "before": "471518e427af11b3ae7de6a496fb2718a1621bd97e18d6f2cfe2d95da8459a98",
+      "after": "1472b8a389055892b77c8ff7ca1eef785032ed831dcb05a8800037fd69a31073"
+    },
+    "lib/calculations/engines.ts": {
+      "before": "1e17ec128988d0fed6d84a196d5fa35a0d2220699e045c9f478368600818da65",
+      "after": "720dce7c12f80833f2cada2df759fc5295dc46a1c2b8fd794ccc10513bad8085"
+    },
+    "lib/calculations/handoff.ts": {
+      "before": "8dfba12c8c7aa007a9547cf22c8273fec11eb094f5c65ec9b9ba298aeea81aa2",
+      "after": "d66a65b19ae5038f38eb7cbc96fdfb821c3ca5cb585ed18f0a92d6e5fcf8ab6a"
+    },
+    "lib/calculations/phase3b1-examples.test.ts": {
+      "before": "08df2010155bb22230f92dbba6bf91d39e5b4c04385a3a6fce210c2eabfdb01a",
+      "after": "d24c56849a69d291a440b5a38d7a8596dcb9c61957fde8adc95af8e576a25498"
+    },
+    "lib/calculations/schemas.ts": {
+      "before": "fc212c417371ea719bc2793b2536880aaee98757c95331e18da6828633455009",
+      "after": "a40a79545ce00506f2629942bedacbe31d21a50b387ac8a73a5a1ea34640ec14"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "before": "88eb3f47ef4fa0e48f1cce68d5f6232a1ece6bf55ffb28a8580b581ab13523f2",
+      "after": "3c0ef0c1f68034f59fdc26aba57bf1b5767f0fa335ce6c13ebab15336c3e3141"
+    },
+    "lib/calculations/seo-keyword-2c.test.ts": {
+      "before": "35e7b02cc85fff38624bbc8771ae0c489cc5aa28bd1090cc0afe82ba044a160c",
+      "after": "9ffed9b42fe923ff43d699db96f2fb00200c3c195810ab81e8597e5a5cf34057"
+    },
+    "lib/calculators/result-sheet.test.ts": {
+      "before": "81013331a5db69b5eca648672ddf22235f2e0b5d3a2a272eb0048c5199e560f1",
+      "after": "acf899edde605b401b2c71fa7f60dfeeefcd4c195aafc8b2e79b89135604b392"
+    },
+    "lib/data/calculator-guides.ts": {
+      "before": "e1ac536068bc97f0470be1e076e15f01d8a6560005c3fc11c9bbf5a5981c46e5",
+      "after": "46c54c5872052341687297ad9df9943710b4a86fc1f6a209d152020f9999b969"
+    },
+    "lib/data/formulas.ts": {
+      "before": "e2232a9b0ee3efa071d986ba80af66296e99601b21ca2986b349b5cc9e1cf349",
+      "after": "74dccdc97cd479cc6dec6e8b3cef955c47ec856ec052f76107961fed2d022361"
+    },
+    "lib/data/tools.ts": {
+      "before": "795a212f674ed0e314dd57c31ff321979ffca25d5b78cc60de3148ed857d1380",
+      "after": "524cf36e10061e9043958a2943b3b5fdd3b36ebda511e072683e4c78bc8e375e"
+    },
+    "lib/seo-keyword-2a.test.ts": {
+      "before": "a0d47b7a89a9ae0b93c4dacc1463c2e004f9dddb80bd7ee1c0b75bb3f69693c8",
+      "after": "7cd848b4c66b79e324a64cde179898aac87226a445cb22ab4c6a0b7e0268e53d"
+    },
+    "lib/us/content/group-a-part1.ts": {
+      "before": "3f1c09ec0e70908a9ddcf0fec30fba04e16515b3eb91051dc31d3ebf66320451",
+      "after": "9ec5d3e6580a7da77bd15a9dadd9287a7ada1be810b14c89df64d90247804005"
+    },
+    "lib/us/messages-en.ts": {
+      "before": "3677405cf4bb97d99544ccac41f3b6c785d97f07158d1f85a075b475e608f930",
+      "after": "21733570fa989d149ae52aa8a12f91f54aa2285194274150292959fe43888903"
+    },
+    "lib/us/schema-en.ts": {
+      "before": "526c876b08e55f0ae43fde08559c2623c26733d9c483d73b76ede0d267b88472",
+      "after": "173edce5179f47d45cda2c4a0d78cbb851ff0574225699df92485f33813b03d9"
+    },
+    "lib/us/verification/group-a-cases.ts": {
+      "before": "1302d0b72ce02b544f9ce6e941017a7cfefb5ddc8782eb821198ef12a90db2e6",
+      "after": "85aa271a3fa06aa7c6fddbd018a97085b639f2451214f4a1283ca2924e25c922"
+    },
+    "lib/us/verification/group-a-closure.ts": {
+      "before": "0f95a8636ea901baca9a607c506c283d3c38cf03fc89674bb609d847f991909b",
+      "after": "a7f6a899d36b985b1a60d98bd4526e7707cdb346ce880029184bfcabbccb0f7a"
+    },
+    "components/calculators/three-phase-power-guide.tsx": {
+      "before": "b93fd477fa825c45aa3dc7f2f2b9f46c666d353cfb13347a09d5a2fc88f207a8",
+      "after": "a12eb0360655d4e02a1d2cb795a22f73e51b462c3948c883ef18893131af8867"
+    },
+    "lib/calculations/seo-keyword-4b-expectations.ts": {
+      "before": "f572fe13c32e19f081e888084ba421b8506f54a999efea7faab14eb086323375",
+      "after": "ea37755dd204abd15ecad90d3f6059111fdb13bfc75b60eaa708486df2423714"
+    },
+    "lib/calculations/seo-keyword-4b.test.ts": {
+      "before": "1d47a3aa3d866342d98bcb2a440c4eacc95a2ef42904a9eb4e24238dbeb2f76d",
+      "after": "e3e0cea99c591cdb83a8af576b327b55bf189e9f0333ff21df5b3d0381adf920"
+    }
+  },
+  "raw": {
+    "components/calculators/calculator-workspace.tsx": {
+      "before": "8dd2428a274f41b2ff9069a54ca65a6292a28640f809cb767fd69475e7a5e248",
+      "after": "68ff51bf7db855c5dda41e70803fd4d7af59f0a78b1e62729abe40483bcc684e"
+    },
+    "components/calculators/us/us-calculator-workspace.tsx": {
+      "before": "209018f1a70c774b2500c5b72965c2d85558da86a47c5745d11f78544f609885",
+      "after": "6d2b9ca33c873a709a46d1c91a9cbfff2afae1396b0ac1044c163c2fa2e3d4df"
+    },
+    "lib/calculations/engines.test.ts": {
+      "before": "32b6d1b5c22794246b4f8b017181de135e7c5064d1ac46ab5e62e016bf38e61d",
+      "after": "7db042c6f44556527af16b3fa4a34c0cd62b8a28cc89be8a1c47ec2ea2c91f4a"
+    },
+    "lib/calculations/engines.ts": {
+      "before": "efdf4bbd4e285ffc9d3e4d1be4faf2cd1da2fa2f95b0c5fe7de2ecc723d92a55",
+      "after": "f2b5a74f89f367f939d0c31e2ad2cbb0c2db82d6657e04ff80d553b3b87661aa"
+    },
+    "lib/calculations/handoff.ts": {
+      "before": "c19e56bc5a4d04229da301d5df6a249d2f8c58357aeb8dda45ee43c4ccfe5b3f",
+      "after": "64b94858b655fdf3d9987f1065e3e04b22c345501795d17460897082a1e379f9"
+    },
+    "lib/calculations/phase3b1-examples.test.ts": {
+      "before": "4b2b3c5f86446d4b3f49910b42015598fb44f25f1563f66e2572ece577cf90cb",
+      "after": "8b72308a732fc0ec3cff73014e9513569a8e626aa34eb7a4e106c77fb19e4e1a"
+    },
+    "lib/calculations/schemas.ts": {
+      "before": "ec387989846a2dce64c0bb2bf18940df06196f2713f2ade4455641404eaf5f3b",
+      "after": "ac321621ba5d71cdcaef0eca244283adb88a7d63fa0093fadee89f6d3fea3619"
+    },
+    "lib/calculations/seo-keyword-2c-expectations.ts": {
+      "before": "cac7656e30357848028942c74e57a60879eba51fb9113516c14bff7e1f8e29bf",
+      "after": "30a6a2c2166f8dbb50ac7ca24b19ddfe356c35ead9586a8acd5f57f5e3d81602"
+    },
+    "lib/calculations/seo-keyword-2c.test.ts": {
+      "before": "127f38f27680e2982a81195a8e421fedc3ba9e941776c4b25ce6861631804c4e",
+      "after": "7a397e50777f8b775d530fe01aafa50e35507dca28a7a1d0f557975e0f9f48d9"
+    },
+    "lib/calculators/result-sheet.test.ts": {
+      "before": "2d2d28647a734c072455a32f1945551393bc57f018744472ae1943e17084e35a",
+      "after": "4a8f970db77e059fac95f702795d65142044adb61672bb915e13684576bf9178"
+    },
+    "lib/data/calculator-guides.ts": {
+      "before": "6d80c930ff7232462a948c6272e2223231ebe4d58a29c2436219ae48669c7cd1",
+      "after": "9b341845b09c99baa952a7cd6a3d00f98175a9fc86944d0bc68226feb2844d6f"
+    },
+    "lib/data/formulas.ts": {
+      "before": "9c09394dcf7a443ac24f8ca45e835a7fe80bd87907d1f51810609fd7c4f3302b",
+      "after": "eeb2f08320e965f9a23bf20dd9a06a2756a621ec3ee26b579189fc1022fcd8d1"
+    },
+    "lib/data/tools.ts": {
+      "before": "062e8110c632f8deca86c8c0868f432d7967ffb5f6a51def6d7ecbbafce97a05",
+      "after": "7466a0e0bb1a86310c3f8c276a89914eb743ec5c111fb42c073257903b4a94f5"
+    },
+    "lib/seo-keyword-2a.test.ts": {
+      "before": "c6e9332b33d73c60e3899f07bedf3249291345e217f697ae88fee281904fbbc2",
+      "after": "ac5abcc25e897f0a164d997fcc2ef7c9a4893c64a9a40165c49f4e379ee86ec1"
+    },
+    "lib/us/content/group-a-part1.ts": {
+      "before": "daa94495f46f52ea06d75f43398b4f068f59f18ebae11a7848eb482bd55051c2",
+      "after": "82e46a1a9e6a793fdf5e331d8e42b7ee74ed063cef19a5ea6d8a30236054c12f"
+    },
+    "lib/us/messages-en.ts": {
+      "before": "8e8208c5803a3ff056a204fba8f31db50a261f450120b9c82330d6b058483625",
+      "after": "ec4b78aa73c4556be05c88ff37c12b25d3bbb995808800569251fda428314188"
+    },
+    "lib/us/schema-en.ts": {
+      "before": "036cc396f8d0ba46677debde8ff85de0447ef7504621d4b91efea3f958f3523b",
+      "after": "adc1fc91f906df58dcdb09b54bad8dd83d56faa233a9ba02f81ba38fce20f067"
+    },
+    "lib/us/verification/group-a-cases.ts": {
+      "before": "80808fd0c0007bcc044e6388bd7a0c8683edf229f4138b8aad3442a011571c51",
+      "after": "2ee71fea719fba3a80fb0b2770d98f3c9ea9223ab3b66852bb8a4b68ce0eba37"
+    },
+    "lib/us/verification/group-a-closure.ts": {
+      "before": "5cee02114317626ff9ffaa642cf3539322e7f7a165c904e0e9d8d238c2c56f1b",
+      "after": "786dbb7132c659583e384a7b2b4b11e67ba0767b3b99a3c673c0243df3c7172c"
+    },
+    "components/calculators/three-phase-power-guide.tsx": {
+      "before": "b93fd477fa825c45aa3dc7f2f2b9f46c666d353cfb13347a09d5a2fc88f207a8",
+      "after": "a12eb0360655d4e02a1d2cb795a22f73e51b462c3948c883ef18893131af8867"
+    },
+    "lib/calculations/seo-keyword-4b-expectations.ts": {
+      "before": "f572fe13c32e19f081e888084ba421b8506f54a999efea7faab14eb086323375",
+      "after": "ea37755dd204abd15ecad90d3f6059111fdb13bfc75b60eaa708486df2423714"
+    },
+    "lib/calculations/seo-keyword-4b.test.ts": {
+      "before": "1d47a3aa3d866342d98bcb2a440c4eacc95a2ef42904a9eb4e24238dbeb2f76d",
+      "after": "e3e0cea99c591cdb83a8af576b327b55bf189e9f0333ff21df5b3d0381adf920"
+    }
+  }
+}

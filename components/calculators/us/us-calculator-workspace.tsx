@@ -1,7 +1,9 @@
 "use client";
 
+import { parseHandoff } from '@/lib/calculations/handoff';
+import { isPowerBasisTool, powerBasisHandoff } from '@/lib/calculations/power-basis';
 import Link from "next/link";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, useEffect, type ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { UsGuidePanel } from "@/components/calculators/us/us-guide-panel";
 import { UsResultPanel } from "@/components/calculators/us/us-result-panel";
@@ -150,12 +152,21 @@ export function UsCalculatorWorkspace({ tool, formula }: { tool: UsToolPresentat
   const category = getCategoryById(tool.categoryId);
   const complex = schema?.layout === "complex";
 
-  const fields = useMemo(() => schema?.fields ?? [], [schema]);
+  useEffect(() => {
+    if (!isPowerBasisTool(tool.slug)) return;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('power')) return;
+    const incoming = parseHandoff(params);
+    queueMicrotask(() => { setValues(current => ({ ...current, ...powerBasisHandoff(incoming) })); setOutcome(null); });
+  }, [tool.slug]);
+
+  const fields = useMemo(() => (schema?.fields ?? []).map(field => isPowerBasisTool(tool.slug) && field.id === 'power' ? { ...field, label: values.powerBasis === 'mechanical-output' ? 'Mechanical Output Power' : 'Electrical Input Power' } : field), [schema, tool.slug, values.powerBasis]);
   const modeField = fields.find(isBasicDetailedToggle);
   const basicFields = fields.filter((field) => !field.advanced && !isBasicDetailedToggle(field));
   const advancedFields = fields.filter((field) => field.advanced);
 
   function setField(id: string, value: string) {
+    if (isPowerBasisTool(tool.slug)) setOutcome(null);
     const next = { ...values, [id]: value };
     const unitField=schema?.fields.find(field=>field.unitField===id);
     if(unitField) next[unitField.id]=convertSchemaValue(values[unitField.id]??'',values[id],value);

@@ -14,6 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return getPublishedTools()
     .filter(isFacilityWorkspaceTool)
+    .filter(tool => tool.slug !== "energy-cost")
     .map((tool) => ({ slug: tool.slug }));
 }
 

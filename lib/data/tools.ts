@@ -1,3 +1,5 @@
+import { resistorColorTool } from './resistor-color-code';
+import { electricalPhase4a2Tools } from './electrical-phase4a2';
 import {VACUUM_TOOLS} from './vacuum-pressure-tools';
 import { ENGINEERING_RELATED_SLUGS } from '@/lib/discovery/engineering-related';
 import {EV_TOOLS} from './ev-charging-tools';
@@ -20,7 +22,7 @@ export const baseTools: CalculatorTool[] = [
     pageHeading: "단상 부하전류 계산기",
     metaTitle: "단상 전류 계산기, 220V kW를 A로 계산",
     metaDescription:
-      "단상 I=P/(V·PF·η)로 220V 전열·조명·소형 동력 전류를 계산합니다. 3kW·220V·PF1이면 13.64A입니다. 3상 선전류와 식을 구분합니다.",
+      "단상 I=P_in/(V·PF)로 220V 부하전류를 계산하고, 기계적 출력 모드에서만 효율을 적용합니다. 3kW·220V·PF1이면 13.64A입니다. 3상 선전류와 식을 구분합니다.",
     description: "단상 유효전력, 전압, 역률, 효율로 부하전류를 계산합니다.",
     longDescription:
       "단상 전열, 조명, 소형 동력의 정상 운전 전류를 산정합니다. 결과는 참고용 부하전류이며 차단기나 케이블 선정의 최종 기준이 아닙니다. 3상은 √3가 들어가는 3상 전류 계산기를 쓰세요.",
@@ -43,7 +45,7 @@ export const baseTools: CalculatorTool[] = [
       {
         question: "3상 전류 계산기와 무엇이 다른가요?",
         answer:
-          "단상은 I=P/(V·PF·η), 3상은 I=P/(√3·V·PF·η)입니다. 380V 3상 선전류가 필요하면 3상 전류 계산기를 쓰세요.",
+          "전기 입력 P_in 기준 단상은 I=P_in/(V·PF), 3상은 I=P_in/(√3·V·PF)입니다. 기계적 출력 모드에서만 P_in=P_out/η를 적용합니다. 380V 3상 선전류가 필요하면 3상 전류 계산기를 쓰세요.",
       },
       {
         question: "역률을 모르면 어떻게 하나요?",
@@ -53,7 +55,7 @@ export const baseTools: CalculatorTool[] = [
       {
         question: "효율은 언제 입력하나요?",
         answer:
-          "모터처럼 기계 출력을 입력하는 경우에만 효율을 반영합니다. 전기 입력 전력을 이미 알고 있으면 효율은 1.0으로 두세요.",
+          "기계적 출력 전력 모드에서만 효율을 한 번 적용합니다. 전기 입력 전력 모드에서는 효율 필드를 사용하지 않습니다.",
       },
     ],
   },
@@ -68,7 +70,7 @@ export const baseTools: CalculatorTool[] = [
     pageHeading: "3상 전류 계산기 — 평형 부하 선전류",
     metaTitle: "3상 전류 계산기, 선간전압·kW·역률·A",
     metaDescription:
-      "평형 3상: I=P/(√3×선간전압×PF×η). 전기 입력 kW면 η=1, 축출력이면 명판 효율로 나눕니다. 380V·30kW·PF0.9·η1→50.64A. 불평형·고조파는 미모델.",
+      "평형 3상: I=P_in/(√3×선간전압×PF). 전기 입력·기계적 출력 기준을 선택하며, 기계적 출력 모드에서만 P_in=P_out/η를 적용합니다. 380V·30kW·PF0.9·η1→50.64A. 불평형·고조파는 미모델.",
     description: "선간전압, 유효전력, 역률로 3상 선전류를 계산합니다.",
     longDescription:
       "380V, 30kW, 역률 0.9, 효율 1이면 선전류는 약 50.64A입니다. 계산된 전류만으로 차단기나 전선 굵기를 정하지 않습니다.",
@@ -100,7 +102,7 @@ export const baseTools: CalculatorTool[] = [
       {
         question: "380V 30kW는 몇 A인가요?",
         answer:
-          "역률 0.9, 효율 1이면 30,000W / (√3 × 380 × 0.9) = 50.64A입니다. 효율을 0.92로 두면 55.05A입니다.",
+          "역률 0.9, 효율 1이면 30,000W / (√3 × 380 × 0.9) = 50.64A입니다. 기계적 출력30kW 모드에서 효율0.92를 적용하면 전기 입력32.6087kW·36.2319kVA·55.05A입니다.",
       },
       {
         question: "역률이 낮아지면 전류는 어떻게 변하나요?",
@@ -114,7 +116,7 @@ export const baseTools: CalculatorTool[] = [
       {
         question: "효율은 언제 1로 두나요?",
         answer:
-          "입력한 kW가 이미 전기 입력이면 효율은 1입니다. 모터 축출력이면 명판 효율로 나눕니다. 화면 기본값 0.92는 예시입니다.",
+          "전기 입력 전력 모드에서는 효율을 사용하지 않습니다. 기계적 출력 전력 모드에서는 명판 효율로 한 번 나눕니다. 보관된 효율0.92는 기계적 출력 예제 값입니다.",
       },
       {
         question: "380V와 400V 중 무엇을 넣나요?",
@@ -917,7 +919,7 @@ export const baseTools: CalculatorTool[] = [
   },
 ];
 
-export const tools: CalculatorTool[] = [...baseTools, ...extraTools, ...DATA_CENTER_TOOLS, ...HVAC_TOOLS, ...STORAGE_TOOLS, ...EV_TOOLS, ...VACUUM_TOOLS].map(tool => {
+export const tools: CalculatorTool[] = [...baseTools, ...electricalPhase4a2Tools, resistorColorTool, ...extraTools, ...DATA_CENTER_TOOLS, ...HVAC_TOOLS, ...STORAGE_TOOLS, ...EV_TOOLS, ...VACUUM_TOOLS].map(tool => {
   const cableRelated = ["voltage-drop", "path-voltage-drop", "cable-resistance", "cable-sizing", "cable-ampacity", "cable-parallel", "short-circuit", "transformer-impedance"];
   const rlcRelated = ["power-factor", "power-triangle", "power-factor-correction"];
   const extra = cableRelated.includes(tool.slug) ? ["tool-cable-impedance"] : rlcRelated.includes(tool.slug) ? ["tool-rlc-impedance"] : [];
@@ -925,7 +927,7 @@ export const tools: CalculatorTool[] = [...baseTools, ...extraTools, ...DATA_CEN
 });
 
 export function isElectricalWorkspaceTool(tool: { href: string; slug: string; domain: string }): boolean {
-  return tool.domain === "electrical" && tool.href === `/tools/electrical/${tool.slug}` && Boolean(formSchemas[tool.slug]);
+  return tool.domain === "electrical" && tool.href === `/tools/electrical/${tool.slug}` && (Boolean(formSchemas[tool.slug]) || electricalPhase4a2Tools.some(t => t.slug === tool.slug));
 }
 
 export function isFacilityWorkspaceTool(tool: { href: string; slug: string; domain: string }): boolean {

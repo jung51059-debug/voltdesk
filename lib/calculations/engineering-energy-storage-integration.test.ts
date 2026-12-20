@@ -36,7 +36,7 @@ it('preserves all Phase 1/2 identities and immutable engines, existing battery m
   const us=runValidatedCalculator('battery-capacity',validationDefaults(validationModel('battery-capacity')!));expect(us.values['Required nominal bank capacity']).toBeCloseTo(1000/48,5);expect(us.values['Required nominal energy']).toBe(1);expect(us.values['Target runtime']).toBe(1);
 });
 it('extends the existing UPS category with Phase 8B public storage calculators',()=>{
-  expect(getPublishedTools()).toHaveLength(82);expect(US_ROUTABLE_SLUGS).toHaveLength(74);expect(getCategoryById('cat-ups')?.slug).toBe('ups');expect(getCategoryById('cat-ups')?.name).toContain('ESS');
+  expect(getPublishedTools()).toHaveLength(85);expect(US_ROUTABLE_SLUGS).toHaveLength(74);expect(getCategoryById('cat-ups')?.slug).toBe('ups');expect(getCategoryById('cat-ups')?.name).toContain('ESS');
   expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='READY_FOR_RELEASE')).toHaveLength(64);expect(allowlist.filter(r=>r.kind==='calculator'&&r.status==='BLOCKED_TECHNICAL')).toHaveLength(10);expect(allowlist.filter(r=>r.kind==='workspace')).toHaveLength(4);
   expect(searchCatalog('ESS 저장용량').some(t=>t.href==='/tools/facility/battery-capacity')).toBe(true);
   vi.stubEnv('AMPORY_US_BUILD_MODE','public');expect(searchUsHome(buildUsHomeCatalog().searchItems,'BESS sizing calculator',20).some(t=>t.href==='/us/tools/facility/battery-capacity')).toBe(true);

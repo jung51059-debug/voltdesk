@@ -1,3 +1,5 @@
+import { resistorColorFormula } from './resistor-color-code';
+import { electricalPhase4a2Formulas } from './electrical-phase4a2-support';
 import {VACUUM_FORMULAS} from './vacuum-pressure-tools';
 import {EV_FORMULAS} from './ev-charging-tools';
 import type { FormulaDefinition } from "@/lib/types";
@@ -10,7 +12,7 @@ export const baseFormulas: FormulaDefinition[] = [
   {
     id: "formula-single-phase-current",
     title: "단상 부하전류",
-    formula: "I = P / (V × PF × η)",
+    formula: "P_in = P_out / η (mechanical); I = P_in / (V × PF)",
     variables: [
       { symbol: "I", name: "부하전류", unit: "A", description: "계산된 선전류" },
       { symbol: "P", name: "유효전력", unit: "W", description: "부하의 유효전력" },
@@ -22,7 +24,7 @@ export const baseFormulas: FormulaDefinition[] = [
     assumptions: [
       "정현파 정상 상태의 단상 교류 회로를 가정합니다.",
       "고조파, 불평형, 기동전류, 온도 보정은 포함하지 않습니다.",
-      "효율을 입력하지 않으면 1.0으로 간주합니다.",
+      "전기 입력 모드는 효율을 적용하지 않고, 기계적 출력 모드는 효율로 한 번 나눕니다.",
     ],
     warnings: [
       "계산 전류는 차단기·케이블 선정 기준값이 아닙니다.",
@@ -53,7 +55,7 @@ export const baseFormulas: FormulaDefinition[] = [
   {
     id: "formula-three-phase-current",
     title: "3상 부하전류",
-    formula: "I = P / (√3 × V × PF × η)",
+    formula: "P_in = P_out / η (mechanical); I = P_in / (√3 × V_LL × PF)",
     variables: [
       { symbol: "I", name: "선전류", unit: "A", description: "3상 평형 선전류" },
       { symbol: "P", name: "유효전력", unit: "W", description: "3상 합산 전력. 전기 입력이면 그대로 넣고, 축출력이면 효율로 나눕니다." },
@@ -74,8 +76,8 @@ export const baseFormulas: FormulaDefinition[] = [
       "이 공식은 수학적 부하전류이며 보호협조나 케이블 허용전류 계산이 아닙니다.",
     ],
     example: {
-      title: "3상 45 kW 펌프 (화면 기본 입력과 동일)",
-      given: "P = 45 kW, V = 380 V, PF = 0.85, η = 0.92",
+      title: "3상 기계적 출력 45 kW 펌프 (기본 전기 입력 모드와 구분)",
+      given: "기계적 출력 P_out = 45 kW, V = 380 V, PF = 0.85, η = 0.92",
       steps: [
         "P = 45000 W",
         "분모 = √3 × 380 × 0.85 × 0.92",
@@ -564,7 +566,7 @@ export const baseFormulas: FormulaDefinition[] = [
   },
 ];
 
-export const formulas: FormulaDefinition[] = [...baseFormulas, ...extraFormulas, ...DATA_CENTER_FORMULAS, ...HVAC_FORMULAS, ...STORAGE_FORMULAS, ...EV_FORMULAS, ...VACUUM_FORMULAS];
+export const formulas: FormulaDefinition[] = [resistorColorFormula, ...electricalPhase4a2Formulas, ...baseFormulas, ...extraFormulas, ...DATA_CENTER_FORMULAS, ...HVAC_FORMULAS, ...STORAGE_FORMULAS, ...EV_FORMULAS, ...VACUUM_FORMULAS];
 
 export function getFormulaById(id: string): FormulaDefinition | undefined {
   return formulas.find((formula) => formula.id === id);

@@ -68,9 +68,9 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     const blockedCalc = allowlist.filter((r) => r.kind === "calculator" && r.status === "BLOCKED_TECHNICAL");
     const blockedGuide = allowlist.filter((r) => r.kind === "guide" && r.status === "BLOCKED_TECHNICAL");
 
-    expect(tools).toHaveLength(82);
+    expect(tools).toHaveLength(85);
     expect(publicCalcPaths).toHaveLength(64);
-    expect(tools.length + publicCalcPaths.length).toBe(146);
+    expect(tools.length + publicCalcPaths.length).toBe(149);
     expect(articles).toHaveLength(37);
     expect(US_GUIDE_SLUGS.length).toBeGreaterThanOrEqual(8);
     expect(blockedCalc).toHaveLength(10);
@@ -90,9 +90,9 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     const all = sitemapEntries();
     const kr = krPathsFromSitemap(all);
     const us = usPathsFromSitemapEntries(all);
-    expect(all).toHaveLength(230);
-    expect(new Set(all).size).toBe(230);
-    expect(kr).toHaveLength(149);
+    expect(all).toHaveLength(233);
+    expect(new Set(all).size).toBe(233);
+    expect(kr).toHaveLength(152);
     expect(us).toHaveLength(81);
     expect(usSitemapIndexablePaths()).toHaveLength(81);
     for (const path of PHASE4_PATHS) {
@@ -111,7 +111,7 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     const prior = new Set(snapshot.sitemapAll);
     const added = [...current].filter((p) => !prior.has(p));
     const removed = [...prior].filter((p) => !current.has(p));
-    expect(added.sort()).toEqual([...PHASE4_PATHS, ...US_3D1_RELEASE_PATHS].sort());
+    expect(added.sort()).toEqual([...PHASE4_PATHS, ...US_3D1_RELEASE_PATHS, '/tools/electrical/ohms-law', '/tools/electrical/resistor-network', '/tools/electrical/resistor-color-code'].sort());
     expect(removed).toHaveLength(0);
   });
 
@@ -119,7 +119,7 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("AMPORY_US_LOCAL_MODE", "public");
     vi.stubEnv("AMPORY_US_BUILD_MODE", "public");
-    expect(pairs).toHaveLength(58);
+    expect(pairs).toHaveLength(59);
     for (const { krPath, usPath } of pairs) {
       const krLang = hreflangLanguagesForKrPath(krPath);
       const usLang = hreflangLanguagesForUsPath(usPath);
@@ -168,7 +168,7 @@ describe("Phase 7A content-seo integration (current product policy)", () => {
       }
     }
     expect(issues).toEqual([]);
-    expect(withGuides + withoutGuides).toBe(82);
+    expect(withGuides + withoutGuides).toBe(85);
     expect(withGuides).toBeGreaterThan(0);
     expect(withoutGuides).toBeGreaterThan(0);
   });

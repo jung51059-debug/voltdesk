@@ -1,3 +1,5 @@
+import { Phase4bIntentSection } from '@/components/seo/phase4b-sections';
+import { ThreePhasePowerGuide } from '@/components/calculators/three-phase-power-guide';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CalculatorWorkspace } from "@/components/calculators/calculator-workspace";
@@ -12,6 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return getPublishedTools()
     .filter(isElectricalWorkspaceTool)
+    .filter(tool => !["ohms-law", "resistor-network", "amp-to-kw", "resistor-color-code"].includes(tool.slug))
     .map((tool) => ({ slug: tool.slug }));
 }
 
@@ -37,6 +40,8 @@ export default async function ElectricalToolPage({ params }: Props) {
       <JsonLd data={calculatorJsonLd(tool)} />
       <JsonLd data={faqJsonLd(tool.faqs)} />
       <CalculatorWorkspace tool={tool} formula={formula} related={related} articles={articles} />
+      {slug === "three-phase-current" ? <ThreePhasePowerGuide /> : null}
+      {slug === "single-phase-current" ? <Phase4bIntentSection kind="single" /> : null}
     </>
   );
 }

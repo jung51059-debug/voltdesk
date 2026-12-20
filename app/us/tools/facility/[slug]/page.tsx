@@ -1,3 +1,4 @@
+import { Phase4bIntentSection } from '@/components/seo/phase4b-sections';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -55,7 +56,7 @@ export default async function UsFacilityToolPage({ params }: Props) {
     return <><UsCalculatorSeo title={model.title} description={model.scope} path={`/us/tools/facility/${slug}`} domain="facility" showBreadcrumb />{calculator}</>;
   }
   const groupB=GROUP_B_TOOLS.find(tool=>tool.slug===slug&&tool.domain==='facility');
-  if(groupB) return <UsGroupBPage spec={groupB}/>;
+  if(groupB) return <><UsGroupBPage spec={groupB}/>{slug === "monthly-energy" ? <Phase4bIntentSection kind="monthly" us /> : null}</>;
   const entry = getUsCalculatorByUsSlug(slug);
   const kr = getToolBySlug(slug);
   if (!entry || !kr || kr.domain !== "facility" || !isUsCalculatorPublished(entry)) notFound();

@@ -1,3 +1,7 @@
+import { calculateSinglePhaseCurrent, calculateThreePhaseCurrent } from './current-power';
+export { calculateSinglePhaseCurrent, calculateThreePhaseCurrent } from './current-power';
+import { calculateResistorColorCode } from './resistor-color-code-adapter';
+import { calculateResistorNetwork, calculateKrOhm } from './electrical-phase4a2-adapters';
 import { calculateImpedance } from "./impedance-engine";
 import { calculateAcVoltageDrop } from "./impedance-adapters";
 import { calculateTransformerImpedance } from "./transformer-impedance";
@@ -64,7 +68,7 @@ function optionalNum(input: CalcInput, id: string, fallback: number): number {
   return parseNumber(raw, id);
 }
 
-export function calculateSinglePhaseCurrent(input: CalcInput, precision: number): CalculationOutcome {
+export function calculateLegacySinglePhaseCurrent(input: CalcInput, precision: number): CalculationOutcome {
   const fieldErrors: Record<string, string> = {};
   let P = 0;
   let V = 0;
@@ -143,7 +147,7 @@ export function calculateSinglePhaseCurrent(input: CalcInput, precision: number)
   });
 }
 
-export function calculateThreePhaseCurrent(input: CalcInput, precision: number): CalculationOutcome {
+export function calculateLegacyThreePhaseCurrent(input: CalcInput, precision: number): CalculationOutcome {
   const fieldErrors: Record<string, string> = {};
   let P = 0;
   let V = 0;
@@ -175,14 +179,23 @@ export function calculateThreePhaseCurrent(input: CalcInput, precision: number):
 
   if (Object.keys(fieldErrors).length > 0) return fail(fieldErrors);
 
+  if (!Number.isFinite(P) || P < 0 || !Number.isFinite(V) || V <= 0) return fail({}, "전력은 유한한 0 이상, 선간전압은 유한한 양수여야 합니다.");
+  if (P === 0 && /[1-9]/.test(String(input.power ?? '').replace(/,/g, '').split(/[eE]/)[0])) return fail({}, "전력 입력이 수치 표현 범위보다 작습니다.");
   const denom = SQRT_3 * V * pf * eta;
-  if (denom === 0) {
-    return fail({}, "선간전압·역률·효율의 곱이 0이 되어 전류를 계산할 수 없습니다.");
-  }
-
-  const I = P / denom;
+  let I = P === 0 ? 0 : P / denom;
+  // Retain ordinary results exactly; rescue representable results only if intermediate arithmetic fails.
+  if (P > 0 && (!(I > 0) || !Number.isFinite(I))) I = Math.exp(Math.log(P) - Math.log(SQRT_3) - Math.log(V) - Math.log(pf) - Math.log(eta));
   const kW = P / 1000;
   const kVA = kW / pf;
+  if (![I, kW, kVA].every(n => Number.isFinite(n) && n >= 0) || (P > 0 && [I, kW, kVA].some(n => n === 0))) return fail({}, "계산 결과가 유한 수치 범위를 벗어났습니다.");
+
+  // Keep legacy formatting for ordinary values; avoid overflow inside the shared decimal rounder.
+  const describe = (n: number, digits: number) => Number.isFinite(roundTo(n, digits)) ? roundTo(n, digits) : n.toExponential(Math.min(digits, 8));
+  const finiteMetric = (...args: Parameters<typeof metric>) => {
+    const item = metric(...args);
+    if (!Number.isFinite(roundTo(args[2], args[4]))) item.value = args[2].toExponential(Math.min(args[4], 8));
+    return item;
+  };
 
   const warnings = [];
   if (V < 100) {
@@ -196,22 +209,22 @@ export function calculateThreePhaseCurrent(input: CalcInput, precision: number):
 
   return result({
     metrics: [
-      metric("current", "선전류", I, "A", precision, { primary: true }),
-      metric("kva", "피상전력", kVA, "kVA", precision),
-      metric("kw", "유효전력", kW, "kW", precision),
+      finiteMetric("current", "선전류", I, "A", precision, { primary: true }),
+      finiteMetric("kva", "피상전력", kVA, "kVA", precision),
+      finiteMetric("kw", "유효전력", kW, "kW", precision),
     ],
     inputSummary: [
-      { label: "유효전력", value: `${roundTo(kW, precision)} kW` },
-      { label: "선간전압", value: `${roundTo(V, precision)} V` },
-      { label: "역률", value: String(roundTo(pf, 3)) },
-      { label: "효율", value: String(roundTo(eta, 3)) },
+      { label: "유효전력", value: `${describe(kW, precision)} kW` },
+      { label: "선간전압", value: `${describe(V, precision)} V` },
+      { label: "역률", value: String(describe(pf, 3)) },
+      { label: "효율", value: String(describe(eta, 3)) },
     ],
-    interpretation: `3상 평형 ${roundTo(V, 0)} V 선간전압에서 ${roundTo(kW, precision)} kW의 선전류는 ${roundTo(I, precision)} A입니다.`,
+    interpretation: `3상 평형 ${describe(V, 0)} V 선간전압에서 ${describe(kW, precision)} kW의 선전류는 ${describe(I, precision)} A입니다.`,
     warnings,
     formulaUsed: "I = P / (√3 × V × PF × η)",
     steps: [
-      `P = ${roundTo(P, 1)} W`,
-      `I = ${roundTo(P, 1)} / (√3 × ${roundTo(V, 2)} × ${roundTo(pf, 3)} × ${roundTo(eta, 3)}) = ${roundTo(I, precision)} A`,
+      `P = ${describe(P, 1)} W`,
+      `I = ${describe(P, 1)} / (√3 × ${describe(V, 2)} × ${describe(pf, 3)} × ${describe(eta, 3)}) = ${describe(I, precision)} A`,
     ],
   });
 }
@@ -249,7 +262,7 @@ export function calculateContractPowerCurrent(input: CalcInput, precision: numbe
   }
   if (Object.keys(fieldErrors).length > 0) return fail(fieldErrors);
 
-  const out = phase === "3" ? calculateThreePhaseCurrent(input, precision) : calculateSinglePhaseCurrent(input, precision);
+  const out = phase === "3" ? calculateLegacyThreePhaseCurrent(input, precision) : calculateLegacySinglePhaseCurrent(input, precision);
   if (!out.ok) return out;
 
   const assumedUnity =
@@ -1233,6 +1246,9 @@ export const engines: Record<string, (input: CalcInput, precision: number) => Ca
   "three-phase-current": calculateThreePhaseCurrent,
   "contract-power-current": calculateContractPowerCurrent,
   "power-strip-capacity": calculatePowerStripCapacity,
+  "resistor-color-code": calculateResistorColorCode,
+  "resistor-network": calculateResistorNetwork,
+  "ohms-law": calculateKrOhm,
   "amp-to-kw": calculateAmpToKw,
   "kw-kva-hp": calculateKwKvaHp,
   "power-factor": calculatePowerFactor,

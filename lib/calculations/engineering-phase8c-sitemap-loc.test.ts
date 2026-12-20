@@ -24,9 +24,9 @@ describe("Phase 8C sitemap US loc consistency", () => {
       "/references/absolute-gauge-vacuum-pressure-guide",
       "/references/ess-battery-capacity-sizing-guide",
     ];
-    expect(all).toHaveLength(230);
-    expect(new Set(all).size).toBe(230);
-    expect(all.filter((p) => !p.startsWith("/us") && p !== "/us")).toHaveLength(149);
+    expect(all).toHaveLength(233);
+    expect(new Set(all).size).toBe(233);
+    expect(all.filter((p) => !p.startsWith("/us") && p !== "/us")).toHaveLength(152);
     for (const path of phase4Guides) expect(all).toContain(path);
     expect(usPolicy).toHaveLength(81);
     expect(usFromAll).toHaveLength(81);

@@ -1,0 +1,169 @@
+{
+  "scope": "Phase 4-A-3 explicit successor to immutable Phase 4-A-2 snapshots; normalized hashes only for frozen-test chain, raw hashes in manifest",
+  "files": {
+    "app/(kr)/tools/electrical/[slug]/page.tsx": {
+      "before": "53937c884b78e75c43b627b99554314017306475ae7b96683de091f163b6974d",
+      "after": "519c27bcd9569bc3d681ddec37b312c3e9c435c1d3ac3e4d913293db560c8628"
+    },
+    "app/(kr)/tools/facility/[slug]/page.tsx": {
+      "before": "b20ba320d6d4d2deb3b311c0ffb4d481e77ae145fb8503fa2388a801cc83fbb6",
+      "after": "a9d700c6f0df6ae02712710c9c84dc21a09cf6313cbf0c2b89695ff95b8c2cf2"
+    },
+    "app/us/tools/electrical/[slug]/page.tsx": {
+      "before": "cf3dae692dfdb0d5617c55584005496a33e064d0009e743b9a1437f4b18c0bc3",
+      "after": "46e5133a39ecd66b4d4fb35a236cbbf0ccb9b3186a410e2e3471bf317fac3e56"
+    },
+    "components/calculators/calculator-workspace.tsx": {
+      "before": "fa0ede0f82b1ebfc10a89ad0a2694778137456704cbb3ca132af405eb3642f74",
+      "after": "e41f0206d0e18ec49a01a35c9d9a23786137453e0fd445feae13499e12aa1f46"
+    },
+    "lib/calculations/engineering-data-center-integration.test.ts": {
+      "before": "2ac73cd0e20d756e6a5148177528b94b07dad1c1b839bb4d1455c514775696ae",
+      "after": "6c194d60d6a8ccc73e292c844b04b4dd84fec4726cbe714ff8f85b8f2e4973ef"
+    },
+    "lib/calculations/engineering-discovery.test.ts": {
+      "before": "37815a321217a767fb1751f9bb991075f689a8a1b36d53a2186c2bc1c3d3d6a9",
+      "after": "f36ed789c42f382de3905134c375e33a616b0aa13eb7abfb3d74e76c5942d710"
+    },
+    "lib/calculations/engineering-energy-storage-integration.test.ts": {
+      "before": "2f86517f2ebace06f0144f0bd48aeeb401c4d547f94563fe40be61290b732df2",
+      "after": "7af2db04b35881660a9f4edd3222b0cf069564fa7dc1b4684a576bf15c21902a"
+    },
+    "lib/calculations/engineering-ev-integration.test.ts": {
+      "before": "637c9bd73426be8258c6d25f446d2937738c40beab20a794a34000d96033218f",
+      "after": "db64c15f58a90030d33c8a981c13ff605438b5211091059159e73154e891f5f3"
+    },
+    "lib/calculations/engineering-hvac-integration.test.ts": {
+      "before": "1be573ceaae23b6bbab76fe568459d83600634eb13d31e532dc446ba12fcded7",
+      "after": "cbfb7129c33b40ef880e8c3bf091f4107aaf1cd5a5a3e52dd290cc77369ab704"
+    },
+    "lib/calculations/engineering-phase8-release-policy.test.ts": {
+      "before": "5d083dbb47f6834521043731b052e324c0d1bc3ff5c0b89ce0f1437118250a55",
+      "after": "2430e832a921aba0f75ef599cb45b87e782f624f59846949e7313eaa6e7db2b1"
+    },
+    "lib/calculations/engineering-phase8c-sitemap-loc.test.ts": {
+      "before": "195bd74390b91c0c69a0bd44a4b91b77efbecafe37c5b188bb86c56fbf54385e",
+      "after": "c15a18f5200782dc2ebfefb967dcd44c73c6c252da477cc2356626d1f0c20738"
+    },
+    "lib/calculations/engineering-vacuum-integration.test.ts": {
+      "before": "ef0e31c4688d11a734a8142afc05358951ffa3c4878c65d57e916b23c14d418a",
+      "after": "4f141ee77432bc34edf2c4de3b95b2bf4425ba69c289f521b6561f906ef1a8ae"
+    },
+    "lib/calculations/engines.test.ts": {
+      "before": "20a9dbdf53d077f39470c92c19d5d1c5c9c75be94c81415be0d1ed46cee1710a",
+      "after": "471518e427af11b3ae7de6a496fb2718a1621bd97e18d6f2cfe2d95da8459a98"
+    },
+    "lib/calculations/engines.ts": {
+      "before": "76afe29e38fdb66c25c0add39c13689f60ddbe6525a15cae404032ab2420b440",
+      "after": "1e17ec128988d0fed6d84a196d5fa35a0d2220699e045c9f478368600818da65"
+    },
+    "lib/calculations/phase-us1-architecture.test.ts": {
+      "before": "01f7cf2f9182824cf7470833718f84342c518d773a680153f488ecd32c46037e",
+      "after": "177602a071734031b34ded6693159b8f247b442c4deff80236ac04d330cea705"
+    },
+    "lib/calculations/phase-us2-group-a.test.ts": {
+      "before": "8313b9a1527829798cb7463666819d150a55269a14542a54a810a02002dc512c",
+      "after": "1d72291d9a5820887dbced7b3738f1060764568d4179f2f3438c74307774f6ab"
+    },
+    "lib/calculations/phase-us3-acceptance.test.ts": {
+      "before": "74b72e20376fe4ea9a0b65bb911e0cb26de3eb4cf4a3ac409484d25a0bd447f9",
+      "after": "3b6a77eb56457a329dd1039fe8881ad605fb716fe426f2d80d0a60d3c00b2d3a"
+    },
+    "lib/calculations/phase-us4-acceptance.test.ts": {
+      "before": "de326d8899071e4127930adbb3ef7241a6e230c0c300791d368f21dc9e5ccad2",
+      "after": "e07c3a76881d0ed3fecdcc67dbf74a0b91730dff45551dc5c4be01ac0c779cda"
+    },
+    "lib/calculations/phase-us5-acceptance.test.ts": {
+      "before": "f4304b6efec9297db95c93595b398b1b9a496228c6a6d3f6167ada9c0ee66ef5",
+      "after": "8a733b136592cc37d2fa1f4fc8b2ce1ebf47ed7a2dcf4f83764ef3f4d83950df"
+    },
+    "lib/calculations/phase-us9-release.test.ts": {
+      "before": "8f4d3f526e4684393957ab5fa755f94503f8b2f5f14ee0f36ecd6e24715e633e",
+      "after": "f5bbb8c3934d0f21662466c09bb8eb67926b9999b1c74a1ad06b537fce5ffd2a"
+    },
+    "lib/calculations/phase3b1-examples.test.ts": {
+      "before": "857d319bc46006413edfda5612d85631d881d721aa1f8fa99ba9d182cefd4d5d",
+      "after": "08df2010155bb22230f92dbba6bf91d39e5b4c04385a3a6fce210c2eabfdb01a"
+    },
+    "lib/calculations/phase3d2-disclosure.test.ts": {
+      "before": "94f5cc1bc88ded771090912e456b6a4df4248ce20de2667075b6f8a2e049ea74",
+      "after": "9d85b30f7c4e0ff858f0167f96ac1c95688da309af302dc5d5cc9bd0599e8176"
+    },
+    "lib/calculations/phase4-impedance.test.ts": {
+      "before": "2971377652d709159e767cc0c1c6f87af4e109e37fc5a5c2531832d4241c5567",
+      "after": "6624adf3c249d8bfcd9f757adf35a80295c1b42496159de75d6f8ec14dc0c76d"
+    },
+    "lib/calculations/schemas.ts": {
+      "before": "3bfb187b52b2afe4c90547bb21f86fab7a0bfedab4257cdf7f69e8d805e16641",
+      "after": "fc212c417371ea719bc2793b2536880aaee98757c95331e18da6828633455009"
+    },
+    "lib/calculations/seo-keyword-2ar.test.ts": {
+      "before": "581e34d7f0f8638d429e98d99aaa25fcb7eaefac84ded90e658066a0248c0dcc",
+      "after": "16e0d2c56a05962e9eacc0daea4883039ad432e76fdbc8fb7abcb036ee855a73"
+    },
+    "lib/content/content-seo-phase7a-integration.test.ts": {
+      "before": "c8ff65b14cead36bf795b7618d425972a95624e4b06b9dfb3c05838357acbddf",
+      "after": "0a80850b4331766ea979182abdfb1ca89ee4a87c1984276932b1248143447fd2"
+    },
+    "lib/data/calculator-guides.ts": {
+      "before": "6e19c7c3f3156086ffbce93feb76894feb04e958b22841247017209ca0dd2aed",
+      "after": "e1ac536068bc97f0470be1e076e15f01d8a6560005c3fc11c9bbf5a5981c46e5"
+    },
+    "lib/data/content-seo-phase4-guides.test.ts": {
+      "before": "cdeb76a51337814d9ba6ab7fdfcb7eba32c163ac1266e2568291ce0bcd291c43",
+      "after": "f34af88b73fd96d7ca87340644c1431d3186b6fb9e0aed0029668ecea8599e0b"
+    },
+    "lib/data/formulas.ts": {
+      "before": "7c9658a7e79d57a33a2d06e62c697d67fad0d7f236c9313c68de5a71d859db93",
+      "after": "e2232a9b0ee3efa071d986ba80af66296e99601b21ca2986b349b5cc9e1cf349"
+    },
+    "lib/data/standard-basis.ts": {
+      "before": "ae63b61dfef1e583dc22f277ba0487764cb7f019a0ee4d9337acc2e6ef8fbb82",
+      "after": "5f1bd47fbd6f383b199e5467d3057b4db1753f71f1d9c32c9da1fc5a7d2f0b25"
+    },
+    "lib/data/tools.ts": {
+      "before": "3318bdc282ce919e4164569c8c0f0c5fad0ab26729a5f8f01ff79358abd8fe0e",
+      "after": "795a212f674ed0e314dd57c31ff321979ffca25d5b78cc60de3148ed857d1380"
+    },
+    "lib/phase-2d-sitewide.test.ts": {
+      "before": "95a5ee2a18171771728cf4a0da51b7b81b6743501f139765524fc40c9015e9f0",
+      "after": "d56f68cfed05e081698fb5f1307fe08ca75c3ac6228df2bde884c7d7a081e3df"
+    },
+    "lib/rss.test.ts": {
+      "before": "0978a9b21b5a705aaed0942fc10b7d8478a58d30593aa3b51f68808f8392c51e",
+      "after": "2fa33385bb1bc081a991056e5d38be18840593c04cb3d2ef31ae8f111182e31a"
+    },
+    "lib/seo-keyword-2a.test.ts": {
+      "before": "dfd65e598fd593a5389643dbc193d30b52003c737e709dec1464094ae2cb08dd",
+      "after": "a0d47b7a89a9ae0b93c4dacc1463c2e004f9dddb80bd7ee1c0b75bb3f69693c8"
+    },
+    "lib/seo-keyword-2b.test.ts": {
+      "before": "a16eddaf9c1c19da69e7c91c8aecc6b74a88806dd43727fca11e734d5ff17a3d",
+      "after": "c3ca7900d56c32240bfd9a5b8f9eb1f53c338c122b906d2109ff8087b39248eb"
+    },
+    "lib/seo-keyword-2c.test.ts": {
+      "before": "1adfcf62c5a9f2dcb21e381b7d463349d8e81962da19d661da3fdff126a33be1",
+      "after": "71190b895b4fc00e40ce41a9890b3dd21b401214db5072e1fe466ed0a1fb41dd"
+    },
+    "lib/us/calculator-catalog.ts": {
+      "before": "80014595c65a93de7a46432e7c34bd1cec2ef2a449303f5bf957dd5c2b94c0f7",
+      "after": "d6dc084a57ee4b2bb642a2b179653873ef0abb3caf76887eadbbca71aa0e57c8"
+    },
+    "lib/us/tool-presentation.ts": {
+      "before": "8e4a6ce495e95e4c82aba41cc41c159af28be3e442061cca3a851733862863ca",
+      "after": "db36daee492584f9b532e4b6293a86d173b2f42ba6450bab5ff33b1b52872d59"
+    },
+    "lib/us/verification/us12g0-completion-sitemap.test.ts": {
+      "before": "e730c3055e13a008ca0d697a28cd74924919818738beda0e139e3e74a5853d2a",
+      "after": "ac9bccaa44847e291dc25b2887423d8187edeba27ecb337753b731e195d55ef9"
+    },
+    "lib/calculations/electrical-phase4a2.test.ts": {
+      "before": "75e0a06714225db0a88c3b47f435b618363f05ab4c8af31df5fa47bb033db005",
+      "after": "92d823b8d6fdf821010502632625a228cb73372dd532ce2f3c50701766b6e84e"
+    },
+    "lib/calculations/seo-keyword-4a2-expectations.ts": {
+      "before": "4966d3a8d9b3d42550778ddcdafc4baf963547ee92b30c0c06274484377cf5a8",
+      "after": "29b255ee1d88907c355098a108cfb735b186acf53fcfeb76b1874603423a2f3b"
+    }
+  }
+}

@@ -33,7 +33,7 @@ function exampleBlob(formulaId: string): string {
 describe("Phase 3B-1 실무 예제 ↔ 엔진", () => {
   it("motor-current 실무 예제는 58.29 A (58.1 금지)", () => {
     const out = calculateMotorCurrent(
-      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", efficiency: "0.92" },
+      { phase: "3", power: "30", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(metricNum(out, "flc")).toBe(58.29);
@@ -171,7 +171,7 @@ describe("Phase 3B-1 실무 예제 ↔ 엔진", () => {
 
   it("three-phase 기본 입력(45 kW)과 FAQ 예(30 kW)를 구분한다", () => {
     const def = calculateThreePhaseCurrent(
-      { power: "45", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", efficiency: "0.92" },
+      { power: "45", powerUnit: "kW", voltage: "380", voltageUnit: "V", pf: "0.85", powerBasis: "mechanical-output", efficiency: "0.92" },
       2,
     );
     expect(metricNum(def, "current")).toBe(87.43);
@@ -190,7 +190,7 @@ describe("Phase 3B-1 실무 예제 ↔ 엔진", () => {
 describe("Phase 3B-1 메타·콘텐츠 무결성", () => {
   it("published 도구는 71개이며 formula.example이 있다", () => {
     const tools = getPublishedTools();
-    expect(tools).toHaveLength(82);
+    expect(tools).toHaveLength(85);
     for (const tool of tools) {
       const formula = getFormulaById(tool.formulaId);
       expect(formula, tool.slug).toBeTruthy();

@@ -25,6 +25,7 @@ export type UsToolPresentation = {
 };
 
 export function buildUsToolPresentation(krSlug: string): UsToolPresentation | null {
+  if (['ohms-law', 'resistor-network', 'resistor-color-code'].includes(krSlug)) return null;
   const tool = getToolBySlug(krSlug);
   const internal = internalCalculatorBySlug(krSlug);
   // Existing US-only identities/metadata remain stable when a KR twin is added.

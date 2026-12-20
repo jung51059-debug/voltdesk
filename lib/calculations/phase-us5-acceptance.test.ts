@@ -9,9 +9,9 @@ import { isNecTableEmbedAllowed } from '@/lib/us/regulation/guard';
 
 describe('US-5 acceptance', () => {
   it('KR baseline with Phase 4 guides (local policy)', () => {
-    expect(getPublishedTools()).toHaveLength(82);
+    expect(getPublishedTools()).toHaveLength(85);
     const krSitemap = sitemapEntries().filter((p) => p !== '/us' && !p.startsWith('/us'));
-    expect(krSitemap).toHaveLength(149);
+    expect(krSitemap).toHaveLength(152);
     expect(articles).toHaveLength(37);
     expect(articles.map((a) => a.href)).toEqual(
       expect.arrayContaining([
