@@ -66,10 +66,14 @@
     ".next-us9-closure/types/**/*.ts",
     ".next-us9-closure/dev/types/**/*.ts",
     ".next-webpack/types/**/*.ts",
-    ".next-webpack/dev/types/**/*.ts"
+    ".next-webpack/dev/types/**/*.ts",
+    ".next-5b-disabled/types/**/*.ts",
+    ".next-5b-disabled/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "artifacts"
+    "artifacts",
+    "**/*.test.ts",
+    "**/*.test.tsx"
   ]
 }
